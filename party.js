@@ -37,7 +37,7 @@ const judge0=(G,pos)=>{const{ty,T,Q,M,L,nr}=G;if(ty==='s'){if(pos.some(p=>T[p]==
 // 그림자가 설 자리: 사람들이 선 곳을 보고 모자란 자리를 채운다
 export const fill=(G,pos,free,R)=>{let best=null,bs=-1;const n=9**free.length;for(let i=0;i<n;i++){const q=[...pos];let v=i;for(const f of free){q[f]=v%9;v=Math.floor(v/9)}const own=G.ty==='i'||G.ty==='v'?free.filter(f=>G.T[q[f]]===G.Q[f]).length*3:0,s=(judge(G,q)[0]?10:0)+own+free.filter(f=>G.T[q[f]]!=='r').length+R()*.5;if(s>bs){bs=s;best=q}}return best};
 
-import{clean}from'./chat.js?v=259d85ae';
+import{clean}from'./chat.js?v=005a20cb';
 export function init(D){
  const{S,snd,tone,noise,buzz,live}=D,$=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),im=new Map(),pic=u=>{let i=im.get(u);if(!i){i=new Image();i.src=u;im.set(u,i)}return i.complete&&i.naturalWidth?i:null};
  let me='',all={},rec=null,on=0,cv,x,W=0,H=0,dp=1,raf=0,F=null,hidden=new Set(),beat=0,rmH='',HU={},shownCall='';
@@ -51,7 +51,7 @@ export function init(D){
  const call=()=>{if(on)return;const h=Object.entries(all).find(([u,q])=>u!==me&&q.d.h&&q.d.st==='w'&&fresh(q)&&!hidden.has(q.d.r));if(!h){$('wbc')?.remove();shownCall='';return}if(shownCall===h[1].d.r||!D.can()&&!D.busy())return;shownCall=h[1].d.r;let e=$('wbc');e?.remove();e=document.createElement('div');e.id='wbc';e.innerHTML=`<img alt="" src="${D.face(BOSS[num(h[1].d.bs,0,4)])}"><span><b>${esc(h[1].d.nm||h[1].n)}</b>님이 보스를 불렀어요</span><button class="go" id="wbj">같이 가기</button><button id="wbn" aria-label="닫기">✕</button>`;document.body.append(e);snd.omen?.(0);buzz([40,60,40]);const r=h[1].d.r;$('wbj').onclick=()=>{snd.ui();if(!D.can())return D.toast('던전에서 나온 뒤에 갈 수 있어요. 알림은 그대로 둘게요');e.remove();join(r)};$('wbn').onclick=()=>{hidden.add(r);e.remove()}};
  live.uid().then(u=>{me=u;live.watch('boss',o=>{all=o;for(const u in all){const t=all[u].d;if(!t||typeof t.r!=='string')delete all[u]}if(on){heard();sync()}else call()})}).catch(()=>{});
  // 둘이 따로 방을 열었으면 한 방으로 모은다. 초대 주소로 들어오면 열린 방을 찾고, 없으면 새로 연다
- let inv=location.hash==='#boss'?Date.now():0;if(inv)history.replaceState(null,'',location.pathname);
+ let inv=location.hash==='#boss0'?Date.now():0;if(inv)history.replaceState(null,'',location.pathname);
  const merge=()=>{if(!rec?.h||rec.st!=='w'||guests(rec.r).length)return;const o=Object.entries(all).filter(([u,q])=>u!==me&&q.d.h&&q.d.st==='w'&&fresh(q)).sort((a,b)=>a[0]<b[0]?-1:1)[0];if(!o)return;const r=o[1].d.r;if(guests(r).length||o[0]<me){for(const k in HD)delete HD[k];rec={r,j:1,jt:Math.floor(live.now()),...card(),p:8};put();D.toast(`${String(o[1].d.nm||'친구').slice(0,8)}님 방으로 모였어요`);lobby(1)}};
  setInterval(()=>{if(inv&&me&&!on&&D.can()){inv=0;make()}if(inv&&Date.now()-inv>6e5)inv=0;if(on&&rec&&performance.now()-beat>4500)put();if(!on)call();else if(!F){merge();lobby()}},1500);
  const enter=()=>{if(on)return 1;if(!me||!D.enter())return 0;on=1;$('wbc')?.remove();const e=document.createElement('div');e.id='wb';e.innerHTML='<canvas></canvas><div id="wbu"></div>';document.body.append(e);cv=e.querySelector('canvas');x=cv.getContext('2d');size();addEventListener('resize',size);raf=requestAnimationFrame(loop);return 1};
