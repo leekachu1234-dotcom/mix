@@ -19,4 +19,4 @@ const get=async()=>{if(document.hidden)return;try{const t=await tok(),j=await J(
 const room={err:'',presence:async p=>{const s=JSON.stringify(p);if(s.length>3900)return;me=s;if(!q)q=setTimeout(put,sent?4000:300)},peers:()=>L.filter(x=>x.on),all:()=>L,look:()=>get(),onConnection:f=>{cC.push(f);if(up)f(true)},onPeers:f=>{cP.push(f)}};
 setInterval(put,6e4);setInterval(get,9e4);addEventListener('visibilitychange',()=>{if(!document.hidden){put();get()}});
 window.claude={use:async k=>k==='room'?(setTimeout(get,1500),room):undefined};
-await bring();await import('./game.js?v=3b44bdc5');
+await bring();await import('./game.js?v=02747ddf');

@@ -1,6 +1,6 @@
 import * as T from './three.module.min.js';
-import {SP,geo,SIZE,ACC,FN,EL,idOf,mat,G,skin,ready,heroSkin,propTex,envTex,propUri,PIC,face,heroPic,arcMat,rgeo,hgeo,heroRun,rmat,pose,setRig,foxF,foxN,HR as HPOSE,HRS,FV,DKM} from './gfx.js?v=3b44bdc5';
-import {icon as icon0} from './art.js?v=3b44bdc5';
+import {SP,geo,SIZE,ACC,FN,EL,idOf,mat,G,skin,ready,heroSkin,propTex,envTex,propUri,PIC,face,heroPic,arcMat,rgeo,hgeo,heroRun,rmat,pose,setRig,foxF,foxN,HR as HPOSE,HRS,FV,DKM} from './gfx.js?v=02747ddf';
+import {icon as icon0} from './art.js?v=02747ddf';
 window.NF??=1;
 const $=i=>document.getElementById(i),{sin,cos,PI,min,max,abs,floor,random,hypot,pow,sqrt}=Math,rnd=(a,b)=>a+random()*(b-a),cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,pick=a=>a[floor(random()*a.length)];
 const TN=['','일반','희귀','영웅','전설','신화'],TC=['','#dfeaec','#4fd070','#46a8ff','#b06bff','#ffb31f'];
