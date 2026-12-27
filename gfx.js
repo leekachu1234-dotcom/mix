@@ -1,7 +1,7 @@
 // 2D 그림을 게임 화면에 세우는 층: 그림 → 텍스처 → 늘 카메라를 보는 판
 import * as T from './three.module.min.js';
-import {RIG,RV,HR,HRS,hrOf,FOXR,rigU,setRig,pose,CUT,setLEG} from './rig.js?v=f9ef55bc';
-import {crownS,monster,prop,svg,uri} from './art.js?v=f9ef55bc';
+import {RIG,RV,HR,HRS,hrOf,FOXR,rigU,setRig,pose,CUT,setLEG} from './rig.js?v=6b1c5ee9';
+import {crownS,monster,prop,svg,uri} from './art.js?v=6b1c5ee9';
 T.ColorManagement.enabled=false;
 export const FAM=['beast','dragon','bird','plant','demon','metal','insect','mystery'],FN=['짐승','용','새','식물','악마','메탈','곤충','미스터리'],EL=['영혼','불','바람','물','암흑','얼음','빛','대지'];
 const PAL=[
