@@ -29,4 +29,4 @@ window.claude={use:async k=>k==='room'?(setTimeout(get,1500),room):undefined};
 {let ev=null;const ua=navigator.userAgent,ap=()=>matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true,fireI=()=>dispatchEvent(new Event('mxi'));addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;fireI()});addEventListener('appinstalled',()=>{ev=null;fireI()});
 window.MXI={app:ap,kind:()=>ev?'ok':/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?'kk':/iPhone|iPad/.test(ua)?'ios':'no',go:async()=>{if(!ev)return 0;const e=ev;ev=null;e.prompt();return(await e.userChoice).outcome==='accepted'},out:mv=>{const u=location.origin+location.pathname+(mv?'#mv='+mv:'');location.href=/KAKAOTALK/i.test(ua)?'kakaotalk://web/openExternal?url='+encodeURIComponent(u):/Android/.test(ua)?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end':u}};
 if('serviceWorker'in navigator&&!window.MXDB)navigator.serviceWorker.register('sw.js').catch(()=>{})}
-await bring();await import('./game.js?v=8d442680');
+await bring();await import('./game.js?v=bd1a20c5');
