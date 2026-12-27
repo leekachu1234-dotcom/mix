@@ -6,10 +6,12 @@ export const init=({W,low=()=>0,tick=()=>{}})=>{
  const A=new Float32Array(N*4),B=new Float32Array(N*4),C=new Float32Array(N*3),P=Array.from({length:N},()=>({on:0})),tc=new T.Color(),q=new T.PlaneGeometry(2,2),g=new T.InstancedBufferGeometry();g.index=q.index;g.setAttribute('position',q.attributes.position);g.setAttribute('uv',q.attributes.uv);
  const at=(n,a,k)=>{const t=new T.InstancedBufferAttribute(a,k);t.setUsage(T.DynamicDrawUsage);g.setAttribute(n,t);return t},aa=at('a',A,4),bb=at('b',B,4),cc=at('c',C,3);g.instanceCount=0;
  const coin=new T.TextureLoader().load('ui/i_gold.webp');coin.colorSpace=T.NoColorSpace;
- const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,premultipliedAlpha:true,uniforms:{co:{value:coin}},vertexShader:`attribute vec4 a,b;attribute vec3 c;varying vec2 u;varying vec4 f;varying vec3 k;void main(){u=position.xy;f=b;k=c;vec2 p=u*a.w;if(b.x<.5||b.x>2.5&&b.x<3.5)p.x*=b.x<.5?1.25:2.3;if(b.x>.5&&b.x<1.5)p.y*=.42;if(b.x>3.5)p.x*=max(.16,abs(cos(b.z)));else{float s=sin(b.z),d=cos(b.z);p=vec2(p.x*d-p.y*s,p.x*s+p.y*d);}vec4 q=viewMatrix*vec4(a.xyz,1.);q.xy+=p;gl_Position=projectionMatrix*q;}`,
+ const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,premultipliedAlpha:true,uniforms:{co:{value:coin}},vertexShader:`attribute vec4 a,b;attribute vec3 c;varying vec2 u;varying vec4 f;varying vec3 k;void main(){u=position.xy;f=b;k=c;vec2 p=u*a.w;if(b.x<.5||b.x>2.5&&b.x<3.5)p.x*=b.x<.5?1.25:2.3;if(b.x>.5&&b.x<1.5)p.y*=.42;if(b.x>5.5)p.x*=.3;if(b.x>3.5&&b.x<4.5)p.x*=max(.16,abs(cos(b.z)));else{float s=sin(b.z),d=cos(b.z);p=vec2(p.x*d-p.y*s,p.x*s+p.y*d);}vec4 q=viewMatrix*vec4(a.xyz,1.);q.xy+=p;gl_Position=projectionMatrix*q;}`,
  fragmentShader:`varying vec2 u;varying vec4 f;varying vec3 k;uniform sampler2D co;
 float h(float n){return fract(sin(n*91.7+f.w*17.3)*437.5);}
 void main(){float t=f.y,v=-1.,r=length(u);vec3 ink=vec3(.13,.05,.13);
+if(f.x>5.5){float y=u.y*.5+.5,w=y<.16?sqrt(max(0.,1.-pow((.16-y)/.16,2.)))*.8:.8*pow(1.-(y-.16)/.84,1.3);v=w-abs(u.x);if(v<0.)discard;float al=1.-smoothstep(.35,1.,y);vec3 c=mix(k,vec3(1.),smoothstep(.12,.4,v));gl_FragColor=vec4(c*al,al);return;}
+if(f.x>4.5){v=min(1.-r,length(u+vec2(.42,0.))-.9);if(v<0.)discard;float al=1.-smoothstep(.72,1.,t);vec3 c=mix(k,vec3(1.),smoothstep(.1,.24,v));c=mix(ink,c,smoothstep(.02,.05,v));gl_FragColor=vec4(c*al,al);return;}
 if(f.x>3.5){vec4 z=texture2D(co,u*.5+.5);if(z.a<.05)discard;float al=z.a*(1.-smoothstep(.9,1.,t));gl_FragColor=vec4(z.rgb*al,al);return;}
 if(f.x<.5){float an=atan(u.y,u.x),n=9.,q=an/6.2832*n+f.w,i=floor(q),x=abs(fract(q)-.5)*2.,L=.55+.45*h(i),g=1.-pow(1.-min(1.,t*2.6+.35),3.);
  float O=mix(.24,L,pow(x,2.2))*g,I=mix(.0,.95,smoothstep(.3,1.,t))*mix(.3,L*.95,pow(x,1.2));v=min(O-r,r-I);if(v<0.)discard;float e=smoothstep(.0,.05,O-r);vec3 c=mix(k,vec3(1.),smoothstep(.12,.26,O-r+.1*(1.-t)));c=mix(ink,c,smoothstep(.02,.05,v));gl_FragColor=vec4(c,1.);return;}
@@ -27,11 +29,13 @@ if(f.x<2.5){float d=9.;for(int i=0;i<4;i++){float n=float(i),q=n*1.57+f.w*6.;vec
   ring:(x,z,c,s=2,l=.32,y=.1)=>add(1,x,y,z,s,l,c),
   puff:(x,y,z,s=.6,c='#fff3e0',o)=>add(2,x,y,z,s,rn(.3,.42),c,0,{vx:rn(-1,1),vy:rn(.6,1.6),vz:rn(-.4,.4),...o}),
   cut:(x,y,z,c,s=1,d=0)=>add(3,x,y,z,s,.15,c,d),
+  moon:(x,z,a,c,s,v,l)=>add(5,x,1,z,s,l,c,-a,{vx:Math.cos(a)*v,vz:Math.sin(a)*v}),
+  fall:(x,z,c,s=2)=>add(6,x+2.2,8.4,z,s,.26,c,-.26,{vx:-2.2/.26,vy:-7/.26}),
   coins:(x,z,n,k=1)=>{let u=0;for(const p of P)if(p.on&&p.ty===4)u++;n=Math.min(low()?Math.ceil(n/2):n,44-u);for(let i=0;i<n;i++){const a=R()*6.28,v=rn(1.2,3.6)*k;add(4,x,.8,z,rn(.32,.42),9,'#fff',R()*6,{a:0,w:rn(9,16),dl:rn(0,.22),vx:Math.cos(a)*v,vy:rn(6,10),vz:Math.sin(a)*v*.7})}},
   // 쓰러질 때: 별 하나, 연기 셋, 바닥 고리
   die:(x,y,z,s,c)=>{add(0,x,y,z,.8+s*.75,.2,c,R()*6);const n=low()?2:3;for(let i=0;i<n;i++){const a=i/n*6.28+R();add(2,x+Math.cos(a)*.35*s,y*.6+Math.sin(a)*.25*s,z+.05,.42+.26*s,rn(.26,.38),'#fff6e6',0,{vx:Math.cos(a)*2.2,vy:Math.sin(a)*1.2+1,vz:0})}},
   lines:(c,a=1,l=.3)=>{const U=ln.material.uniforms;U.c.value.set(c);ln.a=a;lt=0;ll=l;ln.visible=true},
-  step:(dt,H,ar)=>{let hi=0;for(let i=0;i<N;i++){const p=P[i];if(!p.on){A[i*4+3]=0;continue}if(p.ty===4)stepC(p,dt,H);else{p.t+=dt/p.l;if(p.t>=1){p.on=0;A[i*4+3]=0;continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;const f=1-Math.min(1,dt*4);p.vx*=f;p.vy*=f}if(!p.on){A[i*4+3]=0;continue}hi=i+1;const j=i*4;A[j]=p.x;A[j+1]=p.y;A[j+2]=p.z;A[j+3]=p.s;B[j]=p.ty;B[j+1]=p.ty===4||p.ty===1?p.t:Math.min(.98,Math.floor(p.t*p.l*30+.5)/(p.l*30));B[j+2]=p.rot;B[j+3]=p.sd}
+  step:(dt,H,ar)=>{let hi=0;for(let i=0;i<N;i++){const p=P[i];if(!p.on){A[i*4+3]=0;continue}if(p.ty===4)stepC(p,dt,H);else{p.t+=dt/p.l;if(p.t>=1){p.on=0;A[i*4+3]=0;continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;const f=p.ty>4?1:1-Math.min(1,dt*4);p.vx*=f;p.vy*=f}if(!p.on){A[i*4+3]=0;continue}hi=i+1;const j=i*4;A[j]=p.x;A[j+1]=p.y;A[j+2]=p.z;A[j+3]=p.s;B[j]=p.ty;B[j+1]=p.ty===4||p.ty===1?p.t:Math.min(.98,Math.floor(p.t*p.l*30+.5)/(p.l*30));B[j+2]=p.rot;B[j+3]=p.sd}
    g.instanceCount=hi;m.visible=hi>0;if(hi)for(const t of[aa,bb,cc])t.needsUpdate=true;
    if(ln.visible){lt+=dt/ll;if(lt>=1)ln.visible=false;else{const U=ln.material.uniforms;U.a.value=ln.a*(1-lt*lt);U.s.value=Math.floor(lt*ll*24);U.r.value=ar}}},
   n:()=>P.filter(p=>p.on).length}};
