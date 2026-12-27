@@ -1,6 +1,6 @@
 import * as T from './three.module.min.js';
-import {SP,geo,SIZE,ACC,FN,EL,idOf,mat,G,skin,ready,heroSkin,propTex,envTex,propUri,PIC,face,heroPic,arcMat,rgeo,hgeo,heroRun,rmat,pose,setRig,foxF,foxN,HR as HPOSE,HRS,FV,DKM} from './gfx.js?v=76693025';
-import {icon as icon0} from './art.js?v=76693025';
+import {SP,geo,SIZE,ACC,FN,EL,idOf,mat,G,skin,ready,heroSkin,propTex,envTex,propUri,PIC,face,heroPic,arcMat,rgeo,hgeo,heroRun,rmat,pose,setRig,foxF,foxN,HR as HPOSE,HRS,FV,DKM} from './gfx.js?v=ea4e412d';
+import {icon as icon0} from './art.js?v=ea4e412d';
 window.NF??=1;
 const $=i=>document.getElementById(i),{sin,cos,PI,min,max,abs,floor,random,hypot,pow,sqrt}=Math,rnd=(a,b)=>a+random()*(b-a),cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,pick=a=>a[floor(random()*a.length)];
 const TN=['','일반','희귀','영웅','전설','신화'],TC=['','#dfeaec','#4fd070','#46a8ff','#b06bff','#ffb31f'];
@@ -1239,7 +1239,7 @@ function world(dt,rdt,t){LT=mode!=='load'&&!DD&&(DG?DG.rf?DG.tz||0:dgW():ztOf(S.
   if(combo&&ct>0)$('combo').style.setProperty('--v',S.s===10?cl(ct/4.2):S.fvg||0);if(fever>0)$('combo').style.setProperty('--v',cl(fever/RULE.fever))}
 let last=0,acc=0,fc=0,ft=0;const frame=now=>{requestAnimationFrame(frame);const rdt=min(.05,(now-last)/1000||.016);last=now;tick(rdt);if(mode!=='play'||document.hidden){ft=fc=0;return}ft+=rdt;fc++;if(ft>1.2){prFit(ft/fc,now);ft=fc=0}};
 // 버벅일 때만 그림을 조금 거칠게 한다. 거칠게 해도 안 빨라졌으면(절전 모드처럼 폰이 속도를 묶은 때) 바로 되돌리고 1분 반 동안 건드리지 않는다
-const PRN=min(PRM,max(1.5,PRM*.75));let prL=0,prF=0,prH=0,prU=0;const prFit=(f,now)=>{if(prL){if(f>prF*.93){pr=prL;size();prH=now+9e4}else prU=now+3e4;prL=0;acc=0}else if(f>.026&&pr>PRN&&now>prH){prL=pr;prF=f;pr=max(PRN,pr*.85);size()}else if(f<.0185&&pr<PRM&&now>prU){if(++acc>3){acc=0;pr=min(PRM,pr*1.1);size()}}else acc=0};
+const PRN=min(PRM,max(1.5,PRM*.75));let pfL=0,pfF=0,pfH=0,pfU=0;const prFit=(f,now)=>{if(pfL){if(f>pfF*.93){pr=pfL;size();pfH=now+9e4}else pfU=now+3e4;pfL=0;acc=0}else if(f>.026&&pr>PRN&&now>pfH){pfL=pr;pfF=f;pr=max(PRN,pr*.85);size()}else if(f<.0185&&pr<PRM&&now>pfU){if(++acc>3){acc=0;pr=min(PRM,pr*1.1);size()}}else acc=0};
 function tick(rdt){G.uT.value+=rdt;if(mode==='duel')return duelTick(rdt);G.uHp.value.set(H.x,H.z);const t=G.uT.value;if(mode==='stage'){shake=max(0,shake-rdt*1.2);return stage(rdt)}if(TP&&mode==='play'){TP.t+=rdt;if(TP.t>25)tipX();world(0,rdt,t);return}if(mode==='play')tipQ();if(mode!=='play')return mode==='sheet'?(sim(rdt),mode==='sheet'&&coreTick(rdt),mode==='sheet'&&(tick.s=(tick.s||0)+1)%3===0&&world(rdt*3,rdt*3,t),(tick.g=(tick.g||0)+rdt)>.5&&(tick.g=0,live()),0):0;
   tsT=max(0,tsT-rdt);const goal=tsT>0&&core?.22:1;ts+=(goal-ts)*min(1,rdt*10);stop=max(0,stop-rdt);const dt=rdt*ts*(stop>0?.04:1)*slF(rdt)*(rOn(3)&&!DG&&!DD&&S.s<10?2:1);sim(dt);if(mode==='play'){rlTick(rdt);ambT(rdt);if((ldT_-=rdt)<0){ldT_=20;ldGet()}}if(mode!=='play')return;coreTick(rdt);if(mode!=='play')return;world(dt,rdt,t)}
 // ───────── 친구 대결: 파티를 짧은 코드로 만들어 주고받는다. 서버 없이, 두 코드만 있으면 누구 폰에서나 결과가 같다
@@ -1272,11 +1272,11 @@ rmV=()=>{svV();const e=$('frl');if(!e)return;const l=frA();e.innerHTML=pbBt()+(C
 // 친구 유령: 최근 3일 안에 친구가 그 방에서 쓰러졌거나 들고 나간 자리. 위험 확률에는 영향이 없다
 cvGh=n=>frA().filter(f=>f.g?.n===n).slice(0,3).map(f=>`<span class="${f.g.l?'':'ok'}"><img alt="" src="${face(f.g.l&&f.g.i!=null?f.g.i:f.d.ms[0].id)}"><b>${esc(f.d.nick)}</b>${f.g.l?'여기서 쓰러졌어요':'여기까지 하고 들고 나갔어요'}</span>`).join('');
 // ── 다 같이 보스: 새 주소에서만. 판은 party.js에 있다
-let PB=null,CT_=null;const chIn=()=>import('./chat.js?v=76693025').then(m=>{CT_=m.init({S,live:room.live,snd,tone,toast,save,room:()=>PB?.room()||null,named:()=>rmMe(),closed:()=>PB?.size(),show:()=>mode==='play'&&!DG&&!going&&!TP,mount:b=>$('hud').append(b)});if(window.__t)window.__t.CH=CT_}).catch(()=>{}),
+let PB=null,CT_=null;const chIn=()=>import('./chat.js?v=ea4e412d').then(m=>{CT_=m.init({S,live:room.live,snd,tone,toast,save,room:()=>PB?.room()||null,named:()=>rmMe(),closed:()=>PB?.size(),show:()=>mode==='play'&&!DG&&!going&&!TP,mount:b=>$('hud').append(b)});if(window.__t)window.__t.CH=CT_}).catch(()=>{}),
 pbLk=w=>({sword:(SWORD[w[0]]||SWORD[0])[1],cloth:(CLOTH[w[1]]||CLOTH[0])[1],scarf:(CAPE[w[2]]||CAPE[0])[1],skin:SKN[w[3]]?w[3]:0,gi:w[4]>0&&w[4]<6?w[4]:0,gs:w[4]>0&&w[4]<6?`ui/i_w${w[4]}h.webp`:''}),
 pbLead=()=>S.party.map(get).filter(Boolean).sort((a,b)=>est(b).cp-est(a).cp)[0]?.id??0,
 pbOk=()=>(mode==='play'||mode==='sheet')&&!going&&!DG&&!A&&!TP&&!queue.length,
-pbIn=()=>import('./party.js?v=76693025').then(m=>{PB=m.init({S,snd,tone,noise,buzz,toast,save,usA,dkey,live:room.live,face:i=>face(SP[i]?i:0),heroPic,lookOf:pbLk,lead:pbLead,nSP:SP.length,can:pbOk,hush:()=>bgmHush(4000),gold:n=>{const g=floor(jkI()/60*n);S.gold+=g;gold();return fmt(g)},
+pbIn=()=>import('./party.js?v=ea4e412d').then(m=>{PB=m.init({S,snd,tone,noise,buzz,toast,save,usA,dkey,live:room.live,face:i=>face(SP[i]?i:0),heroPic,lookOf:pbLk,lead:pbLead,nSP:SP.length,can:pbOk,hush:()=>bgmHush(4000),gold:n=>{const g=floor(jkI()/60*n);S.gold+=g;gold();return fmt(g)},
  shade:()=>{const f=frA()[0];return f?{nm:f.d.nick.slice(0,6)+' 그림자',wr:[f.d.wear.h,f.d.wear.c,f.d.wear.k,f.d.wear.s||0,0],f:f.d.ms[0].id}:{nm:'그림자',wr:[3,3,2,0,0],f:12}},
  chat:t=>CT_?.open(t),chatShut:()=>CT_?.shut(),chatDraw:()=>CT_?.draw(),enter:()=>{if(!pbOk())return 0;shut();if(mode!=='play')return 0;mode='party';joy=null;return 1},leave:()=>{if(mode==='party')mode='play';badge();gold()}});if(window.__t)window.__t.PB=PB}).catch(()=>{}),
 pbBd=()=>{$('body').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{snd.ui();CT_?.open('a')});$('body').querySelectorAll('[data-pb]').forEach(b=>b.onclick=()=>{snd.ui();PB?.make()})},
