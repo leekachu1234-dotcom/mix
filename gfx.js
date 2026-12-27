@@ -1,7 +1,7 @@
 // 2D 그림을 게임 화면에 세우는 층: 그림 → 텍스처 → 늘 카메라를 보는 판
 import * as T from './three.module.min.js';
-import {RIG,RV,HR,HRS,hrOf,FOXR,rigU,setRig,pose,CUT,setLEG} from './rig.js?v=3ef54ae5';
-import {crownS,monster,prop,svg,uri} from './art.js?v=3ef54ae5';
+import {RIG,RV,HR,HRS,hrOf,FOXR,rigU,setRig,pose,CUT,setLEG} from './rig.js?v=ae0d0012';
+import {crownS,monster,prop,svg,uri} from './art.js?v=ae0d0012';
 T.ColorManagement.enabled=false;
 export const FAM=['beast','dragon','bird','plant','demon','metal','insect','mystery'],FN=['짐승','용','새','식물','악마','메탈','곤충','미스터리'],EL=['영혼','불','바람','물','암흑','얼음','빛','대지'];
 const PAL=[
@@ -118,7 +118,7 @@ export const skin=(m,id,sh=0,kg=0)=>{sh=+sh||0;kg=kg?1:0;const k=id+'_'+sh+'_'+k
 // 주인공: 여섯 자세가 한 줄로 든 그림. 검, 옷, 목도리 색만 다시 입힌다
 const HZ=384;const hsv=(r,g,b)=>{const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0;if(d)h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return[h*60,M?d/M:0,M/255]};
 const GHA={'hero':[[120,273],[106,258],[106,255],[224,224],[224,224],[242,278],[114,267],[114,267]],'s1':[[136,296],[112,274],[112,274],[220,291],[220,291],[222,297],[122,280],[122,280]],'s2':[[130,297],[112,285],[112,285],[216,294],[216,294],[222,300],[116,282],[116,282]],'s3':[[138,290],[112,267],[112,267],[214,291],[214,291],[218,296],[122,267],[122,267]],'s4':[[129,296],[99,285],[99,285],[216,279],[216,279],[216,285],[104,278],[104,278]]},GAN=[0,[32,24,42],[15,34,132],[21,35,156],[24,29,180],[26,35,172]];
-const heroCv=async(o,n)=>{const g_=o.gi>0&&!(o.skin>4);let c;if(!g_)return heroCv_(o,n);const nm=o.skin?'s'+o.skin:'hero';c=await heroCv_(o,n,1);const x=c.getContext('2d'),base=document.createElement('canvas');base.width=c.width;base.height=c.height;base.getContext('2d').drawImage(c,0,0);
+const heroCv=async(o,n)=>{const g_=o.gi>0&&!(o.skin>4);let c;if(!g_)return heroCv_(o,n);const nm=o.skin?'s'+o.skin:'hero';c=await heroCv_(o,n,1);const x=c.getContext('2d'),base=document.createElement('canvas');base.width=c.width;base.height=c.height;base.getContext('2d').drawImage(c,0,0);if(o.gi>5)return c;
  const gun=await img(o.gs),[ax,ay,w]=GAN[o.gi];
  for(let f=0;f<n;f++){gunAt(x,base,gun,ax,ay,w,o,nm,f)}return c};
 const gunAt=(x,base,gun,ax,ay,w,o,nm,f)=>{const k=w/64;const[hx,hy]=GHA[nm][f],fwd=f>2&&f<6,an=fwd?(f===5&&!o.skin?.5:0):2.25;x.save();x.beginPath();x.rect(f*HZ,0,HZ,HZ);x.clip();x.translate(f*HZ+hx,hy);x.rotate(an);if(!fwd)x.scale(1,-1);x.drawImage(gun,-ax*k,-ay*k,w,w*.75);x.restore();
@@ -126,7 +126,7 @@ const gunAt=(x,base,gun,ax,ay,w,o,nm,f)=>{const k=w/64;const[hx,hy]=GHA[nm][f],f
 const heroCv_=async(o,n,gn=0)=>{if(o.skin){const z=o.skin>4?512:HZ,c=document.createElement('canvas');c.width=z*n;c.height=z;if(z>HZ)gn=0;c.getContext('2d').drawImage(await img('mon/s'+o.skin+(gn?'g':'')+'.webp'),0,0);return c}const c=document.createElement('canvas');c.width=HZ*n;c.height=HZ;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(await img(gn?'mon/herog.webp':'mon/hero.webp'),0,0);const T3=k=>k?[1,3,5].map(i=>parseInt(k.slice(i,i+2),16)):null,A=T3(o.sword),B=T3(o.cloth),D=T3(o.scarf);
  if(A||B||D){const d=x.getImageData(0,0,HZ*n,HZ),p=d.data;for(let i=0;i<p.length;i+=4){if(p[i+3]<8)continue;const R=p[i],G_=p[i+1],b=p[i+2],[h,s,v]=hsv(R,G_,b),y=(i/4/(HZ*n)|0)/HZ;let t=null,k=0;if(A&&h>200&&h<245&&(s>.12||v>.8)&&v>.3){t=A;k=v*1.02}else if(D&&h>160&&h<200&&s>.4){t=D;k=v*1.45}else if(B&&h>12&&h<39&&s>.68&&v>.55&&y>.5&&y<.83){t=B;k=v}
   if(t){const w=t===A?Math.max(0,1-s*1.55)*.75:0;for(let q=0;q<3;q++)p[i+q]=Math.min(255,(t[q]+(255-t[q])*w)*k)}}x.putImageData(d,0,0)}return c};
-const hk=o=>(o.gi&&!(o.skin>4)?'g'+o.gi:'')+(o.skin?'skin'+o.skin:o.sword+'|'+o.cloth+'|'+o.scarf);
+const hk=o=>(o.gi&&!(o.skin>4)?'g'+Math.min(6,o.gi):'')+(o.skin?'skin'+o.skin:o.sword+'|'+o.cloth+'|'+o.scarf);
 export const heroSkin=(m,o)=>{const k='h'+hk(o),U=m.material.uniforms;U.uN.value=8;m.hv=-1;m.hc=null;setRig(m,hrOf(o.skin)[0]);U.uW.value=o.skin>4?4.65:o.skin?2.72*1.18:2.72;U.uOff.value=o.skin>4?.135:2.72*24/580;U.uFr.value=0;m.sk=k;return get(k,async()=>{const t=new T.CanvasTexture(await heroCv(o,8));t.colorSpace=T.NoColorSpace;t.premultiplyAlpha=true;t.anisotropy=4;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;return t}).p.then(t=>{if(m.sk===k)U.map.value=m.hm=t;m.hk=k;heroCuts(m,o,k)})};
 // 주인공을 윗몸과 두 다리로 나눈다: 달리는 자세(0), 총 겨눈 자세(1). 다리는 선 자세에서 가져온다
 const HCT={hero:{L:[[118,296,181,157],[184,292,262,210]],c:[180,283,178,283],p:[[86,384,86,304,108,292,124,287,135,288,152,295,167,302,177,297,187,286,205,293,212,286,214,272,226,268,300,268,300,384],[55,384,55,330,85,300,105,286,128,288,150,296,164,302,174,293,186,287,197,282,201,267,230,268,300,300,300,384]]},
@@ -141,7 +141,7 @@ const cutG=async(o,C)=>{const Z=C.z,q=Z/384,A=await heroCv_(o,8),c=document.crea
  const cy=C.c[1];[1,0].forEach((k,i)=>{const[x0,y0,x1,lx]=C.L[k],w=x1-x0,X=Z+i*Z/2,dx=X+90*q-(lx-x0),oy=50*q-cy,h=Z-8-y0;x.save();x.beginPath();x.rect(X+1,0,Z/2-2,Z/2);x.clip();x.drawImage(B,x0,y0,w,h,dx,y0+oy,w,h);x.drawImage(B,x0,y0+1,w,2,dx,cy-14*q+oy,w,y0-cy+14*q+1);x.restore()});return c};
 const cutCv=async(o,v)=>{if(o.skin>4)return cutG(o,HCT['s'+o.skin]);const nm=o.skin?'s'+o.skin:'hero',C=HCT[nm],fr=v?4:1,A=await heroCv_(o,8,o.gi>0),B=await heroCv_(o,1,1),c=document.createElement('canvas');c.width=768;c.height=384;const x=c.getContext('2d');
  x.drawImage(A,fr*HZ,0,HZ,HZ,0,0,HZ,HZ);x.save();x.globalCompositeOperation='destination-out';x.beginPath();const p=C.p[v];for(let i=0;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.closePath();x.fill();x.restore();
- if(o.gi>0){const t=document.createElement('canvas');t.width=HZ*8;t.height=HZ;const y=t.getContext('2d');y.drawImage(c,fr*HZ,0);const base=document.createElement('canvas');base.width=HZ*8;base.height=HZ;base.getContext('2d').drawImage(t,0,0);const[ax,ay,w]=GAN[o.gi];gunAt(y,base,await img(o.gs),ax,ay,w,o,nm,fr);x.clearRect(0,0,HZ,HZ);x.drawImage(t,fr*HZ,0,HZ,HZ,0,0,HZ,HZ)}
+ if(o.gi>0&&o.gi<6){const t=document.createElement('canvas');t.width=HZ*8;t.height=HZ;const y=t.getContext('2d');y.drawImage(c,fr*HZ,0);const base=document.createElement('canvas');base.width=HZ*8;base.height=HZ;base.getContext('2d').drawImage(t,0,0);const[ax,ay,w]=GAN[o.gi];gunAt(y,base,await img(o.gs),ax,ay,w,o,nm,fr);x.clearRect(0,0,HZ,HZ);x.drawImage(t,fr*HZ,0,HZ,HZ,0,0,HZ,HZ)}
  const cx=C.c[v*2],cy=C.c[v*2+1];[1,0].forEach((k,i)=>{const[x0,y0,x1,lx]=C.L[k],w=x1-x0,X=384+i*192,dx=X+96-6-(lx-x0),oy=96-46-cy;x.save();x.beginPath();x.rect(X+1,0,190,192);x.clip();x.drawImage(B,x0,y0,w,376-y0,dx,y0+oy,w,376-y0);C.e?x.drawImage(B,C.e[0],C.e[1],C.e[2],3,96-6+X-19,cy-16+oy,36,y0-cy+18):x.drawImage(B,x0,y0+1,w,2,dx,cy-16+oy,w,y0-cy+17);x.restore()});return c};
 const heroCuts=(m,o,k)=>{const e=[0,1].map(v=>get('c'+v+k,async()=>{const t=new T.CanvasTexture(await cutCv(o,v));t.colorSpace=T.NoColorSpace;t.premultiplyAlpha=true;t.anisotropy=4;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;return t}));Promise.all(e.map(q=>q.p)).then(t=>{if(m.hk===k&&t.every(q=>q!==blank)){m.hc=t;m.hn=o.skin?'s'+o.skin:'hero'}})};
 // v 0 달리기, 1 겨누고 달리기, -1 원래 그림으로
