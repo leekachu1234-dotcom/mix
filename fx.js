@@ -6,10 +6,12 @@ export const init=({W,low=()=>0,tick=()=>{}})=>{
  const A=new Float32Array(N*4),B=new Float32Array(N*4),C=new Float32Array(N*3),P=Array.from({length:N},()=>({on:0})),tc=new T.Color(),q=new T.PlaneGeometry(2,2),g=new T.InstancedBufferGeometry();g.index=q.index;g.setAttribute('position',q.attributes.position);g.setAttribute('uv',q.attributes.uv);
  const at=(n,a,k)=>{const t=new T.InstancedBufferAttribute(a,k);t.setUsage(T.DynamicDrawUsage);g.setAttribute(n,t);return t},aa=at('a',A,4),bb=at('b',B,4),cc=at('c',C,3);g.instanceCount=0;
  const coin=new T.TextureLoader().load('ui/i_gold.webp');coin.colorSpace=T.NoColorSpace;
- const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,premultipliedAlpha:true,uniforms:{co:{value:coin}},vertexShader:`attribute vec4 a,b;attribute vec3 c;varying vec2 u;varying vec4 f;varying vec3 k;void main(){u=position.xy;f=b;k=c;vec2 p=u*a.w;if(b.x<.5||b.x>2.5&&b.x<3.5)p.x*=b.x<.5?1.25:2.3;if(b.x>.5&&b.x<1.5)p.y*=.42;if(b.x>5.5)p.x*=.3;if(b.x>3.5&&b.x<4.5)p.x*=max(.16,abs(cos(b.z)));else{float s=sin(b.z),d=cos(b.z);p=vec2(p.x*d-p.y*s,p.x*s+p.y*d);}vec4 q=viewMatrix*vec4(a.xyz,1.);q.xy+=p;gl_Position=projectionMatrix*q;}`,
+ const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,premultipliedAlpha:true,uniforms:{co:{value:coin}},vertexShader:`attribute vec4 a,b;attribute vec3 c;varying vec2 u;varying vec4 f;varying vec3 k;void main(){u=position.xy;f=b;k=c;vec2 p=u*a.w;if(b.x<.5||b.x>2.5&&b.x<3.5)p.x*=b.x<.5?1.25:2.3;if(b.x>.5&&b.x<1.5)p.y*=.42;if(b.x>5.5&&b.x<6.5)p.x*=.3;if(b.x>6.5&&b.x<7.5)p.y*=min(.6,.8/max(a.w,.2));if(b.x>3.5&&b.x<4.5)p.x*=max(.16,abs(cos(b.z)));else{float s=sin(b.z),d=cos(b.z);p=vec2(p.x*d-p.y*s,p.x*s+p.y*d);}vec4 q=viewMatrix*vec4(a.xyz,1.);q.xy+=p;gl_Position=projectionMatrix*q;}`,
  fragmentShader:`varying vec2 u;varying vec4 f;varying vec3 k;uniform sampler2D co;
 float h(float n){return fract(sin(n*91.7+f.w*17.3)*437.5);}
 void main(){float t=f.y,v=-1.,r=length(u);vec3 ink=vec3(.13,.05,.13);
+if(f.x>7.5){float w=.05*sin(atan(u.y,u.x)*7.+f.w+t*9.);v=.86+w-r;if(v<0.)discard;float g=length(u-vec2(-.25,.3));vec3 c=mix(k,vec3(1.),smoothstep(.75,.0,g));c=mix(c,k*.35,smoothstep(.55,1.15,g));c=mix(ink,c,smoothstep(.05,.1,v));gl_FragColor=vec4(c,1.);return;}
+if(f.x>6.5){float q=(u.x*.5+.5)*7.,i=floor(q),x=fract(q),s=floor(t*5.),A=(h(i+s*13.)-.5)*1.1*step(.5,i),B=(h(i+1.+s*13.)-.5)*1.1*step(i,5.5);v=.3*(1.-t*.6)-abs(u.y-mix(A,B,x));if(v<0.)discard;float al=1.-smoothstep(.6,1.,t);vec3 c=mix(k,vec3(1.),smoothstep(.08,.2,v));c=mix(ink,c,smoothstep(.02,.06,v));gl_FragColor=vec4(c*al,al);return;}
 if(f.x>5.5){float y=u.y*.5+.5,w=y<.16?sqrt(max(0.,1.-pow((.16-y)/.16,2.)))*.8:.8*pow(1.-(y-.16)/.84,1.3);v=w-abs(u.x);if(v<0.)discard;float al=1.-smoothstep(.35,1.,y);vec3 c=mix(k,vec3(1.),smoothstep(.12,.4,v));gl_FragColor=vec4(c*al,al);return;}
 if(f.x>4.5){v=min(1.-r,length(u+vec2(.42,0.))-.9);if(v<0.)discard;float al=1.-smoothstep(.72,1.,t);vec3 c=mix(k,vec3(1.),smoothstep(.1,.24,v));c=mix(ink,c,smoothstep(.02,.05,v));gl_FragColor=vec4(c*al,al);return;}
 if(f.x>3.5){vec4 z=texture2D(co,u*.5+.5);if(z.a<.05)discard;float al=z.a*(1.-smoothstep(.9,1.,t));gl_FragColor=vec4(z.rgb*al,al);return;}
@@ -33,6 +35,8 @@ if(f.x<2.5){float d=9.;for(int i=0;i<4;i++){float n=float(i),q=n*1.57+f.w*6.;vec
   cut:(x,y,z,c,s=1,d=0)=>add(3,x,y,z,s,.15,c,d),
   moon:(x,z,a,c,s,v,l)=>add(5,x,1,z,s,l,c,-a,{vx:Math.cos(a)*v,vz:Math.sin(a)*v}),
   fall:(x,z,c,s=2)=>add(6,x+2.2,8.4,z,s,.26,c,-.26,{vx:-2.2/.26,vy:-7/.26}),
+  bolt:(x,y,z,L,a,c,l=.3)=>add(7,x,y,z,L,l,c,a),
+  orb:(x,z,c,s=1.6,l=.42)=>add(8,x+3,9.5,z,s,l,c,0,{vx:-3/l,vy:-(9.5-s*.5)/l}),
   coins:(x,z,n,k=1)=>{let u=0;for(const p of P)if(p.on&&p.ty===4)u++;n=Math.min(low()?Math.ceil(n/2):n,44-u);for(let i=0;i<n;i++){const a=R()*6.28,v=rn(1.2,3.6)*k;add(4,x,.8,z,rn(.32,.42),9,'#fff',R()*6,{a:0,w:rn(9,16),dl:rn(0,.22),vx:Math.cos(a)*v,vy:rn(6,10),vz:Math.sin(a)*v*.7})}},
   // 쓰러질 때: 별 하나, 연기 셋, 바닥 고리
   die:(x,y,z,s,c)=>{add(0,x,y,z,.8+s*.75,.2,c,R()*6);const n=low()?2:3;for(let i=0;i<n;i++){const a=i/n*6.28+R();add(2,x+Math.cos(a)*.35*s,y*.6+Math.sin(a)*.25*s,z+.05,.42+.26*s,rn(.26,.38),'#fff6e6',0,{vx:Math.cos(a)*2.2,vy:Math.sin(a)*1.2+1,vz:0})}},
