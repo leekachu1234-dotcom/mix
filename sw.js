@@ -3,7 +3,7 @@ const C='mix-1';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await clients.claim()})()));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;
- const img=/\.(webp|png|jpg)$/.test(u.pathname),ver=/\.js$/.test(u.pathname)&&u.search.startsWith('?v=');
+ const img=/\.(webp|png|jpg|mp3|flac)$/.test(u.pathname),ver=/\.js$/.test(u.pathname)&&u.search.startsWith('?v=');
  e.respondWith((async()=>{const c=await caches.open(C),h=await c.match(q);
   const net=()=>fetch(q).then(r=>{if(r.ok&&r.status===200)c.put(q,r.clone()).catch(()=>{});return r});
   if(h&&ver)return h;
