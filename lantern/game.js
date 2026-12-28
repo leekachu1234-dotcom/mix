@@ -54,12 +54,14 @@ const hitDmg=(mul=1)=>{const c=rnd()<ST.crit;return[ST.atk*mul*(c?ST.cd:1)*(.92+
 function roll(t){let r=rnd(),i=t.length-1;for(;i>0;i--){if(r<t[i])return i;r-=t[i]}return 0}
 function mkItem(c,g,sl){const k=Object.keys(SLOTS);return{id:S.id++,s:sl||k[Math.floor(rnd()*6)],c,g,e:0}}
 const value=i=>Math.ceil(mobGold(i.c*10+4)*[4,9,30,160,900,4000][i.g]);
-function gain(i,quiet){if(i.g<S.sell&&i.g<3&&ip(i)<=ip(S.eq[i.s])&&!canMove(i)){if(!dexAdd(i))S.gold+=value(i);return}
+// 무엇을 주웠는지 화면 왼쪽에 카드로 보여 줍니다
+function got(ic,n,d,c){const e=$('loot');if(!e||S.cls<0)return;const b=document.createElement('div');b.style.setProperty('--c',c);b.innerHTML=`<img src="${ic}" alt=""><span><b></b><small></small></span>`;b.querySelector('b').textContent=n;b.querySelector('small').textContent=d;e.prepend(b);while(e.children.length>3)e.lastChild.remove();setTimeout(()=>b.remove(),4200)}
+function gain(i,quiet){if(i.g<S.sell&&i.g<3&&ip(i)<=ip(S.eq[i.s])&&!canMove(i)){if(!dexAdd(i)){S.gold+=value(i);if(!quiet)got(icon(i.s,GC[i.g],i.c%10),itemName(i),'바로 팔아 골드 +'+fmt(value(i)),GC[i.g])}else if(!quiet)got(icon(i.s,GC[i.g],i.c%10),itemName(i),'장비 도감에 새로 등록',GC[i.g]);return}
   if(S.bag.length>=80){const j=S.bag.findIndex(b=>b.g<2);if(j<0){if(i.g<3){S.gold+=value(i);return}}else S.gold+=value(S.bag.splice(j,1)[0])}
-  S.bag.push(i);if(!quiet&&i.g>=2)fall(GC[i.g],i.s,i.g,()=>{log(itemName(i)+' 획득',GC[i.g]);if(i.g>=3)news('item',itemName(i)+' 획득!');if(i.g>=3)big(itemName(i),i.g===5?'유일! 이 땅에 하나뿐인 이름':i.g===4?'전설 장비 획득!':'영웅 장비 획득',GC[i.g],icon(i.s,GC[i.g],i.c%10),i.g)})}
+  i.nw=1;S.bag.push(i);if(!quiet){const o=ip(S.eq[i.s]),u=ip(i)/Math.max(.01,o);got(icon(i.s,GC[i.g],i.c%10),itemName(i),!o?'빈칸에 입을 수 있어요':u>1.001?'지금 것보다 '+(u>9?'훨씬':Math.round((u-1)*100)+'%')+' 셈':'가방에 넣었어요',GC[i.g])}if(!quiet&&i.g>=2)fall(GC[i.g],i.s,i.g,()=>{log(itemName(i)+' 획득',GC[i.g]);if(i.g>=3)news('item',itemName(i)+' 획득!');if(i.g>=3)big(itemName(i),i.g===5?'유일! 이 땅에 하나뿐인 이름':i.g===4?'전설 장비 획득!':'영웅 장비 획득',GC[i.g],icon(i.s,GC[i.g],i.c%10),i.g)})}
 function gainMask(id,quiet){const nw=own('card',id),m=CARD[id];if(nw&&m.g>=3)news('card',GR[m.g]+' '+m.n+' 카드 획득!');if(!quiet)fall(GC[m.g],'prot',nw?Math.max(3,m.g):1,()=>nw?big(m.n+' 카드',GR[m.g]+' 변신 카드 첫 획득!',GC[m.g],portrait(m.c+''+m.k,m.m,m.k===2),Math.max(3,m.g)):log(m.n+' 카드 +1',GC[m.g]))}
 const SK=[['w','h','g'],['a','b','n']],pickK=()=>{const h=S.hunt;return h<0?(rnd()<.5?0:1):rnd()<.8?h:1-h};
-function loot(c,k,mult,quiet,st=S.stage){const B=k===2,T=x=>B?1:trait(st,x);if(!B)mult*=ST.drop;const add=(key,p,n,col)=>{if(rnd()<p){S[key]++;if(!quiet)log(n+' +1',col)}};
+function loot(c,k,mult,quiet,st=S.stage){const B=k===2,T=x=>B?1:trait(st,x);if(!B)mult*=ST.drop;const add=(key,p,n,col)=>{if(rnd()<p){S[key]++;if(!quiet)got(icon(key==='star'?'star':key==='prot'?'prot':'pouch'),n+' +1',ITEM[key]?ITEM[key][1]:'',col)}};
   if(rnd()<(B?DROP.bossItem:DROP.item*mult*T('item')))gain(mkItem(c,roll(B?DROP.bossGrade:DROP.grade),B?null:pick(SK[k])),quiet);
   for(const key of B?['ws','as']:[scKey(c)]){const p=B?DROP.bossScroll:scRate(c,k)*mult*T('sc');if(!p)continue;S.mc[key]+=p;if(rnd()>=p&&S.mc[key]<3)continue;S.mc[key]=0;S[key]++;if(!quiet)fall(scCol[key],'scroll',key==='ws'?4:3,()=>big(scName[key]+'!',key==='ws'?'검을 지를 한 장이 생겼어요':'갑옷을 지를 한 장이 생겼어요',scCol[key],icon('scroll',scCol[key]),3))}
   if(rnd()<(B?DROP.bossStar:DROP.star*mult*T('star'))){S.star++;if(!quiet)fall('#ffe28a','scroll',2,()=>big('별빛 주문서','한 번에 최대 +3','#ffe28a',icon('scroll'),2))}
