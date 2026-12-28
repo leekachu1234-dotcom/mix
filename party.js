@@ -37,7 +37,7 @@ const judge0=(G,pos)=>{const{ty,T,Q,M,L,nr}=G;if(ty==='s'){if(pos.some(p=>T[p]==
 // 그림자가 설 자리: 사람들이 선 곳을 보고 모자란 자리를 채운다
 export const fill=(G,pos,free,R)=>{let best=null,bs=-1;const n=9**free.length;for(let i=0;i<n;i++){const q=[...pos];let v=i;for(const f of free){q[f]=v%9;v=Math.floor(v/9)}const own=G.ty==='i'||G.ty==='v'?free.filter(f=>G.T[q[f]]===G.Q[f]).length*3:0,s=(judge(G,q)[0]?10:0)+own+free.filter(f=>G.T[q[f]]!=='r').length+R()*.5;if(s>bs){bs=s;best=q}}return best};
 
-import{clean}from'./chat.js?v=95e9a859';
+import{clean}from'./chat.js?v=9b0afd70';
 export function init(D){
  const{S,snd,tone,noise,buzz,live}=D,$=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),im=new Map(),pic=u=>{let i=im.get(u);if(!i){i=new Image();i.src=u;im.set(u,i)}return i.complete&&i.naturalWidth?i:null};
  let me='',all={},rec=null,on=0,cv,x,W=0,H=0,dp=1,raf=0,F=null,hidden=new Set(),beat=0,rmH='',HU={},shownCall='';
