@@ -185,7 +185,7 @@ export const HRS=HR0.map((q,i)=>({h:[wx(q.h[0]),wy(q.h[1]),wr_(q.h[2]),wr_(q.h[3
 // 양손검 스킨: 칸 512, 몸이 작게 들어가고 칼이 길다. 좌표는 칸 안의 px
 const G_=(h,a,l=[])=>({h:[h[0]/512,h[1]/512,.1,.095],f:a.map(([x,y,X,Y,r,...k])=>[x/512,y/512,X/512,Y/512,r,...k]),l});
 export const HRG=[G_([256,300],[[226,344,180,362,.045,.18,3],[222,402,200,418,.03,.09,2.4]],[[.418,.12,.05,0],[.565,.12,.05,P]]),G_([278,304],[[238,362,180,372,.045,.2,9],[232,392,200,408,.03,.12,8]]),G_([278,304],[[238,362,180,372,.045,.2,9],[232,392,200,408,.03,.12,8]]),G_([290,328],[[238,372,168,372,.045,.2,5],[232,418,196,434,.03,.1,3],[262,300,70,236,.09,0,0,'a']]),G_([268,320],[[240,352,182,360,.045,.22,5],[232,408,196,428,.03,.1,3],[300,400,470,490,.08,0,0,'a']]),G_([276,322],[[250,362,192,364,.045,.22,5],[250,415,222,428,.03,.1,3],[300,420,480,500,.08,0,0,'a']]),G_([312,304],[[268,364,206,372,.045,.2,9],[262,392,232,408,.03,.12,8]]),G_([312,304],[[268,364,206,372,.045,.2,9],[262,392,232,408,.03,.12,8]])];
-export const hrOf=s=>s===5?HRG:s?HRS:HR;
+export const hrOf=s=>s===5?HRG:s?HRS:HR2;
 export const RV=`uniform vec4 uA[5],uL[4],uHd;uniform vec4 uF[5];uniform vec4 uHm,uBd;uniform vec3 uGt;uniform float uBr;uniform vec4 uSp;uniform vec2 uHy;
 vec2 rt(vec2 p,float a){float s=sin(a),c=cos(a);return vec2(p.x*c-p.y*s,p.x*s+p.y*c);}
 uniform vec4 uLp[4];uniform vec2 uLc[4];uniform float uCut;uniform vec3 uSt;
@@ -217,7 +217,7 @@ export const pose=(m,{t=0,ph=0,mv=0,at=0,lg=0,tg=lg,arm=0,leg=0})=>{const r=m.rg
  const q=r.l.length>2;U.uSt.value.set((q?.52:.6)*mv,.34*mv,mv);U.uGt.value.set(ph,.062*mv,.075*mv);U.uBd.value.set(r.l.length?Math.abs(sn(ph))*.028*mv:0,(-lg*.4+hit*.1-wn*.08)*Math.min(1.2,s),(q?sn(ph*2)*.045:sn(ph)*.05)*mv*(r.hop?1.3:1)-hit*(q?.1:.24)+wn*(q?.13:.17)-lg*.12,r.wave?r.wave*(.25+mv):0)};
 // ───────── 움직임 층(mo2). 부위마다 진짜 용수철을 달아, 몸이 빨라지고 느려질 때 제 무게만큼 뒤따라오게 한다
 // 부위의 방향과 길이에서 빠르기를 정한다: 짧은 귀는 빨리, 긴 꼬리는 천천히. 뼈처럼 단단한 팔은 덜 흔들린다
-const moRig=r=>r.mo||(r.mo=(()=>{const n=r.l.length;return{n,hip:n?Math.max(.16,Math.min(.36,r.l.reduce((a,l)=>a+l[1],0)/n+.08)):.3,leg:n?r.l.reduce((a,l)=>a+l[1],0)/n:0,f:r.f.map((f,i)=>{const dx=f[2]-f[0],dy=f[1]-f[3],L=Math.hypot(dx,dy)||.1,a=f[5]||0,A=Math.abs(a);return{x:dx/L,y:dy/L,w:Math.min(26,Math.max(11,8/Math.sqrt(L))),fl:.25+Math.min(1,A*5)*.75,a,A,sp:f[6]||2,k:typeof f[7]==='number'?f[7]:0,s:typeof f[7]==='string'?f[7]:'',p:i*2.4+(r.id||0)*.7}})}})());
+const moRig=r=>r.mo||(r.mo=(()=>{const n=r.l.length;return{n,hip:n?Math.max(.16,Math.min(.36,r.l.reduce((a,l)=>a+l[1],0)/n+.08)):.3,leg:n?r.l.reduce((a,l)=>a+l[1],0)/n:0,f:r.f.map((f,i)=>{const dx=f[2]-f[0],dy=f[1]-f[3],L=Math.hypot(dx,dy)||.1,a=f[5]||0,A=Math.abs(a);return{x:dx/L,y:dy/L,w:Math.min(26,Math.max(11,8/Math.sqrt(L))),fl:.25+Math.min(1,A*5)*.75,a,A,sp:f[6]||2,k:typeof f[7]==='number'?f[7]:0,s:typeof f[7]==='string'?f[7]:'',p:i*2.4+(r.pi??r.id??0)*.7}})}})());
 export const moNew=()=>({th:new Float32Array(5),v:new Float32Array(5),c:0,cv:0,b:0,bv:0,h:0,hv:0,hx:0,hy:0,out:new Float32Array(14),res:new Float32Array(14),st:-1,an:null,tau:.06,px:0,py:0,vx:0,vy:0,D:1,ok:0,seed:0,fg:0,fk:0,ft:0,fp:0,kick:0});
 // 부위 하나를 튕긴다(귀 털기, 꼬리 치기)
 export const moKick=(m,o,i,v)=>{const q=m.rg&&moRig(m.rg);if(q?.f[i])o.v[i]+=v*q.f[i].fl};
@@ -242,3 +242,5 @@ export const moGo=(m,o,dt,t,ax,ay,p)=>{const r=m.rg;if(!r)return;const q=moRig(r
 // 주인공처럼 pose()가 정한 자세 위에 관성과 비틀기만 얹는다
 export const moAdd=(m,o,dt,ax,ay,p,hip)=>{const U=m.material.uniforms,h=dt>.05?.05:dt;ax=moC(ax,90);if(h>.0005){let W=18;o.cv+=(-o.c*W*W-o.cv*W*.75)*h+moC(ay,140)*h*.0085*p.in*p.cg;o.cv=moC(o.cv,3);o.c=Math.max(-.04,Math.min(.08,o.c+o.cv*h));W=16;o.bv+=(-o.b*W*W-o.bv*W*.7)*h-ax*h*.03*p.in;o.bv=moC(o.bv,5);o.b=moC(o.b+o.bv*h,.17);W=13;o.hv+=(-o.h*W*W-o.hv*W*.62)*h+ax*h*.035*p.in;o.hv=moC(o.hv,5);o.h=moC(o.h+o.hv*h,.18)}
  U.uSp.value.set(Math.max(-.05,Math.min(.11,o.c+p.c)),p.hip,p.cz,0);U.uHy.value.set(hip,p.pt);U.uBd.value.y+=moC(o.b+p.ln,.24);const M=U.uHm.value;M.z+=moC(o.h+p.hr,.26);M.w=moC(p.yaw,.35);U.uBr.value+=p.br};
+// 새 주인공 그림의 뼈대: 머리와 목도리만 흔들린다
+export const HR2=[N_([196,136,.25,.2],[[164,200,83,211,.085,.2,5]]),N_([210,129,.25,.2],[[157,193,78,190,.085,.2,5]]),N_([204,122,.25,.2],[[154,179,82,171,.085,.2,5]]),N_([210,129,.25,.2],[[164,197,71,208,.085,.2,5]]),N_([213,141,.25,.2],[[164,198,83,208,.085,.2,5]]),N_([229,148,.25,.2],[[168,162,94,151,.085,.2,5]]),N_([191,141,.25,.2],[[159,190,77,205,.085,.2,5]]),N_([223,133,.25,.2],[[151,162,75,148,.085,.2,5]])];
