@@ -186,30 +186,59 @@ export const HRS=HR0.map((q,i)=>({h:[wx(q.h[0]),wy(q.h[1]),wr_(q.h[2]),wr_(q.h[3
 const G_=(h,a,l=[])=>({h:[h[0]/512,h[1]/512,.1,.095],f:a.map(([x,y,X,Y,r,...k])=>[x/512,y/512,X/512,Y/512,r,...k]),l});
 export const HRG=[G_([256,300],[[226,344,180,362,.045,.18,3],[222,402,200,418,.03,.09,2.4]],[[.418,.12,.05,0],[.565,.12,.05,P]]),G_([278,304],[[238,362,180,372,.045,.2,9],[232,392,200,408,.03,.12,8]]),G_([278,304],[[238,362,180,372,.045,.2,9],[232,392,200,408,.03,.12,8]]),G_([290,328],[[238,372,168,372,.045,.2,5],[232,418,196,434,.03,.1,3],[262,300,70,236,.09,0,0,'a']]),G_([268,320],[[240,352,182,360,.045,.22,5],[232,408,196,428,.03,.1,3],[300,400,470,490,.08,0,0,'a']]),G_([276,322],[[250,362,192,364,.045,.22,5],[250,415,222,428,.03,.1,3],[300,420,480,500,.08,0,0,'a']]),G_([312,304],[[268,364,206,372,.045,.2,9],[262,392,232,408,.03,.12,8]]),G_([312,304],[[268,364,206,372,.045,.2,9],[262,392,232,408,.03,.12,8]])];
 export const hrOf=s=>s===5?HRG:s?HRS:HR;
-export const RV=`uniform vec4 uA[5],uL[4],uHd;uniform vec4 uF[5];uniform vec4 uHm,uBd;uniform vec3 uGt;uniform float uBr;
+export const RV=`uniform vec4 uA[5],uL[4],uHd;uniform vec4 uF[5];uniform vec4 uHm,uBd;uniform vec3 uGt;uniform float uBr;uniform vec4 uSp;uniform vec2 uHy;
 vec2 rt(vec2 p,float a){float s=sin(a),c=cos(a);return vec2(p.x*c-p.y*s,p.x*s+p.y*c);}
 uniform vec4 uLp[4];uniform vec2 uLc[4];uniform float uCut;uniform vec3 uSt;
+vec2 gt(float a){float u=fract(a*.1591549);if(u>=.5)return vec2(4.*u-3.,0.);float v=u*2.;return vec2(((8.*v-12.)*v+2.)*v+1.,sin(3.14159*pow(v,.8)));}
 vec2 rig(vec2 p){vec2 o=p;
 for(int i=0;i<5;i++){if(uF[i].x<=0.)continue;vec2 A=uA[i].xy,d=uA[i].zw-A,q=o-A;float t=dot(q,d)/dot(d,d);float ct=clamp(t,0.,1.08);float ds=length(q-d*ct);float w=(1.-smoothstep(uF[i].x*.6,uF[i].x*1.55,ds))*smoothstep(0.,.35,ct);p+=(rt(q,(uF[i].w>.5?uF[i].y*smoothstep(0.,.4,ct):uF[i].y*min(ct,1.)+uF[i].z*min(ct,1.2)*ct))-q)*w;}
-if(uHd.z>0.){vec2 c=uHd.xy,pv=c-vec2(0.,uHd.w*.8);float r=length((o-c)/uHd.zw),w=1.-smoothstep(.7,1.2,r);p+=(uHm.xy+rt(p-pv,uHm.z)-(p-pv))*w;}
+if(uHd.z>0.){vec2 c=uHd.xy,pv=c-vec2(0.,uHd.w*.8);float r=length((o-c)/uHd.zw),w=1.-smoothstep(.7,1.2,r);float b=max(0.,1.-r*r);p+=(uHm.xy+rt(p-pv,uHm.z)-(p-pv))*w+vec2(uHm.w*uHd.z,uHy.y)*b*b;}
 float y=o.y-.045,sw=0.;vec2 dl=vec2(0.);
-for(int i=0;i<4;i++){if(uCut>.5||uL[i].z<=0.)continue;float e=(o.x-uL[i].x)/uL[i].z,w=exp(-e*e),k=1.-smoothstep(.02,uL[i].y,y);float a=uGt.x+uL[i].w;dl+=w*k*vec2(-cos(a)*uGt.y,max(0.,sin(a))*uGt.z);sw+=w;}
+for(int i=0;i<4;i++){if(uCut>.5||uL[i].z<=0.)continue;float e=(o.x-uL[i].x)/uL[i].z,w=exp(-e*e),k=1.-smoothstep(.02,uL[i].y,y);vec2 G=gt(uGt.x+uL[i].w);dl+=w*k*vec2(-G.x*uGt.y,G.y*uGt.z);sw+=w;}
 p+=dl/max(1.,sw);
 float up=smoothstep(.02,.3,y);p.y+=uBd.x*up+uBr*up*(.5+y);p.x*=1.+uBr*.5*up;
 p+=(rt(p-vec2(0.,.3),uBd.z)-(p-vec2(0.,.3)))*up;
 if(uBd.w>0.){float a=uGt.x+o.x*9.;p.y+=sin(a)*uBd.w*smoothstep(0.,.25,o.y);p.x+=cos(a)*uBd.w*.9;}
+float S=smoothstep(.02,uHy.x,o.y),W=smoothstep(uHy.x*.6,uHy.x+.3,o.y);p.y-=uSp.x*S;p.x+=p.x*uSp.x*1.6*S*(1.-W*.75)+uSp.y*S;vec2 pv=vec2(uSp.y,uHy.x);p+=(rt(p-pv,uSp.z)-(p-pv))*W;
 float yy=max(0.,p.y-.045);p.x+=uBd.y*yy*yy*1.3+uBd.y*yy*.35;p.y-=abs(uBd.y)*yy*yy*.25;return p;}
 // 다리 한 짝: 엉덩이에 매달려 앞뒤로 흔들리고, 앞으로 올 때 무릎을 접으며 든다
-vec2 legp(vec2 o,int k){o=(o-vec2(0.,.5))*.5+(k==0?uLc[0]:k==1?uLc[1]:k==2?uLc[2]:uLc[3]);vec4 P=k==0?uLp[0]:k==1?uLp[1]:k==2?uLp[2]:uLp[3];if(P.w<.5)return vec2(0.,-9.);float ph=uGt.x+(k==0?uL[0].w:k==1?uL[1].w:k==2?uL[2].w:uL[3].w);vec2 h=P.xy,d=o-h;float q=clamp(-d.y/P.z,0.,1.),S=sin(ph),C=cos(ph),up=max(0.,S);
-vec2 b=rig(h)-h;float hd=1.-q*q*(1.-uSt.z);float an=-C*uSt.x,bn=up*uSt.x*1.45*clamp((P.z-.05)/.15,.2,1.);vec2 kn=vec2(0.,-P.z*.5);vec2 K=rt(kn,an);vec2 r=mix(rt(d,an),K+rt(d-kn,an-bn),smoothstep(.3,.7,q));vec2 ak=vec2(0.,-P.z*.8);r=mix(r,K+rt(ak-kn,an-bn)+rt(d-ak,(an-bn)*mix(mix(.3,.55,smoothstep(.1,.2,P.z)),1.,up)),smoothstep(.6,.88,q));r.y+=up*uSt.y*P.z*.55;return h+r+b*hd;}`;
+vec2 legp(vec2 o,int k){o=(o-vec2(0.,.5))*.5+(k==0?uLc[0]:k==1?uLc[1]:k==2?uLc[2]:uLc[3]);vec4 P=k==0?uLp[0]:k==1?uLp[1]:k==2?uLp[2]:uLp[3];if(P.w<.5)return vec2(0.,-9.);float ph=uGt.x+(k==0?uL[0].w:k==1?uL[1].w:k==2?uL[2].w:uL[3].w);vec2 h=P.xy,d=o-h;float q=clamp(-d.y/P.z,0.,1.),C,up;vec2 G=gt(ph);C=G.x;up=G.y;
+vec2 b=rig(h)-h;float hd=1.-q*q*(1.-uSt.z);float kA=uSt.x*(uSp.w>0.?clamp(uSp.w/P.z,.72,1.35):1.);float an=-C*kA,bn=up*uSt.x*1.45*clamp((P.z-.05)/.15,.2,1.);vec2 kn=vec2(0.,-P.z*.5);vec2 K=rt(kn,an);vec2 r=mix(rt(d,an),K+rt(d-kn,an-bn),smoothstep(.3,.7,q));vec2 ak=vec2(0.,-P.z*.8);r=mix(r,K+rt(ak-kn,an-bn)+rt(d-ak,(an-bn)*mix(mix(.3,.55,smoothstep(.1,.2,P.z)),1.,up)),smoothstep(.6,.88,q));r.y+=up*uSt.y*P.z*.55;return h+r+b*hd;}`;
 export let LEG=null;export const setLEG=j=>LEG=j;
 export const CUT={value:null};const v4=()=>({x:0,y:0,z:0,w:0,isVector4:true});
-export const rigU=T=>{const n=(k,f)=>Array.from({length:k},f);return{uA:{value:n(5,()=>new T.Vector4())},uF:{value:n(5,()=>new T.Vector4())},uL:{value:n(4,()=>new T.Vector4())},uHd:{value:new T.Vector4()},uHm:{value:new T.Vector4()},uBd:{value:new T.Vector4()},uGt:{value:new T.Vector3()},uBr:{value:0},uLp:{value:n(4,()=>new T.Vector4())},uLc:{value:n(4,()=>new T.Vector2())},uCut:{value:0},uSt:{value:new T.Vector3()},}};
+export const rigU=T=>{const n=(k,f)=>Array.from({length:k},f);return{uA:{value:n(5,()=>new T.Vector4())},uF:{value:n(5,()=>new T.Vector4())},uL:{value:n(4,()=>new T.Vector4())},uHd:{value:new T.Vector4()},uHm:{value:new T.Vector4()},uBd:{value:new T.Vector4()},uGt:{value:new T.Vector3()},uBr:{value:0},uSp:{value:new T.Vector4()},uHy:{value:new T.Vector2(.3,0)},uLp:{value:n(4,()=>new T.Vector4())},uLc:{value:n(4,()=>new T.Vector2())},uCut:{value:0},uSt:{value:new T.Vector3()},}};
 for(const k in RIG){RIG[k].f||=[];RIG[k].id=+k}
 const NO={f:[],l:Q([[.36,0],[.64,1]],.15,.12)};
 export const setRig=(m,r)=>{r=r||NO;if(m.rg===r&&m.cu===(LEG&&window.NF!==0?1:0))return;m.rg=r;m.cu=LEG&&window.NF!==0?1:0;const U=m.material.uniforms,lg=m.cu&&!m.fox&&LEG[r.id];U.uCut.value=lg?1:0;if(lg)for(let i=0;i<4;i++){const p=lg[i];if(p){U.uLp.value[i].set(p[0]-.5,p[1],p[2],1);U.uLc.value[i].set(p[3]-.5,p[4])}else U.uLp.value[i].set(0,0,.1,0)}for(let i=0;i<5;i++){const f=r.f[i];if(f){U.uA.value[i].set(f[0]-.5,1-f[1],f[2]-.5,1-f[3]);U.uF.value[i].set(f[4],0,0,f[7]?1:0)}else U.uF.value[i].set(0,0,0,0)}for(let i=0;i<4;i++){const l=r.l[i];l?U.uL.value[i].set(l[0]-.5,l[1],l[2],l[3]):U.uL.value[i].set(0,0,0,0)}r.h?U.uHd.value.set(r.h[0]-.5,1-r.h[1],r.h[2],r.h[3]):U.uHd.value.set(0,0,0,0)};
 // t 시간, ph 걸음, mv 걷는 정도, at -1(움츠림)~1(때림), lg 뒤처짐, hx 맞아서 휘는 정도
-export const pose=(m,{t=0,ph=0,mv=0,at=0,lg=0,tg=lg,arm=0,leg=0})=>{const r=m.rg;if(!r)return;const mvL=r.mvL||=r.f.map(f=>typeof f[7]==='string'?0:1/Math.max(.15,.72*f[4]/Math.hypot(f[2]-f[0],f[3]-f[1])));lg/=1+.55*Math.abs(lg);const U=m.material.uniforms,s=r.soft||1,sn=Math.sin,wn=Math.max(0,-at),hit=Math.max(0,at);
+export const pose=(m,{t=0,ph=0,mv=0,at=0,lg=0,tg=lg,arm=0,leg=0})=>{const r=m.rg;if(!r)return;const mvL=r.mvL||=r.f.map(f=>typeof f[7]==='string'?0:1/Math.max(.15,.72*f[4]/Math.hypot(f[2]-f[0],f[3]-f[1])));lg/=1+.55*Math.abs(lg);const U=m.material.uniforms,s=r.soft||1,sn=Math.sin,wn=Math.max(0,-at),hit=Math.max(0,at);U.uSp.value.set(0,0,0,0);U.uHy.value.set(.3,0);
  r.f.forEach((f,i)=>{const a=f[5]||0,w=t*(f[6]||0)*(1+mv*.35)+i*1.7,e=U.uF.value[i],k=f[7];let x=a*sn(w),z=a*sn(w-1.1)+(a?(Math.abs(a)>.05?tg:lg)*(a<0?-1:1)*Math.min(.95,.4+Math.abs(a)*2.2):0);if(k==='a')x+=arm;else if(k==='f')x+=leg;else if(k==='b')x-=leg*.7;else if(k==='p')x+=leg*.9;else if(k==='s')x-=leg*.6;else if(k)x+=k*(hit-wn*.7)+(f[6]?sn(ph+i*P)*.22*mv*(k<0?-.4:1):k*0+(mv?k*sn(ph):0));if(a>=.2&&hit)z-=hit*.25;if(mvL[i]){const g=(x+z)*mvL[i],k=1/Math.sqrt(1+g*g);x*=k;z*=k}e.y=x;e.z=z});
  const b=sn(t*2.6);U.uBr.value=.016*s*b*(1-mv*.6)-wn*.05+hit*.03;U.uHm.value.set(-lg*.05*s+hit*.035-wn*.03,.012*s*sn(t*2.6-.9)+(r.l.length?.016*sn(ph*2-1)*mv:0)-wn*.03,(.03*sn(t*1.7)+lg*.22+wn*.16-hit*.2+.04*sn(ph*2-.6)*mv)*s,0);
  const q=r.l.length>2;U.uSt.value.set((q?.52:.6)*mv,.34*mv,mv);U.uGt.value.set(ph,.062*mv,.075*mv);U.uBd.value.set(r.l.length?Math.abs(sn(ph))*.028*mv:0,(-lg*.4+hit*.1-wn*.08)*Math.min(1.2,s),(q?sn(ph*2)*.045:sn(ph)*.05)*mv*(r.hop?1.3:1)-hit*(q?.1:.24)+wn*(q?.13:.17)-lg*.12,r.wave?r.wave*(.25+mv):0)};
+// ───────── 움직임 층(mo2). 부위마다 진짜 용수철을 달아, 몸이 빨라지고 느려질 때 제 무게만큼 뒤따라오게 한다
+// 부위의 방향과 길이에서 빠르기를 정한다: 짧은 귀는 빨리, 긴 꼬리는 천천히. 뼈처럼 단단한 팔은 덜 흔들린다
+const moRig=r=>r.mo||(r.mo=(()=>{const n=r.l.length;return{n,hip:n?Math.max(.16,Math.min(.36,r.l.reduce((a,l)=>a+l[1],0)/n+.08)):.3,leg:n?r.l.reduce((a,l)=>a+l[1],0)/n:0,f:r.f.map((f,i)=>{const dx=f[2]-f[0],dy=f[1]-f[3],L=Math.hypot(dx,dy)||.1,a=f[5]||0,A=Math.abs(a);return{x:dx/L,y:dy/L,w:Math.min(26,Math.max(11,8/Math.sqrt(L))),fl:.25+Math.min(1,A*5)*.75,a,A,sp:f[6]||2,k:typeof f[7]==='number'?f[7]:0,s:typeof f[7]==='string'?f[7]:'',p:i*2.4+(r.id||0)*.7}})}})());
+export const moNew=()=>({th:new Float32Array(5),v:new Float32Array(5),c:0,cv:0,b:0,bv:0,h:0,hv:0,hx:0,hy:0,out:new Float32Array(14),res:new Float32Array(14),st:-1,an:null,tau:.06,px:0,py:0,vx:0,vy:0,D:1,ok:0,seed:0,fg:0,fk:0,ft:0,fp:0,kick:0});
+// 부위 하나를 튕긴다(귀 털기, 꼬리 치기)
+export const moKick=(m,o,i,v)=>{const q=m.rg&&moRig(m.rg);if(q?.f[i])o.v[i]+=v*q.f[i].fl};
+export const moHip=m=>m.rg?moRig(m.rg):null;
+const moC=(x,a)=>x>a?a:x<-a?-a:x;
+// ax, ay: 바라보는 쪽을 +로 한 몸의 가속도. p: 이번 자세(고개, 허리, 웅크림 들)
+export const moGo=(m,o,dt,t,ax,ay,p)=>{const r=m.rg;if(!r)return;const q=moRig(r),U=m.material.uniforms,hv=p.hv,g=p.g,ph=p.ph,sn=Math.sin,h=dt>.05?.05:dt;ax=moC(ax,90);ay=moC(ay,140);
+ const hit=p.at>0?p.at:0,wn=p.at<0?-p.at:0,go=h>.0005,mvL=r.mvL||=r.f.map(f=>typeof f[7]==='string'?0:1/Math.max(.15,.72*f[4]/Math.hypot(f[2]-f[0],f[3]-f[1])));
+ for(let i=0;i<q.f.length;i++){const f=q.f[i],e=U.uF.value[i];
+  // 가만히 있을 때의 살랑임: 박자가 다른 두 물결을 섞어 되풀이가 안 보인다. 날개처럼 빠른 것은 바로 흔든다
+  const w=t*f.sp*(f.sp>=5?1:.72*hv)*(1+g*.25),fast=f.sp>=5;let to=(fast?0:f.a*p.amb*(1.05*sn(w+f.p)+.6*sn(w*1.618+f.p*2.3)))+(f.k?0:g*f.A*.9*sn(ph*2+f.p));
+  if(go){const W=f.w*hv*(f.k?1.25:1),T_=(f.y*ax-f.x*ay)*f.fl*p.in;o.v[i]+=((to-o.th[i])*W*W-o.v[i]*W*.62+T_)*h;o.v[i]=moC(o.v[i],16);o.th[i]=moC(o.th[i]+o.v[i]*h,.85)}
+  let x=o.th[i],z=-o.v[i]*.05*(.4+f.fl*.6)+(fast?f.a*sn(w)*(.6+p.amb*.4):f.a*p.amb*.8*sn(w+f.p-1.1));
+  if(f.k)x+=f.k*(hit*1.15-wn*.9)+(g?sn(ph+i*Math.PI)*.3*g*(f.k<0?-.8:1):0);if(f.s==='a')x+=p.arm;else if(f.s==='f')x+=p.leg;else if(f.s==='b')x-=p.leg*.7;else if(f.s==='p')x+=p.leg*.9;else if(f.s==='s')x-=p.leg*.6;
+  if(f.A>=.2&&hit)z-=hit*.2;if(mvL[i]){const G=(x+z)*mvL[i],k=1/Math.sqrt(1+G*G);x*=k;z*=k}e.y=x;e.z=z}
+ // 웅크림(c)은 위아래 가속도, 허리(b)와 고개(h)는 앞뒤 가속도를 받는다. 고개가 가장 늦다. 정한 자세는 그대로 더해서 맞는 순간이 어긋나지 않는다
+ if(go){let W=17*hv;o.cv+=(-o.c*W*W-o.cv*W*.72)*h+moC(ay,140)*h*.0085*p.in*p.cg;o.cv=moC(o.cv,3);o.c=Math.max(-.045,Math.min(.085,o.c+o.cv*h));W=15*hv;o.bv+=(-o.b*W*W-o.bv*W*.68)*h-ax*h*.05*p.in;o.bv=moC(o.bv,5);o.b=moC(o.b+o.bv*h,.2);W=12.5*hv;o.hv+=(-o.h*W*W-o.hv*W*.6)*h+ax*.05*h*p.in;o.hv=moC(o.hv,5);o.h=moC(o.h+o.hv*h,.22)}
+ const H=U.uHd.value,hs=H.z>.4?.55:1,cy=o.cv*.018;
+ U.uSp.value.set(Math.max(-.06,Math.min(.13,o.c+p.c)),p.hip,p.cz+o.bv*.012,p.L);U.uHy.value.set(q.hip,p.pt);U.uHm.value.set(p.hx*hs,-moC(cy,.02)+p.hy,moC(o.h+p.hr+p.rot*-.5,.34)*hs,moC(p.yaw,.5));
+ U.uBr.value=p.br;U.uBd.value.set(0,moC(o.b+p.ln,.3),p.rot,r.wave?r.wave*(.25+g):0);
+ U.uGt.value.set(ph,p.ga,p.gl);U.uSt.value.set(p.A,p.up,p.sw)};
+// 주인공처럼 pose()가 정한 자세 위에 관성과 비틀기만 얹는다
+export const moAdd=(m,o,dt,ax,ay,p,hip)=>{const U=m.material.uniforms,h=dt>.05?.05:dt;ax=moC(ax,90);if(h>.0005){let W=18;o.cv+=(-o.c*W*W-o.cv*W*.75)*h+moC(ay,140)*h*.0085*p.in*p.cg;o.cv=moC(o.cv,3);o.c=Math.max(-.04,Math.min(.08,o.c+o.cv*h));W=16;o.bv+=(-o.b*W*W-o.bv*W*.7)*h-ax*h*.03*p.in;o.bv=moC(o.bv,5);o.b=moC(o.b+o.bv*h,.17);W=13;o.hv+=(-o.h*W*W-o.hv*W*.62)*h+ax*h*.035*p.in;o.hv=moC(o.hv,5);o.h=moC(o.h+o.hv*h,.18)}
+ U.uSp.value.set(Math.max(-.05,Math.min(.11,o.c+p.c)),p.hip,p.cz,0);U.uHy.value.set(hip,p.pt);U.uBd.value.y+=moC(o.b+p.ln,.24);const M=U.uHm.value;M.z+=moC(o.h+p.hr,.26);M.w=moC(p.yaw,.35);U.uBr.value+=p.br};
