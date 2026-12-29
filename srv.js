@@ -1,4 +1,4 @@
-import{soft}from'./chat.js?v=a5889f1d';
+import{soft}from'./chat.js?v=e29b5922';
 // 새 주소에서만 쓰는 파일: 친구 기록 창고(Firebase)와 게임을 잇는다. 게임 코드는 room이라는 이름으로만 쓴다
 const K='AIzaSyBzLoyAn1rVVv7jFjWr2iU7gAJ-YBExlBw',DB=window.MXDB||'https://mix-levelup-default-rtdb.asia-southeast1.firebasedatabase.app',AU=window.MXAU||'https://identitytoolkit.googleapis.com/v1/accounts:signUp',TK=window.MXTK||'https://securetoken.googleapis.com/v1/token',LS='mix-fb',GK='hanbang-mix-1';
 window.MXL=location.origin+location.pathname;window.MXC=soft;const PV='mix-priv',OFF=()=>{try{return localStorage.getItem(PV)==='1'}catch{return false}};
@@ -53,4 +53,4 @@ if('serviceWorker'in navigator&&!window.MXDB)navigator.serviceWorker.register('s
  window.MXSB=async()=>{const m=/^#s=(.+)$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname);const k=kOf(decodeURIComponent(m[1]));if(k&&k!==M.k){const b=M;M={k};try{const r=await get1();if(!r?.d)throw 0;if(!await pick(r))keep()}catch(e){M=b;keep();alert(e?.s?'서버 저장이 아직 준비되지 않았어요. 하던 게임은 그대로예요.':'그 주소의 게임을 불러오지 못했어요. 하던 게임은 그대로예요.')}return}}
   if(M.k&&M.s&&!OFF())try{const r=await Promise.race([get1(),new Promise((_,f)=>setTimeout(()=>f(Error('t')),5e3))]);if(r?.d&&!mine(r))await pick(r)}catch{}finally{window.MXH=0}};
  window.MXSG=()=>{window.MXH=0;setTimeout(sync,8e3);setInterval(()=>document.hidden||sync(),6e4);addEventListener('visibilitychange',()=>{if(document.hidden)setTimeout(()=>sync(1),30);else if(M.s&&!stop&&!busy&&!OFF())get1().then(async r=>{if(r?.d&&!mine(r)&&!stop&&!busy){stop=1;sh('dup');if(await pick(r,1))location.reload();else{stop=0;last='';sync()}}}).catch(()=>{})})}}
-await bring();await window.MXSB();window.MXH=0;await import('./game.js?v=a5889f1d');window.MXSG();
+await bring();await window.MXSB();window.MXH=0;await import('./game.js?v=e29b5922');window.MXSG();
