@@ -52,6 +52,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
  <div class="pill" id="luck"><span><span id="ln">코어 확률</span><b id="lp"></b></span><i></i></div>
  <button class="pill" id="snd" aria-label="소리와 음악" style="padding:0 12px"><svg viewBox="0 0 40 40" class="gear"><g stroke="#33203f" stroke-width="3" stroke-linejoin="round"><path fill="#fff" d="M17 4h6l1 5 4 1.700 4-3 4.300 4.300-3 4 1.700 4 5 1v6l-5 1-1.700 4 3 4-4.300 4.300-4-3-4 1.700-1 5h-6l-1-5-4-1.700-4 3L3.700 36l3-4L5 28l-5-1v-6l5-1 1.700-4-3-4L8 7.700l4 3L16 9Z" transform="translate(2.500 .5) scale(.88)"/><circle cx="20" cy="20" r="5.500" fill="#ffcf3a"/></g><path id="sw" d="" style="display:none"/></svg></button></div>
  <div id="res"><span class="cap"><i data-ic="coin"></i><b id="gd">0</b></span><span class="cap"><i data-ic="pow"></i><b id="pw">0</b></span><span id="mat" hidden></span><span id="anc" hidden></span></div>
+ <div id="gdl" hidden></div>
  <div id="sd"><button id="mnb" aria-label="메뉴 펴기"><svg viewBox="0 0 40 36"><g fill="#ffe9b0" stroke="#33203f" stroke-width="2.4"><rect x="8" y="5" width="10" height="10" rx="3"/><rect x="22" y="5" width="10" height="10" rx="3"/><rect x="8" y="20" width="10" height="10" rx="3"/><rect x="22" y="20" width="10" height="10" rx="3"/></g></svg><b>메뉴</b></button><button id="dgb" hidden></button><button id="ntb" aria-label="공지사항"><svg viewBox="0 0 40 36"><g stroke="#33203f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 14h7L29 6v23L14 22H7Z" fill="#ffcf3a"/><path d="M11 22l3 9h5l-3-8" fill="#fff"/><path d="M33 13c2 3 2 6 0 9" fill="none" stroke="#fff3c9"/></g></svg><b>공지</b></button></div>
  <div id="bfs"></div>
  <div id="bossb" hidden><span><b id="bn"></b><b id="bt"></b></span><i></i><b id="bh"></b><div id="gm"></div></div>
@@ -720,9 +721,9 @@ i.tcw,i.tcw.no_{color:#fff!important;text-shadow:0 0 2px #2a1b3a,0 0 2px #2a1b3a
 @media(min-aspect-ratio:7/10){#lob{left:50%;right:auto;width:min(100vw,58vh);margin-left:max(-50vw,-29vh);box-shadow:0 0 0 100vmax #0b0d22}#lob h1{font-size:min(76px,9.4vh)!important}}
 </style>
 <section id="sheet" aria-hidden="true"><header><h2 id="sh"></h2><button id="shq" class="x" aria-label="설명 보기" hidden>?</button><button class="x" id="shx" aria-label="닫기">✕</button></header><button id="gob" hidden></button><div id="body"></div></section>
-<div id="du"></div><div id="df"></div><div id="cpy" hidden><p>아래 글을 길게 눌러 복사하세요</p><textarea readonly rows="9"></textarea><button class="go">닫기</button></div><div id="tip" hidden></div><div id="cutl"></div><div id="rev"><div id="mx"><div id="mxr"></div><div id="mxp"></div><div id="mxd"></div><b id="la"></b><b id="lb"></b><small id="mxs"></small></div><div class="big" id="rb"></div><div class="in"><span class="t" id="rt"></span><h2 id="rn"></h2><p id="rl"></p><p id="rd"></p><div class="row"><button class="go c" id="r1">계속</button><button class="go" id="r2">파티에 넣기</button></div></div></div>
+<div id="du"></div><div id="df"></div><div id="cpy" hidden><p>아래 글을 길게 눌러 복사하세요</p><textarea readonly rows="9"></textarea><button class="go">닫기</button></div><div id="tip" hidden></div><div id="cutl"></div><div id="rev"><div id="mx"><div id="mxr"></div><div id="mxp"></div><div id="mxd"></div><b id="la"></b><b id="lb"></b><small id="mxs"></small></div><div class="big" id="rb"></div><div class="in"><span class="t" id="rt"></span><h2 id="rn"></h2><div id="rld"></div><p id="rl"></p><p id="rd"></p><div class="row"><button class="go c" id="r1">계속</button><button class="go" id="r2">파티에 넣기</button></div></div></div>
 <div id="load"><h1>믹스 키우기</h1><p id="lt">몬스터를 빚는 중</p><div id="bar"><i></i></div><div id="pick"></div><div id="rsm" hidden></div></div>
-<script type="module" src="srv.js?v=4b7be649"></script>
+<script type="module" src="srv.js?v=82e0f2f4"></script>
 <style>#hud #sd #mnb,#snd,#hud #sd #dgb:not(.in),.wal{display:none!important}
 #zn::after{content:"";display:inline-block;width:20px;height:20px;margin-left:5px;vertical-align:-3px;background:url(ui/map.webp) center/contain no-repeat}
 #nav{grid-template-columns:repeat(5,1fr)!important;position:relative}
@@ -776,5 +777,19 @@ details.dxs>summary{display:flex!important;align-items:center;min-height:44px!im
 .bpl:has(button:not(:disabled)) button:disabled{display:none}
 #body .aug small{font-size:12px}
 .uqn summary{min-height:60px}.uqn summary span{display:flex;flex:1;min-width:0;gap:2px}.uqn summary img{flex:0 1 38px;min-width:0;height:38px;object-fit:contain;filter:grayscale(1) opacity(.6)}
+</style>
+<style>
+#gdl{display:flex;gap:6px;margin:8px 2px 0;pointer-events:auto;height:46px}#gdl[hidden]{display:none}
+#gdl button{border:2.5px solid #33203f;border-radius:12px;background:#2b3a8f;color:#fff;font-family:var(--fx);cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.2)}
+#gdr{flex:none;width:54px;padding:0;background:var(--k)!important;color:#241433!important}#gdr small{display:block;font-size:11px;line-height:1.1;font-weight:700}#gdr b{display:block;font-size:18px;line-height:1.15}
+#gds{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 8px 0 11px;text-align:left}#gds span{flex:1;min-width:0}#gds b{display:block;font-size:15.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gds small{display:block;font-size:12.5px;line-height:1.25;color:#cfd8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gds em{flex:none;font:700 14px var(--fx);background:rgba(0,0,0,.28);border-radius:8px;padding:5px 9px;color:#ffe27a}
+#gdl.ok #gds,#gdl.now #gds{background:#ffc82e;color:#2b1a10}#gdl.ok #gds small,#gdl.now #gds small{color:#5a3a10}#gdl.ok #gds em,#gdl.now #gds em{background:#2b1a10;color:#ffe27a}
+.gptr{position:relative;outline:4px solid #ff4660!important;outline-offset:3px;animation:gptr .7s ease-in-out infinite alternate}@keyframes gptr{to{outline-offset:8px;outline-color:#ffcf3a}}
+.ldr{margin:7px 0 2px}.ldr i{display:flex;gap:2px}.ldr s{flex:1;height:9px;border-radius:3px;background:rgba(120,110,140,.35);text-decoration:none}.ldr s.on{background:var(--k)}.ldr s.me{outline:2px solid #ff4660;outline-offset:1px}.ldr small{display:block!important;font-size:12.5px!important;margin-top:4px;color:inherit}
+#rld .ldr{width:min(300px,78vw);margin:8px auto}.hfc .ldr{min-width:170px}
+.ladb{display:grid;gap:5px;margin:8px 0 14px}.ladb>div{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;border-radius:10px;background:rgba(255,255,255,.55);opacity:.8}.ladb>div>b{flex:none;width:54px;padding:7px 0;text-align:center;border-radius:8px;background:var(--k);color:#241433;font:700 16px var(--fx);border:2px solid #33203f}.ladb span{flex:1;min-width:0}.ladb strong{display:block;font-size:15px}.ladb small{display:block;font-size:13px;line-height:1.3;color:#6b4a5c}.ladb em{flex:none;font:700 13px var(--fx);background:#ff4660;color:#fff;border-radius:8px;padding:4px 8px}.ladb em.nx{background:#3a4bb8}.ladb .me{opacity:1;background:#fff3bf;outline:3px solid #ff4660}.ladb .ok{opacity:1}
+.mwy{margin:0 0 8px;padding:9px 12px;border-radius:10px;background:#fff3bf;font-size:13.5px;line-height:1.4}.mwy b{display:block;font-size:15.5px}
+body.gi #goal{display:none!important}
+.gun{color:#ff3b6b;font-size:24px}
 </style>
 </body></html>
