@@ -1,8 +1,8 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="robots" content="noindex"><meta name="theme-color" content="#1d2350"><title>믹스 키우기 새판</title><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
 <style>
-@font-face{font-family:J;src:url(font/jua.woff2?v=fbd9bee6);font-display:block}
-@font-face{font-family:B;src:url(font/body.woff2?v=fbd9bee6);font-weight:500;font-display:swap}
-@font-face{font-family:B;src:url(font/bold.woff2?v=fbd9bee6);font-weight:700;font-display:swap}
+@font-face{font-family:J;src:url(font/jua.woff2?v=b42dba52);font-display:block}
+@font-face{font-family:B;src:url(font/body.woff2?v=b42dba52);font-weight:500;font-display:swap}
+@font-face{font-family:B;src:url(font/bold.woff2?v=b42dba52);font-weight:700;font-display:swap}
 :root{--navy:#1d2350;--navy2:#2c3676;--ink:#2a1a3a;--cream:#fff6e0;--sand:#f0dfb8;--gold:#ffc83d;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
 html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--ink);font:500 16px/1.45 B,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;word-break:keep-all}
@@ -51,6 +51,7 @@ h1,h2,h3,.j{font-family:J,sans-serif;font-weight:400;line-height:1.2}
 /* 얻는 순간 */
 #gt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px calc(150px + var(--sb));text-align:center;pointer-events:none}#gt h2{font-size:38px;animation:pop .45s cubic-bezier(.2,1.7,.4,1) both}#gt .gr{font-size:21px;padding:2px 16px;border:3px solid var(--ink);border-radius:12px}#gt p{font:400 19px J;margin-top:9px}@keyframes pop{0%{transform:scale(.3);opacity:0}}
 #ts{position:absolute;left:50%;top:calc(146px + var(--st));transform:translateX(-50%);width:max-content;max-width:88%;padding:7px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--navy2);color:#fff;font:400 17px J;text-align:center;pointer-events:none;animation:ts 2.4s both}@keyframes ts{0%{opacity:0;margin-top:-10px}8%,86%{opacity:1;margin-top:0}100%{opacity:0}}
+#md .fm{display:flex;align-items:center;justify-content:center;gap:4px;margin:10px 0}#md .fm span:not(.ic){flex:1;min-width:0}#md .fm .ic{width:72px;height:72px;margin:0 auto}#md .fm b{display:block;font:400 15px J;margin-top:4px;white-space:nowrap}#md .fm i{font:400 26px J}#md ol{margin:0 0 6px;padding:12px 12px 12px 34px;text-align:left;background:#efe2c4;border-radius:14px;font-size:17px;line-height:1.7}
 #tt{position:absolute;inset:0;background:url(img/bg5.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:17vh 24px calc(9vh + var(--sb));text-align:center}#tt h1{font-size:62px}#tt p{font:400 21px/1.4 J}#tt .ms{display:flex;align-items:flex-end;justify-content:center;margin:0 -30px}#tt .ms img{width:40vw;max-width:180px;margin:0 -14px;filter:drop-shadow(0 8px 6px #0005)}#tt .ms img:nth-child(2){position:relative;top:26px;transform:scale(1.02)}#tt .go{min-width:230px;min-height:62px;font-size:25px}
 [hidden]{display:none!important}
 @media(max-height:700px){.pc .up{height:38px}#pt{bottom:calc(74px + var(--sb))}}
@@ -58,4 +59,4 @@ h1,h2,h3,.j{font-family:J,sans-serif;font-weight:400;line-height:1.2}
 <div id="hud"><div id="top"><div id="pl" class="j ln"></div><div id="gd" class="j ln"></div></div><button id="q"></button><div id="bs" class="ln" hidden></div><div id="cut" class="ln" hidden>지금!<small>노란 기술을 누르면 끊어요</small></div><div id="pt"></div></div>
 <div id="sh" hidden></div><div id="nv"><button data-p="" class="on"><img alt="" src="img/i_sword.webp">사냥</button><button data-p="mix"><img alt="" src="img/mix.webp">섞기</button><button data-p="mon"><img alt="" src="img/dex.webp">몬스터</button><button data-p="map"><img alt="" src="img/map.webp">지도</button></div>
 <div id="gt" hidden></div><div id="md" hidden></div><div id="tt"><div><h1 class="ln">믹스 키우기</h1><p class="ln">잡고, 섞어서,<br>세상에 하나뿐인 몬스터를 만들자</p></div><div class="ms"><img alt="" src="../mon/150.webp"><img alt="" src="../mon/2.webp"><img alt="" src="../mon/151.webp"></div><button class="go" id="st">시작하기</button></div>
-</div><script type="module" src="view.js?v=fbd9bee6"></script></body></html>
+</div><script type="module" src="view.js?v=b42dba52"></script></body></html>

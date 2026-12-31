@@ -1,4 +1,4 @@
-import*as K from './core.js?v=fbd9bee6';
+import*as K from './core.js?v=b42dba52';
 const $=i=>document.getElementById(i),{M,R,C,GR,GC,EL,EC,SK,nm,gr,el,sk,rc,posed,jo}=K,A='../',KEY='mix-new-1',TA=Math.PI*2,{min,max,sin,cos,abs,floor,random,PI}=Math,cl=(x,a=0,b=1)=>max(a,min(b,x)),lp=(a,b,t)=>a+(b-a)*t;
 const eo=t=>1-(1-t)**3,ei=t=>t*t*t,io=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,bk=t=>1+2.7*(t-1)**3+1.7*(t-1)**2;
 const fmt=n=>{n=floor(n);if(n<1e4)return n.toLocaleString();for(const[v,u]of[[1e12,'조'],[1e8,'억'],[1e4,'만']])if(n>=v){const x=n/v;return(x<10?x.toFixed(2):x<100?x.toFixed(1):floor(x))+u}},pct=p=>(p*100>=10?Math.round(p*100):p*100>=1?+(p*100).toFixed(1):+(p*100).toFixed(2))+'%';
@@ -100,6 +100,7 @@ let tsT;const toast=t=>{$('ts')?.remove();const e=document.createElement('div');
 const card=h=>{$('md').hidden=false;$('md').innerHTML=`<div>${h}</div>`;hold=1;$('md').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{snd('ui');$('md').hidden=true;hold=0;if(b.dataset.x)open_(b.dataset.x)})};
 const say=()=>{const x=g.next(),n=x.i!=null?nm(x.i):'',b=x.b!=null?R[x.b].b:0,w=w=>`${R[w[0]].n} ${w[0]<5?w[1]+1:''}`,c=x.i!=null&&x.k!=='go'?g.lv(x.i):0;
  const of=x.g!=null&&x.g!==x.i?`${nm(x.g)} 재료예요. `:'';
+ const T1=S.boss===0&&!S.seen[1];if(T1&&x.k==='wait')return[x.i,`${jo(nm(x.i),'을','를')} 잡아요`,'코어가 나오면 우리 편이 돼요','1/3'];if(T1&&x.k==='go')return[x.i,'첫 사냥터로 돌아가기',`${nm(x.i)}이 살아요`,'가기',()=>go(0,0)];if(T1&&x.k==='save')return[x.i,`${nm(x.i)} 키우기`,`골드 ${fmt(x.c)} 모으면 레벨을 올려요`,'2/3'];if(T1&&x.k==='lv')return[x.i,`${nm(x.i)} 레벨 올리기`,'둘 다 10레벨이면 섞어요','올리기',()=>lvl(x.i)];
  return{clear:()=>x.lv!=null?[x.lv,`${nm(x.lv)} 레벨 올리기`,`골드가 모였어요`,'올리기',()=>lvl(x.lv)]:[R[S.r].z[S.z][0],`여기서 ${C.open}마리 잡기`,x.z<2?'다음 사냥터가 열려요':'보스에게 가는 길이 열려요',`${x.c}/${C.open}`],
  move:()=>[R[x.r].z[x.z][0],`${R[x.r].n} ${x.z+1}${x.z===2?'으로':'로'} 가기`,'새 사냥터가 열렸어요','가기',()=>go(x.r,x.z)],
  try:()=>[b,`${nm(b)}에게 도전`,S.best[x.b]!=null?`지난번엔 ${S.best[x.b]}%까지 깎았어요`:`${R[x.b].n}의 보스예요`,'도전',()=>go(x.b,0,1)],
@@ -145,6 +146,6 @@ const tick=dt=>{if(frz>0){frz-=dt;dt*=.06}T+=dt;shk*=.0001**dt;if(run&&!hold&&!m
 const loop=n=>{const dt=min(.05,(n-last)/1e3||0);last=n;tick(dt);frame();drawM();drawPv();if(run){ui();if(n-sv>5e3){sv=n;save()}}requestAnimationFrame(loop)};
 addEventListener('visibilitychange',()=>{if(document.hidden){save();mu?.pause()}else{if(S.snd&&AC)mu?.play().catch(()=>{});away()}});addEventListener('pagehide',save);
 const away=()=>{const a=g.away((Date.now()-S.at)/1e3);if(!a||!a.k)return;save();const L=Object.entries(a.l).map(([i,n])=>[+i,n]).sort((x,y)=>gr(y[0])-gr(x[0]));card(`<h2>쉬는 동안</h2><p>${a.sec>3600?(a.sec/3600).toFixed(1)+'시간':floor(a.sec/60)+'분'} 동안 ${a.k.toLocaleString()}마리를 잡았어요</p><div class="r"><img alt="" src="img/i_gold.webp" width="40" height="40"><span><b>골드 ${fmt(a.g)}</b></span></div>${L.slice(0,5).map(([i,n])=>`<div class="r">${ic(i)}<span><b>${nm(i)}</b><small>코어 ${n}개</small></span></div>`).join('')}<button class="go" data-x>받기</button>`)};
-size();fetch('img/m.json?v=fbd9bee6').then(r=>r.json()).then(j=>{MB=j;bg();for(const i of[0,12,...R[S.r].z[S.z]])sheet(i);ev('party');for(const f of g.foes)ev('spawn',f);ui(1);requestAnimationFrame(loop)});
-$('st').onclick=()=>{audio();$('tt').hidden=true;run=true;if(S.t>1)away();else toast('보송여우와 함께 시작해요')};if(S.t>1)$('st').textContent='이어하기';
+size();fetch('img/m.json?v=b42dba52').then(r=>r.json()).then(j=>{MB=j;bg();for(const i of[0,12,...R[S.r].z[S.z]])sheet(i);ev('party');for(const f of g.foes)ev('spawn',f);ui(1);requestAnimationFrame(loop)});
+$('st').onclick=()=>{audio();$('tt').hidden=true;run=true;if(S.t>1)away();else card(`<h2>첫 목표</h2><div class="fm"><span>${ic(0)}<b>보송여우</b></span><i>+</i><span>${ic(12)}<b>통통버섯</b></span><i>=</i><span>${ic(1)}<b>들이받곰</b></span></div><p>두 몬스터를 섞으면<br>더 센 몬스터가 태어나요</p><ol><li>통통버섯을 잡아 코어 얻기</li><li>둘 다 10레벨까지 키우기</li><li>섞기</li></ol><button class="go" data-x>사냥 시작</button>`)};if(S.t>1)$('st').textContent='이어하기';
 window.__n={g:()=>g,S:()=>S,tick:(s,f)=>{for(let i=0;i<s*30;i++)tick(1/30);frame();drawM();drawPv();ui(1)},open_,info,mixGo,ev,say,st:()=>({T,orb,mxs:!!mxs,hold,stage:!!stage})};

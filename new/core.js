@@ -18,7 +18,7 @@ export const R=[{n:'햇살 숲',b:29,g:1,z:[[0,12,1],[4,27,28],[20,8,9]],p:[1,1.
 {n:'깊은 바다',b:50,g:15,z:[[22,14,15],[10,7,30],[18,34,19]],p:[105,150,215],bp:460},
 {n:'별의 정원',b:25,g:24,z:[[19,23,24],[3,30,26],[15,11,50]],p:[400,560,800],bp:1650},
 {n:'유일의 문',z:[[149],[150],[151],[152],[153],[154],[155],[156],[157]],p:Array(9).fill(1500)}];
-export const C={beat:.55,wind:.22,dash:.12,foeEvery:3.4,pack:[3,4,4,5,5],uqS:26,pay:.45,in_:1.1,out:1.25,sk:9,cast:10,castW:1.7,L:1.08,hp0:100,at0:10,killS:2.5,bossS:38,
+export const C={beat:.72,wind:.26,dash:.18,foeEvery:4.4,pack:[3,3,4,4,4],uqS:26,pay:.45,in_:1.8,out:1.25,sk:11,cast:12,castW:1.7,L:1.08,hp0:100,at0:10,killS:2.5,bossS:38,
  drop:[0,.065,.027,.008,.0016,.0005,1/600],rareIn:[.014,.01,.007,.0055,.0028],rareDrop:[.3,.2,.07,.05,.05],mix:[0,1,.7,.45,.25],open:40,need:[0,1.2,8,45,200,1000,4e3]};
 export const rng=(s)=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 export const newS=()=>({v:2,own:{0:{n:1,lv:1}},seen:{0:1},party:[0],gold:0,r:0,z:0,k:[[0,0,0]],boss:0,best:{},miss:{},mf:{},goal:null,mix:0,at:Date.now(),t:0,snd:1,tip:0});
@@ -40,18 +40,18 @@ export class Game{
  start(){const s=this.s;this.fid=(this.fid||0)+1;this.q=[];const old=this.al||[];
   this.al=s.party.map((i,k)=>{const mx=C.hp0*pow1(i,this.lv(i)),o=old.find(a=>a.i===i);return{i,k,mx,hp:mx,sh:0,ko:0,ch:this.boss?C.sk*.55:o?.ch||0}});
   this.foes=[];this._t=null;this.ph='on';this.tn=0;this.bt=.1;this.rf=0;this.el=0;this.on('party');
-  if(this.boss){const p=this.region.bp;this.mk(this.region.b,0,{p,secs:C.bossS,at:15*p,boss:true,cast:6})}else this.fill1(true)}
+  if(this.boss){const p=this.region.bp;this.mk(this.region.b,0,{p,secs:C.bossS,at:15*p,boss:true,cast:7.5})}else this.fill1(true)}
  mk(i,k,o){const hp=18.2*o.p*o.secs,f={i,k,rare:!!o.rare,boss:!!o.boss,uq:!!o.uq,min:!!o.min,mx:hp,hp,at:o.at,cd:C.foeEvery*(.45+k*.27),cast:o.cast||1e9,casting:0,stun:0,en:C.in_+(o.w||0),w:o.w||0};this.foes.push(f);this.on('spawn',f);return f}
  // 빈자리를 채운다: 한 무리씩, 조금씩 어긋나게 걸어 나온다
- fill1(first){const s=this.s,rg=this.region,z=rg.z[s.z],p=G0(s.r,s.z),uq=s.r===5,used=new Set(this.live().map(f=>f.k)),N=uq?3:C.pack[s.r];let n=0;
+ fill1(first){const s=this.s,rg=this.region,z=rg.z[s.z],p=G0(s.r,s.z),uq=s.r===5,used=new Set(this.live().map(f=>f.k)),tk=s.r||s.z||s.seen[1]?99:s.k[0]?.[0]||0,N=uq?3:tk<4?1:tk<14?2:C.pack[s.r];let n=0;
   for(let k=0;k<N;k++){if(used.has(k))continue;const w=n++*.22;if(uq){if(k===0)this.mk(z[0],0,{p,secs:C.uqS,at:7*p,uq:true,cast:9,w});else this.mk([19,23,30,34][Math.floor(this.R()*4)],k,{p,secs:C.killS,at:2*p,min:true,w});continue}
-   const rare=s.t>90&&!this.live().some(f=>f.rare)&&this.R()<C.rareIn[s.r];let i=rare?z[2]:z[this.R()<.5?0:1];if(first&&s.t===0&&!s.g1&&k===0)i=12;this.mk(i,k,{p,secs:C.killS*(rare?3:1),at:(rare?4.5:[3.4,3,3,2.5,2.5][s.r])*p,rare,w})}}
+   const rare=s.t>90&&!this.live().some(f=>f.rare)&&this.R()<C.rareIn[s.r];let i=rare?z[2]:z[this.R()<.5?0:1];if(!s.g1&&s.r===0&&s.z===0&&!rare)i=12;this.mk(i,k,{p,secs:C.killS*(rare?3:1),at:(rare?4.5:[3.4,3,3,2.5,2.5][s.r])*p,rare,w})}}
  alive(){return this.al.filter(a=>a.hp>0)}
  step(dt){this.clk+=dt;this.s.t+=dt;for(let k=0;k<this.q.length;)if(this.q[k][0]<=this.clk){const[,f,id]=this.q.splice(k,1)[0];if(id===this.fid)f()}else k++;
   if(this.ph!=='on'){if((this.pt-=dt)<=0)this.start();return}
   this.el+=dt;for(const a of this.al)if(a.hp>0)a.ch=Math.min(C.sk,a.ch+dt);else if(!this.boss&&(a.ko-=dt)<=0){a.hp=a.mx*.5;this.on('rev',a)}
   for(const f of this.foes)if(f.en>0)f.en-=dt;
-  const L=this.live();if(!this.boss){if(L.length<=(this.s.r===5?1:C.pack[this.s.r]>3?1:0)||this.s.r===5&&!L.some(f=>f.uq)){if((this.rf+=dt)>.55){this.rf=0;this.foes=L;this.fill1()}}else this.rf=0}
+  const L=this.live();if(!this.boss){if(L.length<=(this.s.r===5?1:C.pack[this.s.r]>3?1:0)||this.s.r===5&&!L.some(f=>f.uq)){if((this.rf+=dt)>.9){this.rf=0;this.foes=L;this.fill1()}}else this.rf=0}
   const f=this.tg();if(f&&(this.bt-=dt)<=0){this.bt+=C.beat;if(this.bt<0)this.bt=0;const a=this.al[this.tn++%3];if(a&&a.hp>0){a.w=a.ch>=C.sk?(a.w||0)+C.beat*3:0;if(a.ch>=C.sk&&(!f.boss||a.w>6))this.skill(a.k,true);else this.hit(a)}}
   // 적: 큰 기술을 모으거나, 저마다의 박자로 때린다
   for(const f of L){if(f.en>0)continue;if(f.stun>0){f.stun-=dt;continue}
@@ -66,11 +66,11 @@ export class Game{
   this.on('skill',{a,f,K,brk});if(K==='smash')this.at(.42,()=>{const t=f.hp>0?f:this.tg(),o=this.live().filter(x=>x!==t&&x.en<=0);this.deal(a,t,4,'smash');for(const x of o)this.deal(a,x,1.3,'splash')});
   else if(K==='rush')for(let i=0;i<5;i++)this.at(.3+i*.11,()=>{const o=this.live().filter(x=>x.en<=0);this.deal(a,o[i%o.length],.95,'rush')});
   else if(K==='guard')this.at(.3,()=>{for(const b of this.alive())b.sh=Math.max(b.sh,.35*Math.min(a.mx,b.mx*1.5));this.on('guard',a)});else this.at(.3,()=>{for(const b of this.alive())b.hp=Math.min(b.mx,b.hp+.4*Math.min(a.mx,b.mx*1.5));this.on('heal',a)});return true}
- win(f){const s=this.s,g=Math.ceil(goldAt(s.r,s.z)*(f.boss?60:f.rare?6:f.uq?5:1)*C.pay*(.9+this.R()*.2));s.gold+=g;this.on('win',{f,g});
+ win(f){const s=this.s,g=Math.ceil(goldAt(s.r,s.z)*(f.boss?60:f.rare?6:f.uq?5:1)*C.pay*(s.r?1.3:1)*(.9+this.R()*.2));s.gold+=g;this.on('win',{f,g});
   if(f.boss){this.ph='out';this.pt=2.4;this.boss=false;if(s.boss===s.r){s.boss++;s.goal=null;if(s.r<5){s.k[s.r+1]=[0,0,0];s.r++;s.z=0}}this.on('clear',s.boss);return}
   for(const a of this.alive())a.hp=Math.min(a.mx,a.hp+a.mx*.05);if(f.min)return;
   const k=s.k[s.r]??=[0,0,0];k[s.z]=(k[s.z]||0)+1;if(k[s.z]===C.open&&s.r<5)this.on('open',s.z);
-  const[p,lim]=this.rate(f.i,f.rare),m=s.miss[f.i]=(s.miss[f.i]||0)+1;let got=this.R()<p||m>=lim;if(!s.g1&&f.i===12){got=true;s.g1=1}if(got){s.miss[f.i]=0;this.gain(f.i,f)}}
+  const[p,lim]=this.rate(f.i,f.rare),m=s.miss[f.i]=(s.miss[f.i]||0)+1;let got=this.R()<p||m>=lim;if(!s.g1&&f.i===12){got=k[0]>=3;if(got)s.g1=1}if(got){s.miss[f.i]=0;this.gain(f.i,f)}}
  rate(i,rare){const g=gr(i),s=this.s;let p=rare?C.rareDrop[s.r]:C.drop[g];if(!rare&&this.need().has(i))p*=2;return[p,Math.ceil(3/p)]}
  gain(i,f){const o=this.s.own[i]??={n:0,lv:1},first=!this.s.seen[i];o.n++;this.s.seen[i]=1;const top=Math.max(...Object.keys(this.s.own).filter(k=>+k!==i&&this.n(k)>0).map(k=>gr(k)),0);if(f){this.on('drop',{i,f,first,rare:f.rare||f.uq,up:gr(i)>top})}if(this.s.party.length<3&&!this.s.party.includes(i)&&this.s.party.length<3){this.s.party.push(i);if(f){const mx=C.hp0*pow1(i,this.lv(i)),a={i,k:this.al.length,mx,hp:mx,sh:0,ko:0,ch:0};this.al.push(a);this.on('join',a)}}}
  lose(){const f=this.foe||{hp:1,mx:1},s=this.s;const pc=Math.min(99,Math.floor((1-f.hp/f.mx)*100));this.on('lose',{boss:f.boss,pc});if(f.boss){s.best[s.r]=Math.max(s.best[s.r]||0,pc);this.boss=false;s.lost=s.r;s.lp=this.pw()}this.ph='rest';this.pt=f.boss?2.6:3.5;this.fid++}
@@ -93,6 +93,7 @@ export class Game{
  where(i){const s=this.s,o=[];for(let r=0;r<R.length;r++)R[r].z.forEach((z,k)=>{const j=z.indexOf(i);if(j>=0&&this.openZ(r,k))o.push([r,k,j===2])});return o.sort((a,b)=>a[2]-b[2]||b[0]-a[0])}
  // 다음에 할 일 하나
  next(){const s=this.s,b=s.boss;if(b>=5){const g=this.goal();if(g!=null&&!this.n(g)){if(!rc(g)){const w=this.where(g)[0];return w[0]===s.r&&w[1]===s.z?{k:'wait',i:g}:{k:'go',i:g,w}}return this.chase(g)}const L=s.party.find(i=>!this.full(i));if(L!=null)return this.lvUp(L);return s.r===5?{k:'uq'}:{k:'door'}}
+  if(b===0&&!s.seen[1])return this.chase(1);
   if(!this.openB(b)){const z=[0,1,2].find(z=>(s.k[b]?.[z]||0)<C.open);if(s.r===b&&s.z===z){const L=s.party.find(i=>!this.full(i)&&s.gold>=lvCost(i,this.lv(i)));return{k:'clear',z,c:s.k[b]?.[z]||0,lv:L}}return{k:'move',r:b,z}}
   {const w=s.party.map(i=>pow1(i,this.lv(i))).sort((a,b)=>a-b)[0],u=Object.keys(s.own).map(Number).filter(i=>this.n(i)>0&&!s.party.includes(i)&&pow1(i,this.lv(i))>w*1.2).sort((a,b)=>pow1(b,this.lv(b))-pow1(a,this.lv(a)))[0];if(u!=null&&s.party.length===3&&!(this.goal()!=null&&s.party.some(i=>i===this.goal()&&pow1(i,this.lv(i))===w)))return{k:'put',i:u,up:1}}
   const g=this.goal();if(s.best[b]==null&&!s.party.some(i=>gr(i)>=gr(R[b].g)))return{k:'try',b};
