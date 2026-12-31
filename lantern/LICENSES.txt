@@ -166,3 +166,7 @@ https://www.schristiancollins.com/contact
 
 Thank you!
 -~Chris
+
+
+i_bok.webp, i_tteok.webp: made from Fluent Emoji (c) Microsoft Corporation, MIT License (recolored, combined, outlined)
+https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE
