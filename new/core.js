@@ -1,0 +1,104 @@
+// 규칙만 있는 파일. 화면을 모른다. node에서도 돈다
+export const GR=['','D','C','B','A','S','유일'],GC=['','#c9c3d6','#6fd07a','#55b4ff','#c07bff','#ffb52e','#ff5f8a'],CAP=[0,10,20,30,40,50,60],GM=[0,1,3,9,27,81,300];
+export const EL=['불','풀','물'],EC=['#ff6a3d','#58b83c','#3a9bf0'];
+export const SK={smash:['강타','네 배로 세게 때려요'],rush:['연타','다섯 번 빠르게 때려요'],guard:['지키기','모두에게 보호막을 씌워요'],heal:['돌보기','모두의 체력을 채워요']};
+// 번호: [이름, 등급, 속성, 기술, 재료1, 재료2]
+export const M={0:['보송여우',1,0,'smash'],4:['알껍용',1,1,'smash'],8:['콩새',1,0,'heal'],12:['통통버섯',1,1,'guard'],16:['꼬마도깨비',1,0,'rush'],20:['깡통이',1,2,'guard'],27:['꼬물이',1,1,'rush'],31:['말랑젤리',1,2,'heal'],
+1:['들이받곰',2,0,'smash',0,12],5:['뿔도롱',2,1,'smash',4,16],9:['회오리부리',2,2,'heal',8,20],13:['해롱꽃',2,1,'guard',12,27],17:['그림자뿔',2,2,'rush',16,31],21:['태엽병정',2,0,'guard',20,0],28:['뿔딱정',2,0,'rush',27,4],32:['등불귀신',2,2,'heal',31,8],
+2:['번개갈기',3,0,'smash',1,21],6:['불비늘',3,0,'smash',5,28],10:['칼깃매',3,2,'heal',9,32],14:['덩굴거인',3,1,'guard',13,1],18:['밤손님',3,2,'rush',17,5],22:['강철골렘',3,2,'guard',21,9],29:['칼날사마귀',3,1,'rush',28,13],33:['돌가면',3,1,'guard',32,17],
+3:['달삼킨늑대',4,2,'smash',2,10],7:['폭풍용왕',4,2,'smash',6,14],11:['태양봉황',4,0,'heal',10,18],15:['천년숲지기',4,1,'guard',14,22],19:['심연군주',4,0,'rush',18,29],23:['천공병기',4,0,'guard',22,33],30:['황금장수',4,0,'rush',29,2],34:['별삼킨이',4,2,'heal',33,6],
+24:['여명신룡',5,2,'smash',7,11],25:['종말의 어금니',5,0,'rush',3,19],26:['세계수 기신',5,1,'guard',15,23],50:['파도대왕',5,2,'heal'],
+149:['폭풍의 눈',6,2,'rush'],150:['황금 폭군',6,0,'smash'],151:['잿불 불사조',6,0,'heal'],152:['사냥꾼의 왕',6,1,'rush'],153:['쌍둥이 왕',6,0,'guard'],154:['시간의 주인',6,2,'guard'],155:['거인 사냥꾼',6,1,'smash'],156:['왕들의 왕',6,1,'heal'],157:['종말',6,0,'smash']};
+export const nm=i=>M[i][0],gr=i=>M[i][1],el=i=>M[i][2],sk=i=>M[i][3],rc=i=>M[i][4]!=null?[M[i][4],M[i][5]]:null,posed=i=>i<149;
+export const jo=(w,a,b)=>w+((w.charCodeAt(w.length-1)-0xac00)%28?a:b);
+// 지역: 이름, 보스, 추천, 사냥터 셋[흔한 둘, 대박], 힘 기준 셋, 보스 힘
+export const R=[{n:'햇살 숲',b:29,g:1,z:[[0,12,1],[4,27,28],[20,8,9]],p:[1,1.45,2.1],bp:4.9},
+{n:'버섯 마을',b:10,g:14,z:[[16,31,17],[28,9,2],[5,32,33]],p:[4,6,8.5],bp:25},
+{n:'불의 산',b:11,g:3,z:[[10,2,3],[6,33,23],[18,29,11]],p:[20,30,42],bp:150},
+{n:'깊은 바다',b:50,g:15,z:[[22,14,15],[10,7,30],[18,34,19]],p:[105,150,215],bp:460},
+{n:'별의 정원',b:25,g:24,z:[[19,23,24],[3,30,26],[15,11,50]],p:[400,560,800],bp:1650},
+{n:'유일의 문',z:[[149],[150],[151],[152],[153],[154],[155],[156],[157]],p:Array(9).fill(1500)}];
+export const C={beat:.55,wind:.22,dash:.12,foeEvery:2.6,in_:1.1,out:1.25,sk:9,cast:10,castW:1.7,L:1.08,hp0:100,at0:10,killS:5.5,bossS:38,
+ drop:[0,.14,.06,.018,.0035,.001,1/600],rareIn:[.03,.022,.015,.012,.006],rareDrop:[.3,.2,.07,.05,.05],mix:[0,1,.7,.45,.25],open:20,need:[0,1.2,8,45,200,1000,4e3]};
+export const rng=(s)=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+export const newS=()=>({v:1,own:{0:{n:1,lv:1}},seen:{0:1},party:[0],gold:0,r:0,z:0,k:[[0,0,0]],boss:0,best:{},miss:{},mf:{},goal:null,mix:0,at:Date.now(),t:0,snd:1,tip:0});
+const G0=(r,z)=>R[r].p[Math.min(z,R[r].p.length-1)];
+export const goldAt=(r,z)=>5*Math.pow(G0(r,z),.82);
+const sumG=n=>(Math.pow(1.12,n-1)-1)/.12;
+export const lvCost=(i,lv)=>{const g=gr(i),ref=Math.min(5,g-1),k=C.need[g]*8.5*goldAt(ref,1)/sumG(CAP[g]);return Math.ceil(k*Math.pow(1.12,lv-1))};
+export const pow1=(i,lv)=>GM[gr(i)]*Math.pow(C.L,lv-1);
+export const elx=(a,b)=>(b-a+3)%3===1?1.5:(a-b+3)%3===1?.7:1;   // 불>풀>물>불
+export class Game{
+ constructor(s,rand=Math.random,on=()=>{}){this.s=s;this.R=rand;this.on=on;this.q=[];this.clk=0;this.boss=false;this.start()}
+ get region(){return R[this.s.r]}
+ lv(i){return this.s.own[i]?.lv||1} n(i){return this.s.own[i]?.n||0} full(i){return this.lv(i)>=CAP[gr(i)]}
+ at(ms,f){this.q.push([this.clk+ms,f,this.fid])}
+ // ── 싸움 시작
+ start(){const s=this.s;this.fid=(this.fid||0)+1;this.q=[];const old=this.al||[];
+  this.al=s.party.map((i,k)=>{const mx=C.hp0*pow1(i,this.lv(i)),o=old.find(a=>a.i===i),hp=o?Math.max(.35,Math.min(1,o.hp/o.mx+(o.hp>0?.14:0))):1;return{i,k,mx,hp:mx*(this.boss||this.fresh?1:hp),sh:0,ch:o&&!this.boss?o.ch:this.boss?C.sk*.55:0}});this.fresh=false;
+  const rg=this.region,z=rg.z[s.z];let i,rare=false,p;
+  if(this.boss){i=rg.b;p=rg.bp}else{p=G0(s.r,s.z);if(z.length>1&&this.R()<C.rareIn[s.r]&&s.t>90){i=z[2];rare=true}else i=z.length>1?z[this.R()<.5?0:1]:z[0]}
+  if(s.t===0&&!s.first){i=12;s.first=1}
+  const uq=s.r===5,secs=this.boss?C.bossS:uq?30:rare?C.killS*2.2:C.killS,hp=18.2*p*secs;
+  this.foe={i,rare,boss:this.boss,uq,mx:hp,hp,at:(this.boss?15:uq?12:rare?8:6.5)*p,cd:C.foeEvery*.8,cast:this.boss?6:uq?9:1e9,casting:0,stun:0};
+  this.ph='in';this.pt=C.in_;this.tn=0;this.bt=.1;this.el=0;this.on('spawn',this.foe)}
+ alive(){return this.al.filter(a=>a.hp>0)}
+ step(dt){this.clk+=dt;this.s.t+=dt;for(let k=0;k<this.q.length;)if(this.q[k][0]<=this.clk){const[,f,id]=this.q.splice(k,1)[0];if(id===this.fid)f()}else k++;
+  if(this.ph==='in'){if((this.pt-=dt)<=0)this.ph='on';return}
+  if(this.ph==='out'||this.ph==='rest'){if((this.pt-=dt)<=0)this.start();return}
+  const f=this.foe;this.el+=dt;for(const a of this.al)if(a.hp>0)a.ch=Math.min(C.sk,a.ch+dt);
+  // 우리 편: 한 번에 한 마리씩 돌아가며
+  if((this.bt-=dt)<=0){this.bt+=C.beat;const a=this.al[this.tn++%3];if(a&&a.hp>0){const lim=f.boss?C.sk+5.5:C.sk;a.w=(a.ch>=C.sk?(a.w||0)+C.beat*3:0);if(a.ch>=C.sk&&(!f.boss||a.w>6)&&!this.hold)this.skill(a.k,true);else this.hit(a)}}
+  // 적
+  if(f.stun>0){f.stun-=dt;return}
+  if(f.casting>0){if((f.casting-=dt)<=0){f.casting=0;f.cast=C.cast;this.on('cast2',f);for(const a of this.alive())this.hurt(a,f.at*2.3,true)}return}
+  if((f.cast-=dt)<=0){f.casting=C.castW;this.on('cast',f);return}
+  if((f.cd-=dt)<=0){f.cd=C.foeEvery;const a=this.alive()[0];if(a){this.on('foeAtk',a);this.at(C.wind+C.dash,()=>{if(f.hp>0&&a.hp>0)this.hurt(a,f.at*(.9+this.R()*.2)*elx(el(f.i),el(a.i)))})}}}
+ hit(a,m=1,kind='hit'){const f=this.foe;this.on('atk',{a,kind});this.at(C.wind+C.dash,()=>this.deal(a,m,kind))}
+ deal(a,m,kind){const f=this.foe;if(f.hp<=0||a.hp<=0)return;const x=elx(el(a.i),el(f.i)),cr=this.R()<.12;let d=C.at0*pow1(a.i,this.lv(a.i))*m*x*(cr?1.8:1)*(.92+this.R()*.16)*(f.stun>0?1.5:1);d=Math.max(1,Math.round(d));f.hp-=d;this.on('dmg',{a,d,x,cr,kind});if(f.hp<=0)this.win()}
+ hurt(a,d,big){const g=Math.min(a.sh,d);a.sh-=g;d-=g;a.hp-=d;this.on('hurt',{a,d,big,g});if(a.hp<=0){a.hp=0;this.on('ko',a);if(!this.alive().length)this.lose()}}
+ // 기술. 보스가 힘을 모을 때 쓰면 끊는다
+ skill(k,auto){const a=this.al[k],f=this.foe;if(!a||a.hp<=0||a.ch<C.sk||this.ph!=='on')return false;a.ch=0;a.w=0;const K=sk(a.i);let brk=false;if(f.casting>0&&!auto){f.casting=0;f.cast=C.cast;f.stun=2.2;brk=true;this.on('break',f)}
+  this.on('skill',{a,K,brk});if(K==='smash')this.at(.42,()=>this.deal(a,4,'smash'));else if(K==='rush')for(let i=0;i<5;i++)this.at(.3+i*.11,()=>this.deal(a,.95,'rush'));
+  else if(K==='guard')this.at(.3,()=>{for(const b of this.alive())b.sh=Math.max(b.sh,.35*Math.min(a.mx,b.mx*1.5));this.on('guard',a)});else this.at(.3,()=>{for(const b of this.alive())b.hp=Math.min(b.mx,b.hp+.4*Math.min(a.mx,b.mx*1.5));this.on('heal',a)});return true}
+ win(){const f=this.foe,s=this.s;this.ph='out';this.pt=f.boss||f.rare?2.4:C.out;const g=Math.ceil(goldAt(s.r,s.z)*(f.boss?60:f.rare?6:f.uq?5:1)*(.9+this.R()*.2));s.gold+=g;this.on('win',{f,g});
+  if(f.boss){this.boss=false;if(s.boss===s.r){s.boss++;s.goal=null;if(s.r<5){s.k[s.r+1]=[0,0,0];s.r++;s.z=0}}this.fresh=true;this.on('clear',s.boss);return}
+  const k=s.k[s.r]??=[0,0,0];k[s.z]=(k[s.z]||0)+1;if(k[s.z]===C.open&&s.r<5)this.on('open',s.z);
+  const[p,lim]=this.rate(f.i,f.rare),m=s.miss[f.i]=(s.miss[f.i]||0)+1;let got=this.R()<p||m>=lim;if(!s.g1&&f.i===12){got=true;s.g1=1}if(got){s.miss[f.i]=0;this.gain(f.i,f)}}
+ rate(i,rare){const g=gr(i),s=this.s;let p=rare?C.rareDrop[s.r]:C.drop[g];if(!rare&&this.need().has(i))p*=2;return[p,Math.ceil(3/p)]}
+ gain(i,f){const o=this.s.own[i]??={n:0,lv:1},first=!this.s.seen[i];o.n++;this.s.seen[i]=1;const top=Math.max(...Object.keys(this.s.own).filter(k=>+k!==i&&this.n(k)>0).map(k=>gr(k)),0);if(f){this.pt=first||f.rare||f.uq?3.2:1.9;this.on('drop',{i,first,rare:f.rare||f.uq,up:gr(i)>top})}if(this.s.party.length<3&&!this.s.party.includes(i)&&this.s.party.length<3)this.s.party.push(i)}
+ lose(){const f=this.foe,s=this.s;const pc=Math.min(99,Math.floor((1-f.hp/f.mx)*100));this.on('lose',{boss:f.boss,pc});if(f.boss){s.best[s.r]=Math.max(s.best[s.r]||0,pc);this.boss=false;s.lost=s.r;s.lp=this.pw()}this.ph='rest';this.pt=f.boss?2.6:3.5;this.fresh=true;this.fid++}
+ // ── 고르는 일
+ go(r,z,boss){const s=this.s;s.r=r;s.z=z;this.boss=!!boss;this.fresh=true;this.start()}
+ openZ(r,z){const s=this.s;if(r===5)return s.boss>=5;if(r>s.boss)return false;if(r<s.boss)return true;return z===0||(s.k[r]?.[z-1]||0)>=C.open}
+ openB(r){const s=this.s;return r<5&&(r<s.boss||r===s.boss&&(s.k[r]?.[2]||0)>=C.open)}
+ up(i){const o=this.s.own[i];if(!o||this.full(i))return false;const c=lvCost(i,o.lv);if(this.s.gold<c)return false;this.s.gold-=c;o.lv++;const a=this.al.find(a=>a.i===i);if(a){const x=a.hp/a.mx;a.mx=C.hp0*pow1(i,o.lv);a.hp=a.mx*x}return true}
+ can(i){const x=rc(i);return!!x&&this.n(x[0])>0&&this.n(x[1])>0&&this.full(x[0])&&this.full(x[1])}
+ mixP(i){const g=gr(i)-1;return Math.min(1,C.mix[g]+.15*(this.s.mf[g]||0))}
+ mix(i){if(!this.can(i))return null;const[a,b]=rc(i),s=this.s,g=gr(i)-1,ok=this.R()<this.mixP(i);const eat=x=>{const o=s.own[x];o.n--;o.lv=1;if(!o.n){const k=s.party.indexOf(x);if(k>=0){s.party.splice(k,1);return k}}return-1};
+  s.mix++;if(ok){s.mf[g]=0;const k=Math.max(eat(a),eat(b)),first=!s.seen[i];this.gain(i);if(k>=0&&!s.party.includes(i))s.party.splice(k,0,i);this.fill();return{ok,a,b,i,first}}
+  s.mf[g]=(s.mf[g]||0)+1;const o=s.own[b];o.n--;if(!o.n){s.party=s.party.filter(x=>x!==b);o.lv=1}this.fill();return{ok,a,b,i}}
+ fill(){const s=this.s;s.party=s.party.filter(i=>this.n(i)>0);const L=Object.keys(s.own).map(Number).filter(i=>this.n(i)>0&&!s.party.includes(i)).sort((a,b)=>pow1(b,this.lv(b))-pow1(a,this.lv(a)));while(s.party.length<3&&L.length)s.party.push(L.shift())}
+ put(i,k){const s=this.s,j=s.party.indexOf(i);if(j>=0){[s.party[j],s.party[k]]=[s.party[k],s.party[j]]}else if(k>=s.party.length)s.party.push(i);else s.party[k]=i;s.party=s.party.filter(x=>x!=null)}
+ // ── 목표: 무엇이 모자란가
+ goal(){const s=this.s;if(s.goal!=null)return s.goal;if(s.boss<5)return R[s.boss].g;const S3=[24,26,25];return S3.find(i=>!this.n(i))??null}
+ plan(i,pool){pool??=Object.fromEntries(Object.keys(this.s.own).map(k=>[k,this.n(k)]));const go=(q,top)=>{if(pool[q]>0){pool[q]--;return{i:q,ok:1,lv:this.lv(q),full:this.full(q)}}const x=rc(q);if(!x)return{i:q,ok:0};const k=[go(x[0]),go(x[1])];return{i:q,ok:0,k,can:k.every(c=>c.ok&&c.full)}};return go(i)}
+ need(){if(this._nt===this.clk)return this._n;const o=new Set,g=this.goal();if(g!=null){const f=n=>{if(n.ok)return;if(n.i!==g||!rc(g))o.add(n.i);n.k?.forEach(f)};f(this.plan(g))}this._nt=this.clk;return this._n=o}
+ where(i){const s=this.s,o=[];for(let r=0;r<R.length;r++)R[r].z.forEach((z,k)=>{const j=z.indexOf(i);if(j>=0&&this.openZ(r,k))o.push([r,k,j===2])});return o.sort((a,b)=>a[2]-b[2]||b[0]-a[0])}
+ // 다음에 할 일 하나
+ next(){const s=this.s,b=s.boss;if(b>=5){const g=this.goal();if(g!=null&&!this.n(g)){if(!rc(g)){const w=this.where(g)[0];return w[0]===s.r&&w[1]===s.z?{k:'wait',i:g}:{k:'go',i:g,w}}return this.chase(g)}const L=s.party.find(i=>!this.full(i));if(L!=null)return this.lvUp(L);return s.r===5?{k:'uq'}:{k:'door'}}
+  if(!this.openB(b)){const z=[0,1,2].find(z=>(s.k[b]?.[z]||0)<C.open);if(s.r===b&&s.z===z){const L=s.party.find(i=>!this.full(i)&&s.gold>=lvCost(i,this.lv(i)));return{k:'clear',z,c:s.k[b]?.[z]||0,lv:L}}return{k:'move',r:b,z}}
+  {const w=s.party.map(i=>pow1(i,this.lv(i))).sort((a,b)=>a-b)[0],u=Object.keys(s.own).map(Number).filter(i=>this.n(i)>0&&!s.party.includes(i)&&pow1(i,this.lv(i))>w*1.2).sort((a,b)=>pow1(b,this.lv(b))-pow1(a,this.lv(a)))[0];if(u!=null&&s.party.length===3&&!(this.goal()!=null&&s.party.some(i=>i===this.goal()&&pow1(i,this.lv(i))===w)))return{k:'put',i:u,up:1}}
+  const g=this.goal();if(s.best[b]==null&&!s.party.some(i=>gr(i)>=gr(R[b].g)))return{k:'try',b};
+  if(!this.n(g))return this.chase(g);
+  if(!s.party.includes(g))return{k:'put',i:g};const L=s.party.filter(i=>!this.full(i)).sort((a,b)=>lvCost(a,this.lv(a))-lvCost(b,this.lv(b)))[0];if(L!=null&&s.gold>=lvCost(L,this.lv(L)))return{k:'lv',i:L,b};if(s.lost===b&&L!=null&&1){const x=this.lvUp(L);if(this.pw()<(s.lp||0)*1.12)return x}return{k:'try',b,g}}
+ pw(){return this.s.party.reduce((a,i)=>a+pow1(i,this.lv(i))*(this.s.boss<5?elx(el(i),el(R[this.s.boss].b)):1),0)}
+ chase(g){const s=this.s,P=this.plan(g),f=n=>{if(n.ok)return n.full?null:{k:'lv',i:n.i};if(n.can)return{k:'mix',i:n.i};if(!n.k)return{k:'get',i:n.i};const a=f(n.k[0]),b=f(n.k[1]);if(!a)return b;if(!b)return a;const w={mix:0,lv:1,get:2};if(a.k==='lv'&&s.gold<lvCost(a.i,this.lv(a.i))&&b.k==='get')return b;return w[a.k]<=w[b.k]?a:b},x=f(P);if(x.k==='get'){const w=this.where(x.i)[0];return w&&w[0]===s.r&&w[1]===s.z?{k:'wait',i:x.i,g}:{k:'go',i:x.i,w,g}}return x.k==='lv'?{...this.lvUp(x.i),g}:{...x,g}}
+ kt(r,z){const p=G0(r,z);return 18.2*p*(r===5?30:C.killS)/this.s.party.reduce((a,i)=>a+C.at0*pow1(i,this.lv(i))/(C.beat*3),0)}
+ bestZ(){let b=[0,0],v=0;for(let r=0;r<5;r++)for(let z=0;z<3;z++)if(this.openZ(r,z)){const t=this.kt(r,z);if(t>9)continue;const x=goldAt(r,z)/(t+2.4);if(x>v){v=x;b=[r,z]}}return b}
+ lvUp(i){const s=this.s,c=lvCost(i,this.lv(i));if(s.gold>=c)return{k:'lv',i};const w=this.bestZ();return w[0]===s.r&&w[1]===s.z?{k:'save',i,c}:{k:'gold',i,w,c}}
+ // 꺼 둔 동안: 절반 속도, 최대 10시간
+ away(sec){sec=Math.min(sec,28800);if(sec<120)return null;const s=this.s,rg=this.region,z=rg.z[s.z],p=G0(s.r,s.z);const dps=s.party.reduce((a,i)=>a+C.at0*pow1(i,this.lv(i))/(C.beat*3),0);let kt=18.2*p*(s.r===5?30:C.killS)/dps;kt=Math.max(kt,3)+C.in_+C.out;if(kt>90)return{sec,k:0,g:0,l:{}};const k=Math.floor(sec*.3/kt),g=Math.round(k*goldAt(s.r,s.z)*(s.r===5?5:1)),l={};s.gold+=g;
+  for(let x=0;x<k;x++){let i,rare=false;if(z.length>1){if(this.R()<C.rareIn[s.r]){i=z[2];rare=true}else i=z[this.R()<.5?0:1]}else i=z[0];const[pr,lim]=this.rate(i,rare),m=s.miss[i]=(s.miss[i]||0)+1;if(this.R()<pr||m>=lim){s.miss[i]=0;this.gain(i);l[i]=(l[i]||0)+1}}
+  if(s.r<5)s.k[s.r][s.z]+=k;this._nt=-1;return{sec,k,g,l}}
+}
