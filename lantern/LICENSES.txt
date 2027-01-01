@@ -170,6 +170,3 @@ Thank you!
 
 i_bok.webp, i_tteok.webp: made from Fluent Emoji (c) Microsoft Corporation, MIT License (recolored, combined, outlined)
 https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE
-
-
-nm.webp: made from game-icons.net icons (belt, black-belt, skull-ring, frozen-ring, big-diamond-ring) by Lorc, Delapouite and contributors, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ (colored, outlined)
