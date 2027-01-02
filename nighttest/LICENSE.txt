@@ -14,3 +14,5 @@
 3D 엔진: three.js (MIT) https://threejs.org   접속: PeerJS (MIT) https://peerjs.com   글꼴: Gowun Batang, Song Myung (SIL OFL)
 게임 규칙, 이펙트, 이야기, 코드는 새로 만들었습니다. 블리자드의 그림·소리·이름은 들어 있지 않으며, 블리자드와 관계없는 게임입니다.
 소리 일부: Kenney — https://kenney.nl (CC0)
+
+글꼴 Hahmlet: SIL Open Font License 1.1 (OFL-hahmlet.txt)

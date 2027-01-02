@@ -3,7 +3,7 @@ import {T,U,GU} from './eng.js';
 // 난이도(막) × 지역 → [바탕, 섞을 것]. 3 마을, 4·5 굴
 export const LT=[[['grass_a','grass_b'],['grave_a','grave_b'],['hall_a','hall_b'],['grave_a','grass_a'],['grave_b','grass_b'],['hall_b','grave_a']],[['snow_a','snow_b'],['ice_a','ice_b'],['frost_a','frost_b']],[['ash_a','ash_b'],['burn_a','burn_b'],['melt_a','melt_b']]];
 // 아직 못 찍은 그림은 비슷한 것으로 대신한다(그림이 나오면 여기서 지운다)
-const ALT={grass_b:'grass_a',grave_b:'grave_a',ash_a:'ash_b',burn_a:'ash_b',burn_b:'ash_b',melt_a:'ash_b',melt_b:'ash_b'};for(const a of LT)for(const z of a)z.forEach((n,i)=>{if(ALT[n])z[i]=ALT[n]});
+const ALT={burn_a:'ash_b',};for(const a of LT)for(const z of a)z.forEach((n,i)=>{if(ALT[n])z[i]=ALT[n]});
 const px=a=>{const t=new T.DataTexture(new Uint8Array(a),1,1);t.needsUpdate=true;return t},one=px([38,34,30,255]),on2=px([128,128,128,255]),C={};
 export function tile(n,hi){if(C[n])return C[n];const q=C[n]={c:one,n:on2,ok:0};const L=async(u,s)=>{let b=await createImageBitmap(await(await fetch(u)).blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'});if(!hi)b=await createImageBitmap(b,{resizeWidth:b.width*.75|0,resizeHeight:b.height*.75|0,resizeQuality:'high',premultiplyAlpha:'none'});const t=new T.Texture(b);t.flipY=false;t.premultiplyAlpha=false;t.colorSpace=s?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=hi?8:4;t.needsUpdate=true;return t};q.p=Promise.all([L(`g/l_${n}_c.webp`,1),L(`g/l_${n}_n.webp`,0)]).then(([c,m])=>{q.c=c;q.n=m;q.ok=1}).catch(()=>{});return q}
 const LU={a0:{value:one},a1:{value:one},m0:{value:on2},m1:{value:on2},b0:{value:one},b1:{value:one},n0:{value:on2},n1:{value:on2}};let cur=null,snap=1;

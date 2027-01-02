@@ -96,5 +96,5 @@ export const V2={
    if(p(40)){const a=R()*TAU,d=R()*3;P.add({k:'glow',x:x+Math.cos(a)*d,y:.2,z:z+Math.sin(a)*d,vx:-Math.cos(a),vy:2.5+R()*3,vz:-Math.sin(a),life:1.4,s0:.08,s1:.01,c:[7,4.4,1],a:1,add:1})}hit(.9,()=>{this.debris('bone',x,1.4,z,70*hi|0,7,10,[.85,.8,.66],2.2);this.wave(x,z,2.4,1.5,1.1);this.shake(14);this.flash(x,1.6,z,[4,2.6,.8],4,.25);f.snd('shatter',x*44,z*44,1);f.snd('rage',0,0,.7)})}
  },
  leapY(h,dt){if(!h.lp)return[0,0,0];const u=(h.lp.t+=dt)/.42;if(u>=1){h.lp=null;return[0,0,0]}return[(h.lp.x-h.x)/S0*(1-u),Math.sin(u*Math.PI)*2.6,(h.lp.y-h.y)/S0*(1-u)]},
- pool2(f,dt){const P=this.parts,k=Math.min(1,(f.life-f.t)*2,f.t*5);P.im('splat',f.x,.055,f.z,f.r*1.55,.09,.19,.02,k,.1,f.x,1);P.im('dust',f.x,.06,f.z,f.r*1.15,.08,.2,.02,.35*k,.5,this.t*.12+f.z,1);if(R()<dt*f.r*10)P.add({k:'smoke2',x:f.x+(R()-.5)*f.r*1.6,y:.15,z:f.z+(R()-.5)*f.r*1.6,vx:0,vy:.6,vz:0,life:.8,s0:.2,s1:.7,c:[.12,.5,.06],a:.5,add:.3,rot:R()*7})}};
+ pool2(f,dt){const P=this.parts,k=Math.min(1,(f.life-f.t)*2,f.t*5);P.im('splat',f.x,.055,f.z,f.r*1.55,.034,.052,.014,.72*k,.1,f.x,1);P.im('dust',f.x,.06,f.z,f.r*1.15,.035,.062,.014,.28*k,.35,this.t*.12+f.z,1);if(R()<dt*f.r*10)P.add({k:'smoke2',x:f.x+(R()-.5)*f.r*1.6,y:.15,z:f.z+(R()-.5)*f.r*1.6,vx:0,vy:.6,vz:0,life:.8,s0:.2,s1:.7,c:[.05,.105,.022],a:.34,add:.15,rot:R()*7})}};
 const h_=e=>e[7];

@@ -18,6 +18,6 @@ export function body(it,S,sets={}){const un=it.un,u=it.u&&[...UNI,...WORD].find(
  return h.join('')}
 // 바깥 틀. W: 입었을 때의 능력치(old는 지금 낀 것), cmp: 힘이 얼마나 오르나
 export function view(it,bt,cmp,{S,st,W,want}){const rv=performance.now()-(RV.get(it)??-1e9)<2600?' rv':'',old=W?.old,foot=i=>`<i class="wh pr">파는 값: ${fm(val(i))} 금화</i>`,no=lack(it,S),off=it.s=='off'&&!offOk(it,S.eq.weapon),c0=!it.un&&cmp!=null&&it.s!='charm'&&(!it.c||it.c==S.cls);
- const c=!c0?'':no.length?`<span class="cmp dn">${no.map(l=>`${l[0]} ${l[2]-l[1]}`).join(', ')} 모자라 낄 수 없습니다</span>`:off?'':`<span class="cmp ${cmp>0?'up':cmp<0?'dn':''}">${cmp>0?'입으면 힘이 '+fm(cmp)+' 오릅니다':cmp<0?'입으면 힘이 '+fm(-cmp)+' 내려갑니다':'지금과 같습니다'}</span>`;
+ const c=!c0?'':no.length?`<span class="cmp dn">${no.map(l=>`${l[0]} ${l[2]-l[1]}`).join(', ')} 모자라 낄 수 없습니다</span>`:off?'':`<span class="cmp ${cmp>0?'up':cmp<0?'dn':''}">${cmp>0?'입으면 전투력이 '+fm(cmp)+' 오릅니다':cmp<0?'입으면 전투력이 '+fm(-cmp)+' 내려갑니다':'지금과 같습니다'}</span>`;
  const me=`<div class="tb${rv}">${body(it,S,st.sets)}${foot(it)}</div>`;
  return`<div class="tip tv">${old&&old!==it?`<div class="two"><div class="tb nw"><i class="kd hd">지금 낀 것</i>${body(old,S,st.sets)}${foot(old)}</div>${me.replace('">','"><i class="kd hd">고른 것</i>')}</div>`:me}${c}${want||''}<div class="ro">${bt}</div>${W&&c0?`<span class="dim vs">${no.length?'낄 수 있게 되면':old?`「${esc(old.n)}」 대신 입으면`:'빈자리에 입으면'}</span>`+wearNote(S.cls,st,W,diff(S.un),k=>SK[k].n)+diffHtml(st,W,k=>SK[k].n):''}</div>`}
