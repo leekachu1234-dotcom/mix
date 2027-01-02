@@ -38,14 +38,14 @@ export const MOB={ // hp, 걸음, 피해, 닿는 거리, 반지름, 무게, 경�
  wolf:{n:'달에 미친 짐승',hp:46,sp:138,dm:13,rg:54,r:20,w:1.6,xp:3.2,snd:'goblin',bl:1,lp:1},
  mummy:{n:'붕대 감은 순례자',hp:40,sp:62,dm:13,rg:50,r:17,w:1.7,xp:2,snd:'zombie'},
  sknight:{n:'왕의 기사',hp:58,sp:80,dm:15,rg:60,r:18,w:2,xp:3.5,snd:'skeleton'},
- brute:{n:'들판의 대식가 구르타',t:'천 명을 먹고도 배고픈 자',hp:620,sp:70,dm:16,rg:110,r:40,w:99,xp:30,snd:'zombie',bl:1,say:'배가… 고프다… 너도… 삼킨다…'},
- king:{n:'이름 없는 왕 오스릭',t:'제 이름을 묘비에서 지운 왕',hp:1050,sp:76,dm:19,rg:120,r:42,w:99,xp:45,snd:'skeleton',say:'무릎을 꿇어라. 죽은 백성도 내 백성이다.'},
+ brute:{n:'들판의 대식가 구르타',t:'천 명을 먹고도 배고픈 자',hp:520,sp:66,dm:13,rg:110,r:40,w:99,xp:30,snd:'zombie',bl:1,say:'배가… 고프다… 너도… 삼킨다…'},
+ king:{n:'이름 없는 왕 오스릭',t:'제 이름을 묘비에서 지운 왕',hp:700,sp:72,dm:14,rg:120,r:42,w:99,xp:45,snd:'skeleton',say:'무릎을 꿇어라. 죽은 백성도 내 백성이다.'},
  lava:{n:'재의 심장 볼크라',t:'예배당을 태우고도 꺼지지 않은 불',hp:3700,sp:78,dm:30,rg:130,r:50,w:99,xp:60,snd:'minotaur',say:'태워라. 재만이 죽지 않는다.'},
  dragon:{n:'밤을 낳은 뼈 용 아슈렐',t:'첫 번째 밤에 해를 삼킨 것',hp:4200,sp:96,dm:30,rg:150,r:56,w:99,xp:70,snd:'minotaur',say:'해는… 아직 내 배 속에 있다.'},
  grave:{n:'저주받은 묘비',hp:220,sp:0,dm:0,rg:0,r:26,w:99,xp:14,snd:'grave'},
  boss:{n:'뿔왕 가르둠',t:'뿔 달린 짐승의 왕',say:'천 마리째는 네 차례다!',hp:3400,sp:92,dm:30,rg:120,r:48,w:99,xp:60,snd:'minotaur',bl:1}};
 export const MODS={fast:'날쌘',strong:'힘센',fire:'불꽃 두른',cold:'서리 두른',light:'번개 두른',stone:'돌가죽',tele:'나타났다 사라지는'};
-export const DIFF=[{n:'보통',hp:1,dm:.66,il:1,gold:1,sl:4,mod:1},{n:'악몽',hp:6.8,dm:2.15,il:22,gold:1.8,sl:5,mod:2},{n:'지옥',hp:41,dm:4.3,il:44,gold:3,sl:6,mod:3}];
+export const DIFF=[{n:'보통',hp:.92,dm:.56,il:1,gold:1,sl:4,mod:1},{n:'악몽',hp:6.8,dm:2.15,il:22,gold:1.8,sl:5,mod:2},{n:'지옥',hp:41,dm:4.3,il:44,gold:3,sl:6,mod:3}];
 export const diff=i=>i<3?DIFF[i]:{n:'공포 '+(i-2)+'단계',hp:46*1.85**(i-2),dm:4.3*1.19**(i-2),il:58+(i-2)*3,gold:3+(i-2)*.4,sl:6,mod:3};
 export const ZONES=['핏기 없는 들','이름 지운 묘지','묻힌 예배당'];
 export const ZSAY=['죽은 것들이 풀을 눕히며 걸어온다','왕이 제 이름을 지우자, 백성의 이름도 모두 지워졌다','땅 밑으로 가라앉은 예배당. 기도는 아직 끝나지 않았다'];

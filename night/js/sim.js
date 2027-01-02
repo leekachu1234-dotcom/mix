@@ -4,10 +4,12 @@ const R=Math.random,TAU=Math.PI*2,pk=a=>a[R()*a.length|0],cl=(v,a,b)=>v<a?a:v>b?
 export class Sim{
  constructor(){this.ev=[];this.heroes=[];this.town()}
  emit(...a){this.ev.push(a)}
- town(){Object.assign(this,{mode:'town',t:0,mobs:[],pj:[],zones:[],corp:[],later:[],portal:null,kills:0,lv:1,xp:0,nx:6,di:0,D:diff(0),pause:0,nid:1,boss:null,zone:0,over:0});
+ town(){Object.assign(this,{mode:'town',t:0,mobs:[],pj:[],zones:[],corp:[],later:[],portal:null,kills:0,lv:1,xp:0,nx:6,di:0,D:diff(0),pause:0,nid:1,boss:null,zone:0,over:0,calm:0});
   this.heroes.forEach((h,i)=>{this.reset(h);h.x=-40+i*55;h.y=150+(i%2)*60})}
- reset(h){Object.assign(h,{sk:{},pa:{},ev:{},cds:{},hp:h.st.life,mx:h.st.life,dead:0,inv:0,pot:4,rage:0,rev:h.st.rev||0,hc:0,hist:[],dn:0,mist:0,heart:1,pick:0,still:0,stepT:0,stormT:0,kl:0,fz:0,first:0})}
+ reset(h){Object.assign(h,{sk:{},pa:{},ev:{},cds:{},hp:h.st.life,mx:h.st.life,dead:0,inv:0,pot:4,rage:0,rev:h.st.rev||0,hc:0,hist:[],dn:0,mist:0,heart:1,pick:0,still:0,stepT:0,stormT:0,mc:0,nd:0,opq:0,qt:2,lt:0,kl:0,fz:0,first:0})}
  join(id,nm,st,look,vw=640,vh=1300){const h={id,nm,st,look,vw,vh,x:0,y:200,vx:0,vy:0,d:7,sh:0};this.reset(h);h.x=-40+this.heroes.length*55;h.y=170;this.heroes.push(h);return h}
+ // 들어오고 나갈 때 괴물 생명을 사람 수에 맞춘다
+ scale(n){const k=(1+.5*(n-1))/(1+.5*(this.nP-1));this.nP=n;this.hpM*=k;for(const m of this.mobs){m.hp*=k;m.mx*=k}}
  leave(id){this.heroes=this.heroes.filter(h=>h.id!=id);if(this.mode=='run'){const n=Math.max(1,this.heroes.length),k=(1+.5*(n-1))/(1+.5*(this.nP-1));this.nP=n;this.hpM*=k;for(const m of this.mobs){m.hp*=k;m.mx*=k}}}
  stats(h,st,look){const q=h.hp/h.mx;h.st=st;h.look=look;if(this.mode=='town'){h.hp=h.mx=st.life;h.rev=st.rev||0}else this.maxhp(h,q)}
  maxhp(h,q){h.mx=Math.round(h.st.life*(1+.12*(h.pa.regen||0)));h.hp=Math.min(h.mx,h.mx*q)}
@@ -15,7 +17,7 @@ export class Sim{
  alive(){return this.heroes.filter(h=>!h.dead)}
  near(x,y){let b=null,bd=1e9;for(const h of this.heroes){if(h.dead)continue;const d=(h.x-x)**2+(h.y-y)**2;if(d<bd){bd=d;b=h}}return b}
  // ── 한 걸음
- step(dt){this.t+=dt;for(const h of this.heroes)this.moveHero(h,dt);if(this.mode!='run')return;if(this.over){this.overT+=dt}
+ step(dt){this.t+=dt;if(this.mode=='run'&&!this.pause&&!this.over)for(const h of this.heroes)if(h.opq>0&&!h.dead){h.opq--;this.open(h);return}for(const h of this.heroes)this.moveHero(h,dt);if(this.mode!='run')return;if(this.over){this.overT+=dt}
   const T=this.t;this.zone=T<100?0:T<200?1:2;
   for(let i=this.later.length;i--;){const l=this.later[i];if(!l)continue;if((l.t-=dt)<=0){this.later.splice(i,1);l.f()}}
   this.spawn(dt);this.grid();for(const h of this.heroes)if(!h.dead)this.fight(h,dt);this.mobsStep(dt);this.shots(dt);
@@ -30,7 +32,7 @@ export class Sim{
  spawn(dt){if(this.over)return;const t=this.t,a=this.alive();if(!a.length)return;
   if(this.boss&&!this.boss.mid){if(this.mobs.length<14+this.nP*4&&(this.spT-=dt)<0){this.spT=.9;this.put(this.kind(),pk(a))}return}
   if(t>=RUN&&!this.boss){this.bossIn(LAST(this.di));return}if(this.mi<2&&!this.boss&&t>=[88,188][this.mi]){this.bossIn(MID[this.mi++],1)}
-  const min=t/60,floor=Math.min(170,(t<12?10:[20,44,68,92,114,130][Math.min(5,min|0)]+([24,24,24,22,16,0][Math.min(5,min|0)])*(min%1))*(1+.22*(this.nP-1)))*(this.calm>t?.7:1)*(this.boss?.5:1);
+  const min=t/60,floor=Math.min(170,(t<12?10:(this.di?[20,44,68,92,114,130]:[17,36,54,76,100,120])[Math.min(5,min|0)]+([24,24,24,22,16,0][Math.min(5,min|0)])*(min%1))*(1+.22*(this.nP-1)))*(this.calm>t?.7:1)*(this.boss?.5:1);
   this.spT-=dt;if(this.spT<0&&this.mobs.length<floor){this.spT=.34;const h=pk(a),k=this.kind(),n=k=='imp'?7+(R()*6|0):k=='witch'||k=='knight'?1:k=='wolf'||k=='sknight'?2:k=='archer'?2+(R()*3|0):3+(R()*4|0)+(min*1.4|0),an=R()*TAU;for(let i=0;i<n;i++)this.put(k,h,an+(R()-.5)*.34)}
   if((this.elT-=dt)<0){this.elT=70;this.elite(pk(a))}
   if((this.evT-=dt)<0){this.evT=95;const h=pk(a),g=this.add('grave',h.x+(R()<.5?-1:1)*(130+R()*90),h.y-180-R()*120);g.spT=1;this.emit('say','저주받은 묘비가 솟았습니다. 부수면 상자가 나옵니다','bad')}}
