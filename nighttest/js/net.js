@@ -1,0 +1,14 @@
+// 2~4명 함께하기: 방장 기기가 규칙을 계산하고, 친구는 자기 움직임만 보낸다. 받은 값은 모두 검사한다
+const AB='abcdefghjkmnpqrstuvwxyz23456789',rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>AB[x%AB.length]).join(''),PRE='cmnight2-';
+export const codeIn=()=>{const c=(new URLSearchParams(location.search).get('r')||'').toLowerCase();return/^[a-z0-9]{6}$/.test(c)?c:''};
+export class Net{constructor(){this.role='';this.code='';this.cs=new Map();this.on={};this.opt=globalThis.__PEER||{}}
+ async lib(){if(globalThis.Peer)return;await new Promise((o,x)=>{const s=document.createElement('script');s.src='js/peer.js';s.onload=o;s.onerror=x;document.head.append(s)})}
+ make(id){return new Promise((o,x)=>{const p=new globalThis.Peer(id,this.opt);let ok=0;const to=setTimeout(()=>{if(!ok){p.destroy();x(Error('느림'))}},15000);p.on('open',()=>{ok=1;clearTimeout(to);o(p)});p.on('error',e=>{if(!ok){clearTimeout(to);p.destroy();x(e)}else this.on.err?.(e.type)});p.on('disconnected',()=>setTimeout(()=>{if(!p.destroyed&&p.disconnected)try{p.reconnect()}catch{}},1500))})}
+ async host(){await this.lib();for(let i=0;i<3;i++){const c=rnd(6);try{this.p=await this.make(PRE+c);this.code=c;this.role='host';this.p.on('connection',k=>this.wire(k));return c}catch(e){if(e.type!='unavailable-id')throw e}}throw Error('방을 못 만듦')}
+ wire(k){k.on('open',()=>{if(this.cs.size>=3){k.send(JSON.stringify({k:'full'}));setTimeout(()=>k.close(),300);return}k.at=Date.now();this.cs.set(k.peer,k)});k.on('data',s=>{k.at=Date.now();const m=this.read(s);if(m&&this.cs.has(k.peer))this.on.msg?.(k.peer,m)});const bye=()=>{if(this.cs.delete(k.peer))this.on.bye?.(k.peer)};k.on('close',bye);k.on('error',bye)}
+ async join(c){await this.lib();this.p=await this.make();return new Promise((o,x)=>{const k=this.c=this.p.connect(PRE+c,{reliable:true,serialization:'raw'});let ok=0;const to=setTimeout(()=>{if(!ok){this.close();x(Error('없는 방'))}},12000);this.on.err=t=>{if(!ok&&t=='peer-unavailable'){clearTimeout(to);this.close();x(Error('없는 방'))}};k.on('open',()=>{ok=1;clearTimeout(to);this.role='guest';this.code=c;this.seen=Date.now();o()});k.on('data',s=>{this.seen=Date.now();const m=this.read(s);m&&this.on.msg?.('host',m)});k.on('close',()=>{if(this.role){this.close();this.on.lost?.()}})})}
+ read(s){if(typeof s!='string'||s.length>60000)return null;try{const m=JSON.parse(s);return m&&typeof m=='object'?m:null}catch{return null}}
+ send(m){const s=JSON.stringify(m);if(this.role=='host')for(const k of this.cs.values()){if(m.ev&&k.dataChannel?.bufferedAmount>200000)continue;try{k.send(s)}catch{}}else try{this.c?.send(s)}catch{}}
+ to(id,m){try{this.cs.get(id)?.send(JSON.stringify(m))}catch{}}
+ tick(){if(this.role=='host')for(const[id,k]of this.cs)if(Date.now()-k.at>12000){this.cs.delete(id);try{k.close()}catch{}this.on.bye?.(id)}if(this.role=='guest'&&Date.now()-this.seen>12000){this.close();this.on.lost?.()}}
+ close(){this.role='';this.code='';this.cs.clear();try{this.p?.destroy()}catch{}this.p=this.c=null}}

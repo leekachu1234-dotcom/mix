@@ -1,0 +1,16 @@
+천 마리의 밤 — 그림·소리·음악 출처
+
+3D 모델(괴물, 주인공, 마을 사람, 묘지·폐허·나무·바위):
+  Vinish.Dev Free 3D Models — https://vinish.dev/free-3d-models
+  라이선스: CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+  바꾼 점: 면 수를 줄이고, 재질을 다시 묶고 색을 바꾸고, 동작을 표로 구웠습니다. 해골 궁수·왕·기사는 같은 곳의 다른 해골 뼈대에 옮겨 심었습니다. 갑옷·망토·무기·장식을 새로 만들어 입힌 뒤 블렌더로 찍어 2D 그림으로 바꿨습니다.
+땅 재질: Poly Haven — https://polyhaven.com (CC0)
+효과음, 음악, 아이템·기술 작은 그림:
+  Flare: Empyrean Campaign 과 fantasycore — Clint Bellanger, Justin Jacobs 외 참여자
+  https://github.com/flareteam/flare-game   (자세한 사람별 목록은 그 저장소의 CREDITS.txt)
+  라이선스: CC-BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+  바꾼 점: 그림은 크기를 줄여 다시 묶고, 소리는 mp3로 바꿨습니다. 이렇게 바꾼 것(a/, snd/ 폴더)도 같은 라이선스로 공개합니다.
+그림 압축 풀기: Basis Universal, Copyright 2016-2026 Binomial LLC (Apache 2.0, 전문은 js/basis_LICENSE.txt) https://github.com/BinomialLLC/basis_universal , KTX-Parse 와 zstddec (MIT, Don McCurdy)
+3D 엔진: three.js (MIT) https://threejs.org   접속: PeerJS (MIT) https://peerjs.com   글꼴: Gowun Batang, Song Myung (SIL OFL)
+게임 규칙, 이펙트, 이야기, 코드는 새로 만들었습니다. 블리자드의 그림·소리·이름은 들어 있지 않으며, 블리자드와 관계없는 게임입니다.
+소리 일부: Kenney — https://kenney.nl (CC0)
