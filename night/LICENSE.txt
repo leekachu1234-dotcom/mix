@@ -1,0 +1,11 @@
+천 마리의 밤 — 그림·소리·음악 출처
+
+그림(주인공, 몬스터 원형 3D, 땅, 나무, 이펙트, 아이템), 효과음, 음악:
+  Flare: Empyrean Campaign 과 fantasycore — Clint Bellanger, Justin Jacobs 외 참여자
+  https://github.com/flareteam/flare-game   (자세한 사람별 목록은 그 저장소의 CREDITS.txt)
+  라이선스: CC-BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+바꾼 점: 몬스터는 원본 3D(.blend)에 재질과 조명을 새로 만들어 입히고 동작 장수를 늘려 다시 렌더했습니다.
+  나머지 그림은 크기를 줄이고 다시 묶었습니다. 소리는 mp3로 바꿨습니다.
+  이렇게 바꾼 그림과 소리(a/, snd/ 폴더)도 같은 CC-BY-SA 3.0으로 공개합니다.
+접속: PeerJS (MIT) https://peerjs.com   글꼴: Gowun Batang, Song Myung (SIL OFL)
+게임 규칙과 코드는 새로 만들었습니다. 블리자드의 그림·소리·이름은 들어 있지 않으며, 블리자드와 관계없는 게임입니다.
