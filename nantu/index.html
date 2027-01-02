@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>도깨비 난투</title>
+<meta name="claude:search" content="도깨비 난투는 휴대폰에서 단추 두 개로 하는 3D 1대1 격투 게임이다. 뿔 달린 도깨비가 방망이로 저승의 상대들과 무너지는 돌다리 위에서 싸운다. 톡톡 때리고, 꾹 눌러 모아치고, 맞기 직전에 막아 반격한다. 노을빛 배경의 만화 같은 화면이다. 3D fighting game with parry and ring-out.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Bhs;src:url(font/bhs.woff2)}@font-face{font-family:Dh;src:url(font/dh.woff2)}
+:root{color-scheme:light;--ink:#1c0a12;--cream:#fff1d6;--red:#e0361c;--teal:#1fb8a6;--gold:#ffc23c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;margin:0;overflow:hidden;background:#8c2a22;overscroll-behavior:none}
+body{color:var(--cream);font:18px/1.35 Dh,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;touch-action:none}
+[hidden]{display:none!important}button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;background:none}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#cv,#pad,#hurt{position:fixed;inset:0;width:100%;height:100%;display:block}#pad{touch-action:none}
+#hud{display:none}#hud.on{display:block}#hud>*{pointer-events:none}#hud #pad,#hud #skip{pointer-events:auto}
+#top{position:fixed;left:12px;right:12px;top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:auto}
+#top p{margin:0 2px 3px;font-size:19px;line-height:1.1;text-shadow:0 2px 0 var(--ink);display:flex;gap:7px;align-items:baseline}#top p small{font-size:14px;opacity:.9}#top div:last-child p{justify-content:flex-end}
+.hp{--v:1;height:22px;background:var(--ink);border:3px solid var(--ink);transform:skewX(-14deg);position:relative;overflow:hidden}
+.hp::before,.hp::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--v));transform-origin:right;transition:transform .5s .35s cubic-bezier(.5,0,.7,1)}
+.hp::after{background:linear-gradient(#7ff0df,var(--teal) 55%,#138577);transition:none}#h1::before,#h1::after{transform-origin:left}#h1::after{background:linear-gradient(#ffb08a,#f0562e 55%,#b52a16)}
+.hp i{position:absolute;z-index:1;top:0;bottom:0;right:35%;width:3px;background:#1c0a1299}#h1 i{right:auto;left:35%}.hp.low::after{background:linear-gradient(#ffe98a,#ffb01e 55%,#e06a00);animation:lo .5s infinite alternate}@keyframes lo{to{filter:brightness(1.35)}}
+#combo{position:fixed;left:16px;top:84px;font:400 62px/.9 Bhs,sans-serif;color:var(--gold);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}#combo small{font-size:24px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;color:#fff;margin-left:4px}.hop{animation:hop .2s}@keyframes hop{from{transform:scale(1.55) rotate(-7deg)}}
+#note{position:fixed;left:0;right:0;top:19%;text-align:center;font:400 27px/1.1 Bhs,sans-serif;color:#fff;-webkit-text-stroke:7px #a31208;paint-order:stroke fill;opacity:0;transition:opacity .15s}#note.on{opacity:1;animation:nt .25s 4 alternate}@keyframes nt{to{transform:scale(1.07)}}
+#hurt{opacity:0;background:radial-gradient(closest-side,#0000 62%,#e01808aa);background-size:140% 130%;background-position:center}#hurt.go{animation:hu .32s}@keyframes hu{from{opacity:var(--p,1)}}
+.pad{position:fixed;margin:0;translate:-50% -50%;width:min(36vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:400 clamp(25px,7.6vw,38px)/1 Bhs,sans-serif;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;border:5px solid var(--ink);transition:transform .05s}
+#bb{background:radial-gradient(circle at 36% 28%,#5fdccb,#15897b 70%);box-shadow:inset 0 -9px 0 #0c5f56,0 7px 0 var(--ink)}#bb::before{content:"";position:absolute;inset:0;border-radius:50%;background:#1c0a12b0;clip-path:inset(calc(100% - var(--g,0)*100%) 0 0)}#bb b{position:relative;font-weight:400}body.one .pad{width:118px}body.one #ba{width:138px}body.one .pad{font-size:26px}#ba{width:min(42vw,172px);background:radial-gradient(circle at 36% 28%,#ff8a55,#d8351a 70%);box-shadow:inset 0 -10px 0 #94200f,0 7px 0 var(--ink)}
+.pad.on{transform:translateY(7px) scale(.95);filter:brightness(1.2)}#ba.now{background:radial-gradient(circle,#fff,#ffd23a 60%);animation:nw .12s infinite alternate}@keyframes nw{to{transform:scale(1.13)}}
+#tip{position:fixed;left:14px;right:14px;top:96px;margin:auto;max-width:430px;background:var(--cream);color:var(--ink);padding:13px 16px 11px;text-align:center;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink)}#t1{font:400 23px/1.2 Bhs,sans-serif;display:block}#t2{font-size:17px;color:#7a2c18}#skip{position:fixed;right:14px;top:188px;background:var(--ink);padding:0 14px;min-height:44px}
+#vs{position:fixed;left:0;right:0;top:34%;text-align:center;opacity:0;background:var(--ink);padding:14px 0 12px;transform:skewY(-4deg)}#vs.go{animation:vs 1.5s cubic-bezier(.2,.9,.3,1)}#vs b{font:400 52px/1 Bhs,sans-serif;display:block;color:var(--gold)}@keyframes vs{0%{opacity:0;transform:skewY(-4deg) translateX(-100%)}18%,80%{opacity:1;transform:skewY(-4deg)}100%{opacity:0;transform:skewY(-4deg) translateX(100%)}}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(30px,7vh) 20px max(24px,5vh);text-align:center}
+.scr::after{content:"";position:absolute;inset:55% 0 0;z-index:-1;background:linear-gradient(#1c0a1200,#1c0a12e6 75%)}
+h1{margin:0;font:400 clamp(64px,21vw,128px)/.88 Bhs,sans-serif;color:var(--cream);-webkit-text-stroke:16px var(--ink);paint-order:stroke fill;transform:rotate(-4deg)}h1 span{display:block;color:var(--gold);font-size:1.12em}
+h2{margin:0;font:400 76px/1 Bhs,sans-serif;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;transform:rotate(-4deg);color:var(--gold)}
+.low9{width:100%;max-width:400px;display:grid;gap:10px}.low9 p{margin:0;text-wrap:balance}.big{font:400 28px/1 Bhs,sans-serif;background:var(--red);color:#fff;min-height:70px;border:4px solid var(--ink);box-shadow:inset 0 -7px 0 #94200f,0 6px 0 var(--ink)}.big:active{transform:translateY(5px)}.ln{text-decoration:underline;text-underline-offset:4px}.row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#rs{display:grid;grid-template-columns:repeat(3,1fr)}#rs b{display:block;font:400 40px/1 Bhs,sans-serif;color:var(--gold)}#rs span{font-size:16px}
+#ld{position:fixed;inset:0;background:#8c2a22;display:grid;place-content:center;justify-items:center;gap:14px;font-size:20px}#bar{--v:0;width:220px;height:16px;background:var(--ink);padding:3px}#bar::after{content:"";display:block;height:100%;background:var(--gold);transform:scaleX(var(--v));transform-origin:left}
+@media(orientation:landscape) and (max-height:520px){.pad{width:130px;font-size:27px}#ba{width:148px}#combo{top:66px;font-size:46px}h1{font-size:70px}h1 span{display:inline;margin-left:.15em}h2{font-size:54px}.scr{padding:16px}#tip{top:60px;padding:6px 12px}#skip{top:66px}.low9{max-width:460px;gap:6px}.big{min-height:54px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="싸움터"></canvas>
+<div id="hud"><div id="hurt"></div>
+<div id="top"><div><p>도깨비</p><div class="hp" id="h0"><i></i></div></div><div><p><small id="fs"></small><span id="fn"></span></p><div class="hp" id="h1"><i></i></div></div></div>
+<div id="combo" hidden><span id="cb"></span><small>연타</small></div><div id="note"></div>
+<div class="pad" id="bb"><b>막기</b></div><div class="pad" id="ba">때리기</div><div id="pad"></div>
+<div id="tip" hidden><b id="t1"></b><span id="t2"></span></div><button id="skip" type="button" hidden>연습 건너뛰기</button>
+<div id="vs"><span id="num"></span><b id="vn"></b></div></div>
+<section class="scr" id="title" hidden><h1>도깨비<span>난투</span></h1><div class="low9"><p id="bs"></p><button class="big" id="go" type="button"></button><div class="row"><button class="ln" id="gr" type="button"></button><button class="ln" id="re" type="button">연습하기</button><button class="ln" id="mu" type="button">소리 끄기</button></div></div></section>
+<section class="scr" id="end" hidden><h2 id="rt"></h2><div class="low9"><div id="rs"></div><p id="rl"></p><button class="big" id="ag" type="button"></button><button class="ln" id="hm" type="button">처음으로</button></div></section>
+<div id="ld"><span>돌다리를 놓는 중</span><div id="bar"></div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
