@@ -3,7 +3,7 @@
 import bpy,math,random,struct,json,pathlib
 from mathutils import Vector,Matrix,Quaternion,noise
 from mathutils.bvhtree import BVHTree
-M=pathlib.Path(__file__).parent.parent/'model';random.seed(7);R=random.uniform;pi=math.pi
+M=pathlib.Path(__file__).parent/'model';random.seed(7);R=random.uniform;pi=math.pi
 bpy.ops.wm.read_factory_settings(use_empty=True)
 parts={}
 def hx(h):

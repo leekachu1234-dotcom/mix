@@ -1,40 +1,41 @@
-/* 컴퓨터 상대. 사람처럼 단추 두 개만 누른다. 상대마다 버릇이 다르다.
-   tempo 는 예고 동작의 길이(클수록 느려서 보고 막기 쉽다) */
-export const FOES=[
- {id:'minion', name:'달그락',   sub:'저승 졸개',   hp:85,tempo:2.7,pow:0.9,wait:[34,70],w:{light:6,heavy:1,guard:1},chain:.45,smart:.2,parry:0,  read:0.1,punish:.5},
- {id:'rogue',  name:'샛바람',   sub:'길목 도적',   hp:100,tempo:2.0,pow:1,wait:[16,44],w:{light:8,heavy:1,guard:2},chain:.8, smart:.5,parry:.04,read:0.45,punish:.7},
- {id:'warrior',name:'쇠고집',   sub:'문지기 무사', hp:130,tempo:2.0,pow:1.35,wait:[24,52],w:{light:3,heavy:5,guard:6},chain:.6, smart:.4,parry:.06,read:0.8,punish:.8},
- {id:'mage',   name:'붉은 삿갓',sub:'저승 술사',   hp:120,tempo:1.65,pow:1.25,wait:[18,44],w:{light:5,heavy:3,guard:5},chain:.75,smart:.7,parry:.22,read:0.9,punish:.9},
- {id:'knight', name:'강철 나리',sub:'나루의 주인', hp:145,tempo:1.45,pow:1.4,wait:[12,36],w:{light:6,heavy:4,guard:5},chain:.9, smart:.8,parry:.16,read:1,punish:1}];
-export const foeAt=n=>{const b=FOES[n%FOES.length],k=Math.floor(n/FOES.length);return k?{...b,sub:b.sub+' · '+(k+1)+'바퀴',hp:Math.round(b.hp*(1+.12*k)),tempo:Math.max(1.15,b.tempo*.86**k),pow:b.pow*(1+.08*k),parry:Math.min(.4,b.parry+.05*k)}:b};
+/* 컴퓨터 상대. 사람처럼 늦게 반응하고, 한꺼번에 몰려들지 않는다 */
+import {turn,TAU,CHARGE} from './sim.js';
+// lv 0~1: 반응, 막기, 되받아치기가 늘어난다
 export class Bot{
- constructor(p,rnd=Math.random){this.p=p;this.r=rnd;this.a=this.b=0;this.left=0;this.wait=40;this.seen=null;this.fear=0;this.turtle=0;this.habit=0}
- rr([a,b]){return a+Math.floor(this.r()*(b-a))}
- press(a,b,n){this.a=a;this.b=b;this.left=n}
- step(g,me,foe){
-  const p=this.p,d=Math.abs(me.x-foe.x),out=()=>({a:this.a,b:this.b});
-  if(foe.st=='blk'||foe.st=='bstun')this.turtle=Math.min(1,this.turtle+.006);else this.turtle*=.995;
-  if(me.st=='hurt'&&me.t==1)this.fear=Math.min(1,this.fear+.3);this.fear*=.996;this.habit*=foe.st=='blk'||foe.st=='idle'?.992:.9985;
-  // 상대 공격 하나마다 딱 한 번 받아치기를 노려 본다
-  if(foe.st=='atk'&&foe.mv!='ct'&&this.seen!=foe.t-g.t){this.seen=foe.t-g.t;
-   // 버릇 읽기: 먼저 때리기만 되풀이하면 점점 잘 막고 받아친다. 쉬거나 막기를 섞으면 잊는다
-   if(foe.mv=='l1'){const k=p.read*this.habit,x=this.r();this.try=x<p.parry+k*.3?1:0;if(!this.try&&x<p.parry+k&&(me.st=='idle'||me.st=='blk')&&me.t>6){this.press(0,1,46);this.habit=Math.min(1,this.habit+.16);return out()}this.habit=Math.min(1,this.habit+.16)}
-   else this.try=this.r()<p.parry?1:0}
-  if(this.try&&foe.st=='atk'&&foe.s-foe.t<=3&&(me.st=='idle'||me.st=='blk')&&!me.b){this.try=0;this.press(0,1,10);return out()}
-  if(this.left>0){this.left--;return out()}
-  this.a=this.b=0;
-  if(me.st=='parry'){if(me.t>10)this.press(1,0,3);return out()}
-  if(me.st=='atk'){if(me.hit==1&&me.mv!='l3'&&me.t==me.s+3&&this.r()<p.chain)this.press(1,0,2);else if(me.hit==3&&me.mv=='l1'&&me.t==me.s+3&&this.r()<p.chain*.6)this.press(1,0,2);return out()}
-  if(me.st=='chg'){if(foe.st=='blk'||me.t>30*me.tempo)return out();this.a=me.t<22*me.tempo?1:0;return out()}
-  if(me.st!='idle'&&me.st!='blk')return out();
-  if(d>2||foe.st=='down'||foe.st=='launch'||foe.st=='rise')return out();
-  if(foe.st=='dizzy'&&this.r()<p.punish){this.press(1,0,2);return out()}
-  if(foe.st=='chg'&&foe.t==12){if(this.r()<p.smart)this.press(1,0,2);else this.press(0,1,40);return out()}
-  if(foe.st=='bstun'&&foe.stun>20&&foe.t==4&&this.r()<p.punish){this.press(1,0,2);return out()}
-  if(me.inv==13&&this.r()<.2+p.read*(.3+.6*this.habit)){this.press(0,1,30+this.rr([0,20]));this.wait=4;return out()}
-  if(this.wait-->0)return out();
-  this.wait=this.rr(p.wait);
-  const w={light:p.w.light,heavy:p.w.heavy+this.turtle*8,guard:p.w.guard*(1+2*this.fear)};let x=this.r()*(w.light+w.heavy+w.guard);
-  if((x-=w.light)<0)this.press(1,0,2);else if((x-=w.heavy)<0)this.press(1,0,Math.round(20*me.tempo)+this.rr([0,14]));else{this.press(0,1,this.rr([24,60]));this.wait=this.rr([2,16])}
-  return out()}
+ constructor(f,lv,r=Math.random){Object.assign(this,{f,lv,r,tg:null,wait:20+r()*50,think:0,ht:0,hb:0,hc:0,ax:0,ay:0,side:r()<.5?-1:1,bold:.5+r()*.6,seen:null,hab:{}})}
+ pick(g,me){const f=this.f;let b=null,bs=1e9;const on=g.f.filter(o=>o.alive&&o.bot&&o.bot!=this&&o.bot.tg==me).length;
+  for(const o of g.f){if(o==f||!o.alive)continue;let s=Math.hypot(o.x-f.x,o.y-f.y)+(o==this.tg?-1.2:0)+(o.hp/o.max)*1.5+this.r();if(o.lazy>240)s-=8;else if(o==me)s+=on>=(1.5+this.lv*2.5)&&g.k<3?7:-.6; // 가만히 쉬는 사람은 표적이 된다
+if(o.bot?.tg==f)s-=1;if(s<bs){bs=s;b=o}}this.tg=b}
+ step(g,me){const f=this.f,r=this.r,L=this.lv,out={x:0,y:0,a:0,b:0,c:0};if(!f.alive||g.over)return out;
+  if(this.ht>0){this.ht--;out.a=1}if(this.hb>0){this.hb--;out.b=1}if(this.hc>0){this.hc--;out.c=1}
+  if(g.t%90==0)for(const k in this.hab)this.hab[k]*=.8; // 같은 사람이 계속 때리기만 하면 점점 잘 막는다
+  if(--this.think<=0||!this.tg?.alive){this.think=70+r()*110;this.pick(g,me);if(r()<.4)this.side*=-1}
+  const o=this.tg;if(!o)return out;if(this.wait>0)this.wait--;
+  const dx=o.x-f.x,dy=o.y-f.y,d=Math.hypot(dx,dy)||1,A=Math.atan2(dy,dx),R=f.K.reach;let gx=0,gy=0;
+  // 나를 노리는 공격이 오면 막는다. 못 막을 때도 있다
+  for(const q of g.f){if(q==f||!q.alive||q.st!='atk'||q.mv=='ct')continue;const w=q.w-q.t;if(w<0||w>7)continue;const e=Math.hypot(q.x-f.x,q.y-f.y);if(e>q.K.reach+.8||Math.abs(turn(q.dir,Math.atan2(f.y-q.y,f.x-q.x)))>1.1)continue;const k=q.i*1e6+g.t-q.t;if(this.seen==k)continue;this.seen=k;const h=this.hab[q.i]=Math.min(8,(this.hab[q.i]||0)+1);if(r()<.05+L*.34+Math.max(0,h-2)*(.02+L*.09)&&(f.st=='mv'||f.st=='gr')){this.hb=3;this.ht=0}}
+  for(const b of g.b){if(b.by==f)continue;const e=Math.hypot(b.x-f.x,b.y-f.y);if(e<2.2&&e>1&&b.seen!=f.i&&(f.x-b.x)*b.vx+(f.y-b.y)*b.vy>0){b.seen=f.i;if(r()<.08+L*.3)this.hb=3;else if(r()<.5){gx+=-b.vy*.1;gy+=b.vx*.1}}}
+  const low=f.hp<f.max*.35&&d>2.4&&r()<.9,dz=o.st=='dizzy';
+  if(f.st=='cs'){out.x=dx/d;out.y=dy/d;if(f.t<CHARGE+4&&f.mp>=40&&this.big)out.c=1;return out}
+  if(f.ctr&&d<R+1.6&&!this.ht&&r()<.12+L*.25){this.ht=3}
+  if(f.st=='atk'&&f.hitAny&&!this.ht&&r()<(.05+.13*L)*this.bold)this.ht=2;
+  if(this.wait<=0&&(f.st=='mv')&&!this.ht&&!this.hb){
+   if(f.K.cast&&d>2.8&&d<9&&f.mp>=10&&r()<.5){this.big=f.mp>=40&&r()<.35+L*.3;this.hc=this.big?CHARGE+5:3;out.c=1;this.wait=60+r()*80*(1.4-L)}
+   else if(f.mp>75&&d>4&&d<8&&r()<.01+.02*L){this.big=0;this.hc=3;this.wait=50}
+   else if(d<R*(dz?1.3:1.14)&&!(['down','up','air'].includes(o.st)||o.inv)){this.ht=3;this.wait=(26+r()*64)*(1.55-L*.95)/this.bold*(g.k>2||o.lazy>240?.3:1)}}
+  // 무기 끝 거리를 지키며 옆으로 돈다. 때릴 차례면 파고든다
+  const keep=f.K.cast?5.2:this.wait>14?R+1.0+.5*(1-this.bold):R*.86,e=d-keep,s=Math.abs(e)<.12?0:Math.max(-1,Math.min(1,e*1.3));
+  if(low){gx-=dx/d*(d<5?1:0);gy-=dy/d*(d<5?1:0)}else{gx+=dx/d*s;gy+=dy/d*s;if(this.wait>10&&d<keep+1.5){gx+=-dy/d*.55*this.side;gy+=dx/d*.55*this.side}}
+  if((low||f.mp<15)&&g.orb.length){const q=g.orb.find(q=>Math.hypot(q.x-f.x,q.y-f.y)<5);if(q){gx=q.x-f.x;gy=q.y-f.y}}
+  // 용암과 바위를 피한다
+  const E=g.edge(f.x,f.y)-(g.hot?g.size-g.next:0);const sf=Math.min(1.5,g.size*.11);if(E<sf){const k=(sf-E)*1.3,l=Math.hypot(f.x,f.y)||1;gx-=f.x/l*k;gy-=f.y/l*k}
+  for(const q of g.rock){if(q.gone)continue;const X=f.x-q.x,Y=f.y-q.y,l=Math.hypot(X,Y);if(l<q.r+1.1){gx+=(X/l*.7-Y/l*this.side*.8);gy+=(Y/l*.7+X/l*this.side*.8)}}
+  let l=Math.hypot(gx,gy);if(l>1){gx/=l;gy/=l}else if(l<.15){gx=gy=0}
+  if(l<.3&&d<R+2.2){gx=dx/d*.16;gy=dy/d*.16} // 상대를 바라본다
+  this.ax+=(gx-this.ax)*.18;this.ay+=(gy-this.ay)*.18;out.x=this.ax;out.y=this.ay;return out}
 }
+/* 판마다 나오는 사람들. n: 지금까지 이긴 판 */
+export const NAME={dokkaebi:'도깨비',minion:'달그락',rogue:'샛바람',warrior:'쇠고집',mage:'붉은 삿갓',knight:'강철 나리'};
+export function cast(n){const list=['minion','minion','minion','rogue','minion','warrior','minion','mage','rogue','minion','warrior'];
+ if(n>0)list[4]='rogue';if(n>1)list[10]='knight';if(n>2)list[6]='mage';if(n>3)list[9]='warrior';if(n>5)list[0]='knight';
+ return{list,lv:Math.min(1,.12+n*.085),hp:1+Math.min(.8,n*.04),pow:Math.min(1.25,.62+n*.05)}}
