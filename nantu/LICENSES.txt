@@ -3,5 +3,5 @@
 - 옷, 투구, 삿갓, 귀면 탈, 방망이, 틈새 그늘: 직접 만듦 (art/make.py, Blender)
 - 타격 소리: Kenney (www.kenney.nl), CC0. sfx/LICENSE-kenney.txt
 - 음악: 「마왕성 단짝」에 쓰려고 직접 만든 곡
-- three.js와 GLTFLoader 등: MIT. vendor/LICENSE
+- three.js와 GLTFLoader 등: MIT. vendor/LICENSE.txt
 - 글꼴: Black Han Sans, Do Hyeon (SIL Open Font License 1.1). 화면에 나오는 글자만 담음
