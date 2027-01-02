@@ -1,5 +1,5 @@
 import {GEMV,GROW} from './tables.js';
-export const GRADE=[,'일반','희귀','영웅','전설','마신','초마신'],GCOL=[,'#b9aaa0','#c6d62e','#4a8df0','#f03ad8','#ffc400','#ff2a2a'];
+export const GRADE=[,'일반','희귀','영웅','전설','마신','초마신'],GCOL=[,'#b9aaa0','#3ddc38','#3a95ff','#d84aff','#ffc400','#ff2a2a'];
 export const FAM={g:'돌 친구',s:'해골 친구',o:'깨비 친구',d:'용 친구'};
 export const U={},ORDER=[];
 const FS={g:'가장 가까운 적을 때리고, 돌 조각이 주변까지 다치게 해요.',s:'한 번 노린 적을 쓰러질 때까지 빠르게 때려요.',o:'한 방이 세지만, 사거리 안 아무 적이나 때려요.',d:'보스와 현상금을 먼저 노리고, 보스에게 아주 세요.'};
