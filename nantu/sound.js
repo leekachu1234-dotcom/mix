@@ -15,11 +15,13 @@ function crack(v,hz,l){if(!C)return;const n=C.sampleRate*l|0,b=C.createBuffer(1,
 function duck(d,l){if(!C)return;const t=C.currentTime;mus.gain.cancelScheduledValues(t);mus.gain.setValueAtTime(.34*d,t);mus.gain.setTargetAtTime(.34,t+l,.25);musF.frequency.cancelScheduledValues(t);musF.frequency.setValueAtTime(700,t);musF.frequency.setTargetAtTime(18000,t+l,.2)}
 const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 /* v: 화면 가운데에서 멀수록 작게. me: 내가 낀 일이면 1 */
+let run=0,rt=0;// 살이 찌그러지는 거친 소리
+function crunch(v,hz,l){if(!C)return;const t=C.currentTime,o=C.createOscillator(),w=C.createWaveShaper(),f=C.createBiquadFilter(),g=C.createGain(),k=new Float32Array(256);for(let i=0;i<256;i++)k[i]=Math.tanh((i/128-1)*9);w.curve=k;o.type='triangle';o.frequency.setValueAtTime(hz*3,t);o.frequency.exponentialRampToValueAtTime(hz,t+.045);f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(260,t+l);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(w).connect(f).connect(g).connect(out);o.start(t);o.stop(t+l)}
 export function event(e,v,me){if(v<.08)return;const q=me?1:.4*v;
  const P=(n,g,r,at)=>play(n,g*q,r,at);
  if(e.k=='swing'){const big=['a3','ct','da'].includes(e.mv);P(big?'slash1':pick(['swish','slash0']),big?.6:.4,big?.75:R(1,1.25));if(e.mv=='ct')P('slash0',.6,.6,.12)}
- if(e.k=='hit'){const big=e.big>0||e.ko,H=e.big>1||e.ko;P(pick(['punch0','punch1','punch2']),big?1:.95,big?.85:R(1,1.2));P(pick(['wood0','wood1']),big?.8:.5,big?.8:1.1);if(me){crack(big?.9:.5,big?1500:2400,big?.09:.045);sub(big?52:78,big?1:.55,big?.34:.14)}
-  if(e.tip)P('clink1',.55,1.5);if(big){P(pick(['heavy0','heavy1']),1,.85);P(pick(['thud0','thud1']),.8,.8,.02)}if(me&&H){duck(.12,.6);P('boom',.95,.8);P('rock1',.7,.8,.03);sub(38,1,.7)}if(me)buzz(H?[45,25,110]:big?[35,15,40]:e.tip?26:15)}
+ if(e.k=='hit'){const big=e.big>0||e.ko,H=e.big>1||e.ko;const now=performance.now();run=now-rt<900?Math.min(6,run+1):0;rt=now;P(pick(['punch0','punch1','punch2']),1,big?.8:.98+.05*run);P('thud1',big?.9:.6,big?.8:1.15);P(pick(['wood0','wood1']),big?.8:.5,big?.8:1.1);if(me){crack(big?1:.7,big?1500:2400,big?.1:.055);crunch(big?.5:.3,big?58:92,big?.22:.1);sub(big?48:70,big?1:.8,big?.4:.18);if(!big)duck(.55,.06)}if(e.amb){P('slash0',.9,.6);P('bell',.5,.6)}
+  if(e.tip)P('clink1',.55,1.5);if(big){P(pick(['heavy0','heavy1']),1,.85);P(pick(['thud0','thud1']),.8,.8,.02)}if(me&&H){duck(.12,.6);P('boom',1,.75);P('rock1',.8,.75,.03);P('heavy0',.8,.6,.05);sub(36,1,.8)}if(me)buzz(H?[55,25,130]:big?[45,15,50]:e.tip?32:20)}
  if(e.k=='parry'){P('metalh',1,1.35);P('clink0',.9,1.1);P('bell',.55,1.5);if(me){crack(.7,5200,.05);duck(.15,.4);buzz([15,20,15])}}
  if(e.k=='break'){P('plank',1,.8);P('metalh',.7,.8)}if(e.k=='reflect'){P('metalh',.9,1.6);P('bell',.4,2)}
  if(e.k=='guard')P('tap',.35,1.4);if(e.k=='cast')P('low',.35,1.6);if(e.k=='full')P('power',.45,1.5);
@@ -27,8 +29,9 @@ export function event(e,v,me){if(v<.08)return;const q=me?1:.4*v;
  if(e.k=='burn'){P(pick(['punch0','punch1']),.9,.9);P('heavy0',.5,1.4);if(me){sub(70,.6,.18);buzz(30)}}
  if(e.k=='boom'){play('boom',.9*v,.8);play('rock1',.7*v,.8,.03);if(v>.4)sub(40,.9*v,.6);if(v>.6)buzz([30,15,60])}
  if(e.k=='wall'||e.k=='bowl'){P('rock0',.9,1.1);P(pick(['thud0','thud1']),.9,.9);if(me){sub(60,.7,.2);buzz(30)}}
- if(e.k=='bounce')P('thud0',.7,.85);if(e.k=='lava'){P('slash1',.8,.5);P('heavy1',.5,1.6);if(me)buzz([40,20,40])}
+ if(e.k=='bounce')P('thud0',.7,.85);if(e.k=='splash'){P('slash1',.9,.45);P('swish',.8,.5,.05);P('thud0',.6,.7);if(me){crack(.6,900,.3);buzz([40,20,40])}}
+ if(e.k=='out'&&me)P('power',.4,1.9)
  if(e.k=='ping')P('clink0',.5,1.3);if(e.k=='pick'&&me){play('bell',.4,1.7);play('bell',.35,2.1,.07);buzz(10)}
  if(e.k=='ko'&&e.by&&me){play('bell',.5,.9);play('bell',.5,1.35,.09)}
  if(e.k=='warn')for(let i=0;i<4;i++)play('bell',.35+.05*i,.7+.1*i,i);
- if(e.k=='shrink'){play('rock0',1,.7);play('rock1',1,.6,.08);play('boom',.6,.6);sub(40,.8,.7);buzz([60,30,60])}if(e.k=='sink')play('rock1',.5*v,.8)}
+ if(e.k=='shrink'){play('power',.6,.6);play('low',.8,.6);sub(44,.7,1);buzz([60,30,60])}}

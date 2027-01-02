@@ -1,4 +1,4 @@
-# 싸움터 바닥과 장승, 바위, 석등. mkdir st; python3 art/scene.py ground|rock|post|lamp
+# 싸움터 바닥과 장승, 바위, 석등, 나무, 석탑. mkdir st; python3 art/scene.py ground|rock|post|lamp|cherry|pine|tower
 import bpy,math,random,sys
 from mathutils import Vector,Matrix,noise
 what=sys.argv[1];random.seed(5);R=random.uniform;pi=math.pi;T=2*pi
@@ -34,9 +34,9 @@ def tuft(x,y,s,c0,c1):
     for k in range(random.randint(4,7)):
         a=R(0,T);l=s*R(.7,1.3);w=s*.13;dx=math.cos(a)*l*.45;dy=math.sin(a)*l*.45;px=-math.sin(a)*w;py=math.cos(a)*w;h=l*.85
         add([(x+px,y+py,0),(x-px,y-py,0),(x+dx*.5-px*.8,y+dy*.5-py*.8,h*.65),(x+dx*.5+px*.8,y+dy*.5+py*.8,h*.65),(x+dx,y+dy,h)],[[0,1,2,3],[3,2,4]],[hx(c0)]*2+[mx(c0,c1,.6)]*2+[hx(c1)])
-def size(x,y):a=math.atan2(-y,x*.8);return (1+.07*math.sin(3*a+.6)+.045*math.sin(5*a+1.3))*11-math.hypot(x*.8,y*1.12)
+def size(x,y):a=math.atan2(-y,x*.8);return (1+.07*math.sin(3*a+.6)+.045*math.sin(5*a+1.3))*13-math.hypot(x*.8,y*1.12)
 if what=='ground':
-    N=150;W,H=17,12.5;vs=[];cs=[]
+    N=190;W,H=19.5,14;vs=[];cs=[]
     for i in range(N+1):
         for j in range(N+1):
             x=-W+2*W*i/N;y=-H+2*H*j/N;p=Vector((x,y,0));n=noise.noise(p*.35)+.5*noise.noise(p*.9+Vector((9,3,0)));r=math.hypot(x,y)
@@ -60,15 +60,27 @@ if what=='ground':
         n=len(P);add([(x,y,.1) for x,y in P],[list(range(n))],[hx(c)]*n)
     ring(1.52,1.85,24,0,[0x4a3440,0x573c48],.13);ring(1.88,2.75,14,.3,PAL);ring(2.78,3.65,19,.1,PAL)
     ring(3.68,3.98,40,0,[0xc8503a,0xb7452f,0x3c7f8c],.1);ring(4.0,4.85,25,.5,PAL);ring(4.88,5.55,30,.2,PAL+[0xb0a07c]);
-    for i in range(2600):
-        x=R(-15.6,15.6);y=R(-11.4,11.4);r=math.hypot(x,y)
+    # 낮은 덤불과 떨어진 꽃잎
+    for i in range(230):
+        x=R(-18,18);y=R(-13,13);e=size(x,y)
+        if e<.5 or math.hypot(x,y)<6.6 or (e>1.7 and random.random()<.72):continue
+        c=random.choice([(0x2f7d4a,0x7fd06a),(0x3b8a3c,0xa9df62),(0x3a7f5c,0x8fdc92)]);f=random.choice([0xffffff,0xffb3cf,0xffdf6b,None])
+        for k in range(random.randint(3,6)):
+            X=x+R(-.35,.35);Y=y+R(-.25,.25);r=R(.16,.3);blob((X,Y,r*.6),r,lambda d,p:mx(c[0],c[1],.35+.6*d.z+.3*noise.noise(p*5)),(1,1,.85),.45,12,8)
+            if f:
+                for q in range(4):a=R(0,T);b=R(.2,1);blob((X+math.cos(a)*r*.8*b,Y+math.sin(a)*r*.8*b,r*.6+r*.85*math.sqrt(1-.6*b*b)),.045,f,(1,1,.7),0,6,4)
+    for cx,cy in((-9.6,-4.4),(8.8,5.6),(3.4,-8.6)):
+        for i in range(150):
+            a=R(0,T);q=2.6*math.sqrt(R(0,1));x=cx+math.cos(a)*q;y=cy+math.sin(a)*q*.9;b=R(0,T);w=.07;add([(x+math.cos(b)*w,y+math.sin(b)*w,.12),(x-math.sin(b)*w*.6,y+math.cos(b)*w*.6,.13),(x-math.cos(b)*w,y-math.sin(b)*w,.12),(x+math.sin(b)*w*.6,y-math.cos(b)*w*.6,.13)],[[0,1,2,3]],hx(random.choice([0xffc4da,0xffdbe8,0xff9fc2])))
+    for i in range(4300):
+        x=R(-18.4,18.4);y=R(-13.2,13.2);r=math.hypot(x,y)
         if size(x,y)<.35 or r<5.45+R(0,.5):continue
         if abs(noise.noise(Vector((x,y,0))*.16+Vector((4,1,0))))*3<.4:
             if random.random()<.25:blob((x,y,.03),R(.05,.13),random.choice([0xcbbba0,0xa9967e,0xe0d2b6]),(1,1,.6),.3,7,5)
             continue
         if noise.noise(Vector((x,y,5))*.7)>-.15:tuft(x,y,R(.16,.3),0x4f8f34,random.choice([0xa4d95a,0xb9e36a,0x8ecb4e]))
-    for i in range(70):
-        x=R(-14,14);y=R(-10,10)
+    for i in range(190):
+        x=R(-17,17);y=R(-12,12)
         if size(x,y)<.8 or math.hypot(x,y)<6:continue
         c=random.choice([0xffffff,0xffd54a,0xff8fa8])
         for k in range(R(2,5).__int__()):
@@ -96,12 +108,36 @@ elif what=='lamp': # 석등
     for k in range(8):a=T*(k)/8;lathe([(.05,1.22),(.05,1.7)],st,(math.sin(a)*.28,-math.cos(a)*.28,0),6)
     lathe([(.62,1.64),(.64,1.7),(.4,1.86),(.16,2.0),(.1,2.06),(.15,2.14),(.1,2.25),(.01,2.33)],st,n=8)
     for i in range(10):a=R(0,T);tuft(math.cos(a)*.62,math.sin(a)*.55,.22,0x4f8f34,0xa4d95a)
+elif what=='cherry': # 벚나무
+    bk=lambda i,a,z:mx(0x4a2c33,0x8a5a4c,.5+.4*math.sin(a*5+z*6))
+    for i in range(7):lathe([(.3-.03*i,0),(.27-.03*i,.34)],bk,(.1*math.sin(i*.9),.0,i*.3),12)
+    for s in(-1,1):
+        for i in range(6):lathe([(.13-.012*i,0),(.115-.012*i,.22)],bk,(s*(.12+i*.14),-.05*i,1.5+i*.17),8)
+    for X,Y,Z,r in((0,0,3.0,.85),(-.85,-.05,2.55,.66),(.9,.05,2.6,.7),(-.35,-.45,2.45,.55),(.42,-.45,2.4,.55),(0,.35,2.7,.75)):
+        for i in range(34):
+            d=Vector((R(-1,1),R(-1,1),R(-.75,1))).normalized();p=Vector((X,Y,Z))+d*r*R(.72,1.02);h=(p.z-1.9)/1.9
+            blob(tuple(p),R(.13,.24),lambda d,q:mx(0xd9578c,0xffd9e8,.15+.55*h+.45*d.z),(1,1,.85),.5,9,6)
+    for i in range(12):a=R(0,T);tuft(math.cos(a)*.42,math.sin(a)*.36,.24,0x4f8f34,0xa4d95a)
+elif what=='pine': # 소나무
+    bk=lambda i,a,z:mx(0x6a3524,0xc0714a,.5+.45*math.sin(a*6+z*8))
+    for i in range(10):lathe([(.25-.016*i,0),(.235-.016*i,.34)],bk,(.24*math.sin(i*.62),0,i*.3),12)
+    for X,Y,Z,r in((.1,0,3.45,.72),(-.62,-.1,2.85,.72),(.78,0,2.65,.78),(-.55,.1,2.1,.55),(.1,-.3,2.55,.5)):
+        for i in range(30):
+            a=R(0,T);q=r*math.sqrt(R(0,1));p=(X+math.cos(a)*q,Y+math.sin(a)*q*.8,Z+.22*(1-(q/r)**2)+R(-.06,.06));h=(Z-2)/1.6
+            blob(p,R(.13,.22),lambda d,v:mx(0x1d5b4c,0x86cf6a,.1+.35*h+.55*d.z),(1.1,1.1,.6),.6,9,6)
+    for i in range(12):a=R(0,T);tuft(math.cos(a)*.4,math.sin(a)*.34,.24,0x4f8f34,0xa4d95a)
+elif what=='tower': # 삼층석탑
+    def box(w,z0,z1,c,b=.03):slab([(-w,-w*.9),(w,-w*.9),(w,w*.9),(-w,w*.9)],z0,z1,hx(c),b)
+    box(.62,0,.16,0xb9b0c0);box(.5,.16,.42,0xcfc6d2);box(.56,.42,.5,0xded6de);z=.5
+    for w in(.34,.28,.22):box(w,z,z+.4,0xc4bbc9);box(w*1.15,z+.4,z+.46,0xb0a6ba);box(w*1.75,z+.46,z+.56,0xe2dae0,.07);box(w*1.2,z+.56,z+.64,0xcfc6d2,.06);z+=.64
+    lathe([(.09,z),(.12,z+.08),(.06,z+.14),(.1,z+.22),(.02,z+.42)],0xd8b04a,n=10)
+    for i in range(14):a=R(0,T);tuft(math.cos(a)*.72,math.sin(a)*.62,.22,0x4f8f34,0xa4d95a)
 me=bpy.data.meshes.new('m');me.from_pydata(V,[],F);me.update();me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));me.set_sharp_from_angle(angle=.7)
 ca=me.color_attributes.new('Color','FLOAT_COLOR','POINT');ca.data.foreach_set('color',[q for c in C for q in(*c[:3],1)])
 mt=bpy.data.materials.new('g');mt.use_nodes=True;nt=mt.node_tree;at=nt.nodes.new('ShaderNodeVertexColor');at.layer_name='Color';b=nt.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=.75;nt.links.new(at.outputs[0],b.inputs['Base Color'])
 if what=='lamp':nt.links.new(at.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.12
 me.materials.append(mt);sc.collection.objects.link(bpy.data.objects.new('m',me))
-g=what=='ground';PPU=64 if g else 60;RES=(31*64,15*64) if g else (200,240);ORT=max(RES)/PPU;CZ=0 if g else 1.0
+g=what=='ground';big=what in('cherry','pine');PPU=72 if g else 60;RES=(38*72,1200) if g else (290,330) if big else (200,240);ORT=max(RES)/PPU;CZ=0 if g else 2.0 if big else 1.0
 cam=bpy.data.objects.new('c',bpy.data.cameras.new('c'));sc.collection.objects.link(cam);sc.camera=cam;cam.data.type='ORTHO';cam.data.ortho_scale=ORT
 el=math.radians(38);cam.location=(0,-20*math.cos(el),CZ+20*math.sin(el));cam.rotation_euler=(math.pi/2-el,0,0)
 def sun(rot,e,c,ang=.25):
