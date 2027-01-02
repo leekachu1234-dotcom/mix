@@ -31,8 +31,8 @@ export const MOB={ // hp, 걸음, 피해, 닿는 거리, 반지름, 무게, 경�
  grave:{n:'저주받은 묘비',hp:220,sp:0,dm:0,rg:0,r:26,w:99,xp:14,snd:'grave'},
  boss:{n:'뿔왕 가르둠',hp:3400,sp:92,dm:30,rg:120,r:48,w:99,xp:60,snd:'minotaur',bl:1}};
 export const MODS={fast:'날쌘',strong:'힘센',fire:'불꽃 두른',cold:'서리 두른',light:'번개 두른',stone:'돌가죽',tele:'나타났다 사라지는'};
-export const DIFF=[{n:'보통',hp:1,dm:.85,il:1,gold:1,sl:4,mod:1},{n:'악몽',hp:5.8,dm:2.05,il:22,gold:1.8,sl:5,mod:2},{n:'지옥',hp:58,dm:4.9,il:44,gold:3,sl:6,mod:3}];
-export const diff=i=>i<3?DIFF[i]:{n:'공포 '+(i-2)+'단계',hp:58*1.75**(i-2),dm:4.9*1.17**(i-2),il:58+(i-2)*3,gold:3+(i-2)*.4,sl:6,mod:3};
+export const DIFF=[{n:'보통',hp:1,dm:.74,il:1,gold:1,sl:4,mod:1},{n:'악몽',hp:6.8,dm:2.15,il:22,gold:1.8,sl:5,mod:2},{n:'지옥',hp:46,dm:4.3,il:44,gold:3,sl:6,mod:3}];
+export const diff=i=>i<3?DIFF[i]:{n:'공포 '+(i-2)+'단계',hp:46*1.85**(i-2),dm:4.3*1.19**(i-2),il:58+(i-2)*3,gold:3+(i-2)*.4,sl:6,mod:3};
 export const ZONES=['핏기 없는 들','이름 지운 묘지','묻힌 예배당'];
 export const RUN=300; // 떼사냥 시간(초)
 export const GRADE={normal:['보통','#d8d2c4'],magic:['마법','#7d8cff'],rare:['희귀','#ffe45c'],unique:['고유','#c9a063'],word:['룬어','#ff9a3d']};

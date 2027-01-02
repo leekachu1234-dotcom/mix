@@ -42,3 +42,5 @@ input{font:inherit;font-size:18px;background:#0b0908;color:var(--ink);border:1px
 #low::before{content:'';position:absolute;left:0;right:0;bottom:0;height:74px;z-index:-1;background:url(a/stone.webp) 0 0/300px;border-top:17px solid transparent;border-image:url(a/frame.webp) 88 0 0 0 round;box-shadow:0 -6px 20px #000a}#low{padding-bottom:0}#low .orb{margin:0 10px 12px}#mid{padding-bottom:6px}#lvt{white-space:nowrap;display:block;line-height:1.25}#pot{background:#0008}
 #say{top:30%}#say .tp{font-size:17px}
 @media(max-width:600px){#bb{top:calc(122px + env(safe-area-inset-top));left:12px;transform:none;width:58vw}#say{top:27%;font-size:19px}}
+
+#say{top:16%}@media(max-width:600px){#say{top:calc(178px + env(safe-area-inset-top));padding:0 66px 0 14px}}

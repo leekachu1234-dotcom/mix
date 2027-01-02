@@ -30,7 +30,7 @@ export class Sim{
  spawn(dt){if(this.over)return;const t=this.t,a=this.alive();if(!a.length)return;
   if(this.boss){if(this.mobs.length<14+this.nP*4&&(this.spT-=dt)<0){this.spT=.9;this.put(this.kind(),pk(a))}return}
   if(t>=RUN){this.bossIn();return}
-  const min=t/60,floor=Math.min(150,(t<12?10:[20,40,62,84,104,118][min|0]+([20,22,22,20,14,0][min|0])*(min%1))*(1+.22*(this.nP-1)))*(this.calm>t?.7:1);
+  const min=t/60,floor=Math.min(150,(t<12?8:[16,38,62,84,104,118][min|0]+([22,24,22,20,14,0][min|0])*(min%1))*(1+.22*(this.nP-1)))*(this.calm>t?.7:1);
   this.spT-=dt;if(this.spT<0&&this.mobs.length<floor){this.spT=.34;const h=pk(a),k=this.kind(),n=k=='imp'?6+(R()*5|0):k=='witch'||k=='knight'?1:k=='archer'?2+(R()*3|0):3+(R()*4|0)+(min*1.4|0),an=R()*TAU;for(let i=0;i<n;i++)this.put(k,h,an+(R()-.5)*.34)}
   if((this.elT-=dt)<0){this.elT=70;this.elite(pk(a))}
   if((this.evT-=dt)<0){this.evT=95;const h=pk(a),g=this.add('grave',h.x+(R()<.5?-1:1)*(130+R()*90),h.y-180-R()*120);g.spT=1;this.emit('say','저주받은 묘비가 솟았습니다. 부수면 상자가 나옵니다','bad')}}
@@ -83,14 +83,14 @@ export class Sim{
   const kb=(dx||dy)?(c?190:120)/m.w*(m.el>1?.4:1):0;m.kx+=dx*kb;m.ky+=dy*kb;
   if(m.mo?.includes('light')&&!dot&&(m.lt||0)<this.t){m.lt=this.t+1.1;for(let i=0;i<5;i++)this.foe(m,i*TAU/5+R(),190,m.dm*.5,'bolt')}
   if(m.hp<=0)this.kill(m,h,el,0,dm);else this.emit('hit',m.id,c?1:0,el,dot?1:0,Math.round(dm))}
- kill(m,h,el,quiet,dm=0){const i=this.mobs.indexOf(m);if(i<0)return;this.mobs.splice(i,1);const ov=dm>m.mx*.55&&m.el<2;this.emit('die',m.id,m.k,m.x|0,m.y|0,m.d,m.fz>0?'ice':el,ov?1:0,m.el);if(quiet)return;this.kills++;const b=MOB[m.k];
+ kill(m,h,el,quiet,dm=0){const i=this.mobs.indexOf(m);if(i<0)return;this.mobs.splice(i,1);const ov=dm>m.mx*.55&&m.el<2;this.emit('die',m.id,m.k,m.x|0,m.y|0,m.d,m.fz>0?'ice':el,ov?1:0,m.el,cl(m.kx*3.2,-620,620)|0,cl(m.ky*3.2,-620,620)|0);if(quiet)return;this.kills++;const b=MOB[m.k];
   if(m.k!='grave'&&m.k!='beetle'&&!(m.fz>0)&&!ov)this.corp.push({x:m.x,y:m.y,k:m.k,t:9});
   if(h){h.rage=Math.min(100,h.rage+(m.el>1?12:.75));h.kl++;if(h.st.leech)h.hp=Math.min(h.mx,h.hp+h.st.leech);if(h.st.u.hand&&R()<.06){for(const k in h.cds)h.cds[k]=0;this.emit('ready',h.id)}
    if(h.ev.tomb&&m.fz>0){this.emit('shat',m.x|0,m.y|0);this.later.push({t:.05,f:()=>{for(const q of this.inR(m.x,m.y,85))this.hurt(q,this.dm(h,1.1,'cold'),h,'cold',0,0,1)}})}}
   for(const q of this.heroes)if(!q.dead){const mm=(1+.08*(this.nP-1));if((!q.first&&this.t>24)||R()<.0058*mm||m.el>1)this.drop(q,m,m.el>1?1.9:1,1,m.el>1?4:0);if(R()<(m.el>1?1:.05)){const g=Math.round((2+R()*4)*this.D.gold*(m.el>1?9:1)*(1+q.st.gf/100)*(q.st.u.greed?2:1)*(1+this.t/400));this.emit('gold',q.id,m.x+R()*40-20|0,m.y+R()*40-20|0,g)}if(R()<(m.el>1?.45:.0035))this.emit('pot',q.id,m.x+R()*50-25|0,m.y+R()*50-25|0)}
   if(m.k=='imp')for(const q of this.mobs)if(q.k=='imp'&&!q.el&&Math.abs(q.x-m.x)<170&&Math.abs(q.y-m.y)<200&&R()<.22)q.flee=1+R()*.6;
   if(m.mo&&m.el>1){if(m.mo.includes('fire')){this.emit('tel','c',m.x|0,m.y|0,130,0,.9);this.later.push({t:.9,f:()=>{this.emit('boom',m.x|0,m.y|0,130);this.blast(m.x,m.y,130,m.dm*1.6,'fire')}})}if(m.mo.includes('cold'))for(let i=0;i<14;i++)this.foe(m,i*TAU/14,170,m.dm*.5,'frost')}
-  if(m.el>1||m.k=='grave')for(const q of this.heroes)this.emit('chest',q.id,m.x|0,m.y|0);
+  if(m.k!='boss'&&(m.el>1||m.k=='grave'))for(const q of this.heroes)this.emit('chest',q.id,m.x|0,m.y|0);
   if(m.k=='boss'){this.win(m);return}
   this.xp+=b.xp*(m.el>1?8:m.el?1.6:1);this.emit('soul',m.x|0,m.y|0,h?h.id:0);if(this.xp>=this.nx&&!this.boss){this.xp-=this.nx;this.lv++;this.nx=Math.round(8+this.lv*16+this.lv**2*9);this.levelUp()}}
  drop(q,m,boost,n,il,min=''){if(!q.first){q.first=1;if(this.di==0&&this.t<60)min='weapon'}for(let i=0;i<n;i++)this.emit('item',q.id,m.x+(R()-.5)*90|0,m.y+(R()-.5)*100|0,this.D.il+Math.min(18,this.t/20)+il,boost,min)}
@@ -133,7 +133,7 @@ export class Sim{
    h.hp=0;h.dead=1;h.pick=0;h.rt=0;this.emit('fall',h.id);if(!this.heroes.some(x=>x.pick))this.pause=0;if(!this.alive().length){this.over=1;this.overT=0;this.later=[];this.emit('end',0)}}}
  help(dt){for(const h of this.heroes)if(h.dead){const n=this.alive().some(q=>Math.hypot(q.x-h.x,q.y-h.y)<90);h.rt=n?h.rt+dt:Math.max(0,h.rt-dt);if(h.rt>3){h.dead=0;h.hp=h.mx*.4;h.inv=2;h.rt=0;this.emit('save',h.id)}}}
  win(m){this.over=2;this.overT=0;this.pj=this.pj.filter(p=>!p.foe);this.boss=null;this.emit('win',m.x|0,m.y|0,this.di);for(const h of this.heroes){if(h.dead){h.dead=0;h.hp=h.mx*.4}this.drop(h,m,3.2,3,6);this.drop(h,m,3.2,1,8,'rare');for(let i=0;i<9;i++)this.emit('gold',h.id,m.x+(R()-.5)*240|0,m.y+(R()-.5)*260|0,Math.round((14+R()*16)*this.D.gold*(1+h.st.gf/100)))}
-  const a=[...this.mobs];a.forEach(q=>this.later.push({t:Math.min(2,Math.hypot(q.x-m.x,q.y-m.y)/420),f:()=>this.kill(q,null,'fire',1)}));this.later.push({t:3.2,f:()=>{this.portal={x:m.x+10,y:m.y+190,c:0};this.emit('portal',this.portal.x|0,this.portal.y|0)}})}
+  const a=[...this.mobs];a.forEach(q=>this.later.push({t:Math.min(2,Math.hypot(q.x-m.x,q.y-m.y)/420),f:()=>this.kill(q,null,'fire',1)}));this.later.push({t:3.2,f:()=>{this.portal={x:m.x+10,y:m.y+300,c:0};this.emit('portal',this.portal.x|0,this.portal.y|0)}})}
 }
 const PA_K={tip:1,crit:1,area:1,regen:1,haste:1,speed:1};
 // 그림 방향: 0 왼쪽부터 시계 방향(왼쪽, 왼쪽 위, 위, 오른쪽 위, 오른쪽, 오른쪽 아래, 아래, 왼쪽 아래)
