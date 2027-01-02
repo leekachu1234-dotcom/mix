@@ -1,9 +1,0 @@
-도깨비 난투에 쓴 것들
-- 인물 몸과 움직임: KayKit Character Pack Adventurers / Skeletons, Kay Lousberg (www.kaylousberg.com), CC0
-- 옷, 투구, 삿갓, 귀면 탈, 방망이: 직접 만듦 (art/make.py, Blender)
-- 화면의 인물 그림: 위 몸과 옷을 Blender로 한 장씩 구운 것 (art/sheet.py)
-- 섬 바닥, 바위, 장승, 석등: 직접 만듦 (art/scene.py, Blender)
-- 불꽃, 연기, 번쩍임 그림: Kenney Particle Pack (www.kenney.nl), CC0
-- 타격 소리: Kenney (www.kenney.nl), CC0. sfx/LICENSE-kenney.txt
-- 음악: 「마왕성 단짝」에 쓰려고 직접 만든 곡
-- 글꼴: Black Han Sans, Do Hyeon (SIL Open Font License 1.1). 화면에 나오는 글자만 담음
