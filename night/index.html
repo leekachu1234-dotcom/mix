@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>천 마리의 밤</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="활 한 자루로 천 마리를 쓸어버리고, 떨어진 것을 줍는 어두운 사냥 게임. 혼자서도, 넷이서도.">
-<meta property="og:title" content="천 마리의 밤"><meta property="og:description" content="활 한 자루로 천 마리를 쓸어버리는 어두운 사냥. 넷까지 같은 방에서."><meta property="og:image" content="og.jpg">
+<meta name="description" content="활, 도끼, 해골 병사. 셋 중 하나로 천 마리를 쓸어버리고 떨어진 것을 줍는 어두운 사냥 게임. 혼자서도, 넷이서도.">
+<meta property="og:title" content="천 마리의 밤"><meta property="og:description" content="사냥꾼, 광전사, 주술사로 천 마리를 쓸어버리는 어두운 사냥. 넷까지 같은 방에서."><meta property="og:image" content="og.jpg">
 <meta name="theme-color" content="#0b0908"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap"><link rel="stylesheet" href="ui.css?v=1798867805"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap"><link rel="stylesheet" href="ui.css?v=1798909941"><link rel="stylesheet" href="skin.css?v=1798909941"></head>
 <body><canvas id="cv"></canvas><div id="vg"></div>
 <div id="hud" hidden>
  <div id="sk"></div><div id="tm"></div><div id="inf"></div>
  <div id="bb" hidden><b></b><div><i></i></div><small></small></div><div id="say"></div><div id="party"></div>
+ <canvas id="mm" width="126" height="126" hidden></canvas><div id="qs"></div><div id="bf"></div>
+ <button id="tr" aria-label="기술"><canvas data-i="28" width="64" height="64"></canvas><em></em></button><button id="mp" aria-label="지도"><canvas data-i="224" width="64" height="64"></canvas></button><button id="tp" aria-label="귀환 포탈" hidden><canvas data-i="19" width="64" height="64"></canvas><em></em></button>
  <button id="bag" aria-label="가방"><canvas width="64" height="64"></canvas></button><button id="set" aria-label="설정">설정</button>
  <div id="act" hidden></div>
  <div id="low"><div id="hp" class="orb"><div class="lq"><i></i></div><u></u><b></b></div><div id="mid"><button id="pot" aria-label="물약 마시기"></button><div id="xp"><i></i></div><small id="lvt"></small></div><button id="rg" class="orb" aria-label="전장의 번개"><span class="lq"><i></i></span><u></u><b></b></button></div>
 </div><div id="joy" hidden><i></i></div><div id="panel" hidden></div><div id="toast"></div>
-<div id="title"><div id="tt"><h1>천 마리의 밤</h1><p id="ld">어둠을 불러오는 중</p><div id="bar"><i></i></div><button id="go" hidden>들어가기</button><button id="gj" hidden>친구 방에 들어가기</button></div><a id="cr" href="LICENSE.txt">그림·음악 출처</a></div>
-<script type="module" src="app.js?v=1798867805"></script></body></html>
+<div id="title"><div id="tt"><h1>천 마리의 밤</h1><p class="tl9">쓰러진 내 몸이 다음 밤에 일어납니다<small>한 판 5분 · 설치 없이 · 혼자서도, 넷이서도</small></p><p id="ld">어둠을 불러오는 중</p><div id="bar"><i></i></div><button id="go" hidden>들어가기</button><button id="gj" hidden>친구 방에 들어가기</button></div><a id="cr" href="LICENSE.txt">그림·음악 출처</a></div>
+<script type="module" src="js/skin.js"></script><script type="module" src="app.js?v=1798909941"></script></body></html>
