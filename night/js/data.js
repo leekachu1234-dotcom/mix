@@ -31,7 +31,7 @@ export const MOB={ // hp, 걸음, 피해, 닿는 거리, 반지름, 무게, 경�
  grave:{n:'저주받은 묘비',hp:220,sp:0,dm:0,rg:0,r:26,w:99,xp:14,snd:'grave'},
  boss:{n:'뿔왕 가르둠',hp:3400,sp:92,dm:30,rg:120,r:48,w:99,xp:60,snd:'minotaur',bl:1}};
 export const MODS={fast:'날쌘',strong:'힘센',fire:'불꽃 두른',cold:'서리 두른',light:'번개 두른',stone:'돌가죽',tele:'나타났다 사라지는'};
-export const DIFF=[{n:'보통',hp:1,dm:1,il:1,gold:1,sl:4,mod:1},{n:'악몽',hp:7,dm:2.3,il:22,gold:1.8,sl:5,mod:2},{n:'지옥',hp:58,dm:4.9,il:44,gold:3,sl:6,mod:3}];
+export const DIFF=[{n:'보통',hp:1,dm:.85,il:1,gold:1,sl:4,mod:1},{n:'악몽',hp:5.8,dm:2.05,il:22,gold:1.8,sl:5,mod:2},{n:'지옥',hp:58,dm:4.9,il:44,gold:3,sl:6,mod:3}];
 export const diff=i=>i<3?DIFF[i]:{n:'공포 '+(i-2)+'단계',hp:58*1.75**(i-2),dm:4.9*1.17**(i-2),il:58+(i-2)*3,gold:3+(i-2)*.4,sl:6,mod:3};
 export const ZONES=['핏기 없는 들','이름 지운 묘지','묻힌 예배당'];
 export const RUN=300; // 떼사냥 시간(초)
@@ -41,10 +41,10 @@ export const SLOT={weapon:'활',head:'투구',chest:'갑옷',hands:'장갑',legs
 export const BASE={
  weapon:[['낡은 활',113,'shortbow',1],['긴 활',114,'longbow',14],['거대한 활',115,'greatbow',36]],
  head:[['천 두건',136,'mage_hood_alt1',1],['가죽 두건',144,'leather_hood',6],['사슬 두건',152,'chain_coif',20],['철투구',160,'plate_helm',42]],
- chest:[['천 옷',129,'cloth_shirt',1],['가죽 갑옷',145,'leather_chest',6],['사슬 갑옷',153,'chain_cuirass',20],['판금 갑옷',161,'plate_cuirass',42]],
- hands:[['천 장갑',130,'cloth_gloves',1],['가죽 장갑',146,'leather_gloves',6],['사슬 장갑',154,'chain_gloves',20],['판금 장갑',162,'plate_gauntlets',42]],
- legs:[['천 바지',131,'cloth_pants',1],['가죽 바지',147,'leather_pants',6],['사슬 바지',155,'chain_greaves',20],['판금 바지',163,'plate_greaves',42]],
- feet:[['샌들',132,'cloth_sandals',1],['가죽 장화',148,'leather_boots',6],['사슬 장화',156,'chain_boots',20],['판금 장화',164,'plate_boots',42]],
+ chest:[['사냥꾼 가죽옷',145,'leather_chest',1],['징 박은 갑옷',145,'leather_chest',6],['사슬 갑옷',153,'chain_cuirass',20],['판금 갑옷',161,'plate_cuirass',42]],
+ hands:[['천 장갑',130,'leather_gloves',1],['가죽 장갑',146,'leather_gloves',6],['사슬 장갑',154,'chain_gloves',20],['판금 장갑',162,'plate_gauntlets',42]],
+ legs:[['누더기 바지',139,'mage_skirt_alt2',1],['가죽 바지',147,'leather_pants',6],['사슬 바지',155,'chain_greaves',20],['판금 바지',163,'plate_greaves',42]],
+ feet:[['낡은 장화',148,'leather_boots',1],['가죽 장화',148,'leather_boots',6],['사슬 장화',156,'chain_boots',20],['판금 장화',164,'plate_boots',42]],
  ring:[['은반지',198,'',1],['금반지',199,'',10],['새김 반지',202,'',25],['보석 반지',206,'',45]],
  neck:[['초록 목걸이',212,'',1],['붉은 목걸이',213,'',10],['푸른 목걸이',214,'',25],['흰 목걸이',215,'',45]]};
 // 옵션: 앞말/뒷말, 값(레벨 비례), 표시, 붙는 부위

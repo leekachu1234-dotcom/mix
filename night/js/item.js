@@ -2,7 +2,7 @@ import {BASE,AFF,UNI,WORD,SLOT} from './data.js';
 const R=Math.random,pk=a=>a[R()*a.length|0];
 let uid=Date.now()%1e9;
 export function quality(mf,boost=1,min=''){ // 높은 등급부터 굴린다. 득템 보너스는 높은 등급일수록 덜 먹힌다
- const d=k=>1+(mf*k/(mf+k))/100,r=R();let w=.0035*boost*d(250),u=w+.0095*boost*d(250),y=u+.17*Math.min(3,boost)*d(600);
+ const d=k=>1+(mf*k/(mf+k))/100,r=R();let w=.0035*boost*d(250),u=w+.0095*boost*d(250),y=u+.12*Math.min(3,boost)*d(600);
  return r<w?'word':r<u?'unique':r<y||min=='rare'?'rare':'magic'}
 export function make(il,q,slot){il=Math.max(1,Math.round(il));
  if(q=='unique'||q=='word'){const L=(q=='unique'?UNI:WORD).filter(u=>!slot||u.s==slot);if(!L.length)q='rare';else{const u=pk(L);
