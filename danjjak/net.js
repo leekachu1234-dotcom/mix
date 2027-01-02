@@ -2,15 +2,15 @@
    두 폰이 같은 씨앗으로 같은 판을 각자 계산하고, "몇 번째 박자에 무엇을 눌렀다"만 주고받는다.
    상대가 "여기까지는 더 누를 것이 없다"고 알려 준 박자까지만 나아가므로 두 화면이 늘 같다.
    받은 것은 모두 남이 보낸 값이라 여기서 하나하나 걸러서 쓴다 */
-import {Game,MODES,TILES} from './core.js';import {U,SUP,RELICS,RUNES,TRAITS} from './data.js';import {GEMV} from './tables.js';
-export const VER='c1';
+import {Game,MODES,TILES} from './core.js';import {U,SUP,RELICS,RUNES,TRAITS} from './data.js';import {GEMV} from './tables.js';import {RAIDS,MODS} from './raid.js';
+export const VER='c2';
 const GR=['C','B','A','S','SS','SSS'],ID=Object.keys(U).filter(k=>U[k].g),num=(x,a,b,d=a)=>typeof x=='number'&&isFinite(x)?Math.min(b,Math.max(a,x)):d,int=(x,a,b,d=a)=>Math.round(num(x,a,b,d)),obj=x=>x&&typeof x=='object'?x:{},arr=x=>Array.isArray(x)?x:[];
 /* ---------- 계정: 싸움에 쓰이는 것만 작게 싸서 보낸다 */
 export const pack=M=>{const u={},l={},e={},r={},n={};for(const k in M.units)if(M.units[k].lv>1)u[k]=M.units[k].lv;for(const k in M.libs)if(M.libs[k])l[k]=M.libs[k];for(const k in M.equip){const a=(M.equip[k]||[]).map(x=>{const g=x&&M.gems.find(q=>q.uid==x);return g?[g.k,GR.indexOf(g.g)]:0});if(a.some(Boolean))e[k]=a}for(const k in M.relics)if(M.relics[k]>1)r[k]=M.relics[k];for(const k in M.runes)if(M.runes[k])n[k]=M.runes[k];
- return{u,l,e,r,n,o:Object.keys(M.own||{}).filter(k=>M.own[k]),t:(M.traits||[]).filter(Boolean).map(t=>[t.k,t.val])}};
+ const d={};for(const k in M.modOn||{}){const x=(M.mods||[]).find(q=>q.uid==M.modOn[k]);if(x)d[k]=[x.k,x.g]}return{u,l,e,r,n,d,o:Object.keys(M.own||{}).filter(k=>M.own[k]),t:(M.traits||[]).filter(Boolean).map(t=>[t.k,t.val])}};
 export const unpack=p=>{p=obj(p);const m={units:{},libs:{},own:{},equip:{},gems:[],relics:{},runes:{},traits:[]};let id=1;for(const k of ID){m.units[k]={lv:int(obj(p.u)[k],1,25)};if(U[k].g==6)m.libs[k]=int(obj(p.l)[k],0,20)}for(const k of arr(p.o))if(SUP.includes(k))m.own[k]=1;
  for(const k of SUP){const a=arr(obj(p.e)[k]).slice(0,3);if(a.length)m.equip[k]=a.map(g=>{g=arr(g);if(!Object.hasOwn(GEMV,String(g[0]))||!GR[g[1]]||!GEMV[g[0]][GR[g[1]]])return null;m.gems.push({uid:id,k:g[0],g:GR[g[1]]});return id++})}
- for(const k in RELICS)m.relics[k]=int(obj(p.r)[k],1,32);for(const k in RUNES)m.runes[k]=int(obj(p.n)[k],0,11);for(const t of arr(p.t).slice(0,5))if(Object.hasOwn(TRAITS,String(arr(t)[0])))m.traits.push({k:t[0],val:num(t[1],0,500)});return m};
+ m.mods=[];m.modOn={};for(const k of SUP){const x=arr(obj(p.d)[k]);if(Object.hasOwn(MODS,String(x[0]))&&[0,1,2].includes(x[1])){m.mods.push({uid:id,k:x[0],g:x[1]});m.modOn[k]=id++}}for(const k in RELICS)m.relics[k]=int(obj(p.r)[k],1,32);for(const k in RUNES)m.runes[k]=int(obj(p.n)[k],0,11);for(const t of arr(p.t).slice(0,5))if(Object.hasOwn(TRAITS,String(arr(t)[0])))m.traits.push({k:t[0],val:num(t[1],0,500)});return m};
 export const clean=s=>String(s??'').replace(/[\u0000-\u001f<>&"'`\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,8);
 /* ---------- 거울: 화면은 판을 직접 만지지 않고 이 사본을 본다. 손님 쪽은 위아래를 뒤집어 늘 내 자리가 아래에 온다 */
 class Mirror{
@@ -18,7 +18,7 @@ constructor(sim,me){this.sim=sim;this.me=me;this.map=new WeakMap();this.g=Object
 o(x){if(!x||typeof x!='object')return x;let s=this.map.get(x);if(!s){s={};this.map.set(x,s)}Object.assign(s,x);if(this.me){if(typeof s.z=='number')s.z=-s.z;if(typeof s.fz=='number')s.fz=-s.fz;if(s.uid){if(s.side!==undefined)s.side=1-s.side;if(s.lane!==undefined)s.lane=1-s.lane;if(s.boss==2&&s.own!==undefined)s.own=1-s.own;if(typeof s.aim=='number')s.aim=Math.PI-s.aim;if(typeof s.dir=='number')s.dir=Math.PI-s.dir}}return s}
 deep(x){const s=this.o(x);if(!s)return s;if(x.u?.uid)s.u=this.o(x.u);if(x.tgt?.uid)s.tgt=this.o(x.tgt);if(x.lockE?.uid)s.lockE=this.o(x.lockE);return s}
 S(S,i){const s=this.o(S);s.i=i;s.units=S.units.map(u=>this.deep(u));for(const k of['seals','tiles'])s[k]=S[k].map(q=>this.o(q));for(const k of['windTile','critTile','contract'])s[k]=this.o(S[k]);return s}
-sync(){const a=this.sim,g=this.g,ev=g.ev;for(const k in a)if(!this.own?.has(k))g[k]=a[k];g.ev=ev;g.en=a.en.map(e=>this.deep(e));g.zones=a.zones.map(z=>this.deep(z));g.fogs=(a.fogs||[]).map(z=>this.deep(z));g.side=this.me?[this.S(a.side[1],0),this.S(a.side[0],1)]:[this.S(a.side[0],0),this.S(a.side[1],1)]}
+sync(){const a=this.sim,g=this.g,ev=g.ev;for(const k in a)if(!this.own?.has(k))g[k]=a[k];g.ev=ev;if(a.raid){const R=a.raid,p=R.p,fl=L=>L.map(t=>[t[0],-t[1]]);g.raid={...R,boss:this.o(R.boss),p:p&&(this.me?{...p,tiles:[fl(p.tiles[1]),fl(p.tiles[0])]}:p)}}g.en=a.en.map(e=>this.deep(e));g.zones=a.zones.map(z=>this.deep(z));g.fogs=(a.fogs||[]).map(z=>this.deep(z));g.side=this.me?[this.S(a.side[1],0),this.S(a.side[0],1)]:[this.S(a.side[0],0),this.S(a.side[1],1)]}
 ev(e){const s={...e};for(const k of['u','e','host'])if(s[k]?.uid)s[k]=this.o(s[k]);if(this.me){for(const k of['z','z2'])if(typeof s[k]=='number')s[k]=-s[k];if(typeof s.side=='number')s.side=1-s.side;for(const k of['from','tiles'])if(Array.isArray(s[k]))s[k]=s[k].map(p=>[p[0],-p[1]])}return s}}
 /* ---------- 명령. 판에 넣기 전에 모양을 확인한다 */
 const MAP={summon:'t?',merge:'n',mergeAll:'',swap:'n',evolve:'nk',move:'nt',contract:'t',remove:'n',toggle:'n',forge:'n',upgrade:'i',slime:'',trade:'',unseal:'t',bounty:'',buy:'n',pickFlame:'i',pickBless:'i',reroll:''},NAMES=Object.keys(MAP);
@@ -78,7 +78,7 @@ constructor(on){this.on=on;this.room=null;this.st='off';this.peers=[];this.me={}
 async open(){if(this.room)return true;if(this.opening)return this.opening;return this.opening=(async()=>{this.st='wait';this.on();let r=null;try{r=globalThis.claude?await(globalThis.claude.use?.('room')??null):await(await import('./rtc.js')).open()}catch{}this.opening=null;if(!r){this.st='none';this.on();return false}this.room=r;this.st='on';const er=()=>{this.st='none';this.room=null;this.on()};r.onPeers(c=>{this.peers=c.peers;this.see();this.on()},er);r.onConnection?.(b=>{this.conn=b;this.on()},er);this.say();this.on();return true})()}
 say(){if(!this.room)return;const P={v:VER,n:this.nick||'친구',f:this.fav||'fox',st:this.me.st||'in',id:this.me.id||0,w:this.me.w||null,rd:this.me.rd?1:0,mode:this.me.mode||null,seed:this.me.seed||0,sp:this.me.sp||1,m:this.me.st&&this.me.st!='play'?this.me.pk:null,g:this.me.g||null,x:this.me.x||null};this.room.presence(P).catch?.(()=>{})}
 set(o){Object.assign(this.me,o);this.say();this.on()}
-info(p){const q=obj(p?.presence);return{peer:p.peer,ok:q.v===VER,old:!!q.v&&q.v!==VER,n:clean(q.n)||'친구',f:Object.hasOwn(U,String(q.f))&&U[q.f].g?q.f:'fox',st:q.st,id:int(q.id,0,2e9),w:q.w,rd:!!q.rd,mode:MODES.includes(q.mode)?q.mode:'normal',seed:int(q.seed,0,2e9),sp:int(q.sp,1,3),m:q.m,g:q.g,x:q.x}}
+info(p){const q=obj(p?.presence);return{peer:p.peer,ok:q.v===VER,old:!!q.v&&q.v!==VER,n:clean(q.n)||'친구',f:Object.hasOwn(U,String(q.f))&&U[q.f].g?q.f:'fox',st:q.st,id:int(q.id,0,2e9),w:q.w,rd:!!q.rd,mode:MODES.includes(q.mode)||RAIDS.includes(q.mode)?q.mode:'normal',seed:int(q.seed,0,2e9),sp:int(q.sp,1,3),m:q.m,g:q.g,x:q.x}}
 list(){return this.peers.filter(p=>!p.sameTab&&p.kind!='agent').map(p=>this.info(p)).filter(p=>p.st)}
 peer(id){const p=this.peers.find(p=>p.peer===id&&!p.sameTab);return p?this.info(p):null}
 get self(){return this.peers.find(p=>p.sameTab)?.peer}

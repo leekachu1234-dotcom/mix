@@ -1,3 +1,4 @@
+import {RAIDS,MODS} from './raid.js';
 import {START,SHOPONLY,SUPCOST,SUPLV,EVO,ownSup,U,SUP,GEMS,GG,RELICS,RUNES,TRAITS,runeVal} from './data.js';
 import {LVC,RLC,BRK_RATE,brkStone,brkSilver,RUNE_LV,ACCXP,CLEAR,GIANT,SPEC,TRAIT} from './tables.js';
 export {GEMS,SPEC};
@@ -106,7 +107,7 @@ export const REC={normal:0,hard:460,hell:1250,abyss:2600,deepsea:4600};
 export const power=id=>{if(id){const l=M.units[id]?.lv||1,L=M.libs[id]||0,R=M.relics[id]||0;return Math.round(U[id].g*U[id].g*(4+l*2)+L*28+R*4+(M.equip[id]||[]).reduce((a,x)=>{const q=M.gems.find(z=>z.uid==x);return a+(q?[10,18,30,48,75,110][GG.indexOf(q.g)]:0)},0))}
  let p=0;for(const k in M.units)if(U[k])p+=(M.units[k].lv-1)*[0,1,1.5,2,3,5,7][U[k].g];const best=Object.entries(M.libs).sort((a,b)=>b[1]-a[1]).slice(0,8);for(const[,l]of best)p+=l*9;for(const k in M.relics)p+=(M.relics[k]-1)*3;for(const k in M.runes)p+=M.runes[k]*6;for(const t of M.traits)if(t)p+=[5,10,18,30,45][GG.indexOf(t.grade)];for(const k in M.equip)for(const x of M.equip[k]){const q=M.gems.find(z=>z.uid==x);if(q)p+=[6,10,16,26,40,60][GG.indexOf(q.g)]}return Math.round(p)};
 const PREV={hard:'normal',hell:'hard',abyss:'hell',deepsea:'abyss'},MN={normal:'보통',hard:'어려움',hell:'지옥',abyss:'심연',deepsea:'심해'};
-export const modeOpen=m=>!PREV[m]||(M.best[PREV[m]]||0)>=60,modeLock=m=>modeOpen(m)?'':`${MN[PREV[m]]} 60웨이브 달성`;
+export const modeOpen=m=>RP[m]?(M.best[RP[m][0]]||0)>=RP[m][1]:!PREV[m]||(M.best[PREV[m]]||0)>=60,modeLock=m=>modeOpen(m)?'':RP[m]?(m=='raid1'?'보통 40웨이브 달성':`${RN1[RP[m][0]]} 이기기`):`${MN[PREV[m]]} 60웨이브 달성`;
 /** 난이도별 권장 성장 확인표. 막지는 않고 알려 주기만 해요 */
 export const modeSpec=m=>{const s=SPEC[m]||{},R=[],S=Object.keys(U).filter(k=>U[k].g==6),gi=(id,g)=>(M.equip[id]||[]).filter(x=>{const q=M.gems.find(z=>z.uid==x);return q&&GG.indexOf(q.g)>=GG.indexOf(g)}).length,add=(name,have,n)=>R.push({name,have:Math.min(have,n),need:n,ok:have>=n});
  for(const[l,b,n]of s.sup||[])add(`레벨 ${l}${b?` · 해방 ${b}단계`:''} 초마신`,S.filter(k=>M.units[k].lv>=l&&(M.libs[k]||0)>=b).length,n);
@@ -129,9 +130,21 @@ export const daily=()=>{const d=dayIn();const list=DAILY.map(([id,name,max,rewar
 /** id 하나, 또는 'every' 로 받을 수 있는 것 모두 */
 export const dailyClaim=id=>{const d=dayIn(),L=daily().list.filter(x=>x.done&&!x.got&&(id=='every'||x.id==id));if(!L.length)return{err:'아직 받을 상이 없어요'};const r={};for(const x of L){d.got[x.id]=1;give(x.reward);for(const k in x.reward)r[k]=(r[k]||0)+x.reward[k]}save();return{ok:true,reward:r,ids:L.map(x=>x.id)}};
 /* 보상 */
-export const reward=g=>{const win=g.over=='win',wv=Math.max(0,Math.min(g.maxWave,g.wave||0)),q=win?1:.8*wv/g.maxWave,i=MODE.indexOf(g.mode),C=CLEAR[g.mode],gp=g.giant?.phase||0,ph=win&&gp>5?5:Math.min(5,Math.max(0,gp-1)),B=GIANT[g.mode]||{},r={};
+/* 보스 레이드와 변신석. 변신석은 레이드에서만 나오고 살 수 없다. 같은 것 셋을 모으면 한 등급 위가 된다 */
+const RP={raid1:['normal',40],raid2:['raid1',99],raid3:['raid2',99]},RN1={normal:'보통',raid1:'레이드 1',raid2:'레이드 2'};
+const addMod=(k,g)=>{const x={uid:M.uid++,k,g};(M.mods||(M.mods=[])).push(x);return x};
+export const modOf=id=>(M.mods||[]).find(x=>x.uid==M.modOn?.[id]);
+export const modEquip=(id,uid)=>{const o=M.modOn||(M.modOn={});if(uid){if(!(M.mods||[]).some(x=>x.uid==uid))return{err:'변신석이 없어요'};for(const k in o)if(o[k]==uid)delete o[k];o[id]=uid}else delete o[id];save();return{ok:true}};
+export const modFuse=(k,g)=>{const on=new Set(Object.values(M.modOn||{})),L=(M.mods||[]).filter(x=>x.k==k&&x.g==g).sort((a,b)=>on.has(a.uid)-on.has(b.uid));if(g>1)return{err:'가장 높은 등급이에요'};if(L.length<3)return{err:`같은 변신석이 ${3-L.length}개 더 있어야 해요`};const cut=L.slice(0,3).map(x=>x.uid);M.mods=M.mods.filter(x=>!cut.includes(x.uid));const n=addMod(k,g+1);for(const q in M.modOn||{})if(cut.includes(M.modOn[q]))M.modOn[q]=n.uid;save();return{ok:true,mod:n}};
+const raidReward=g=>{const key=g.raid.key,i=RAIDS.indexOf(key),win=g.over=='win',e=g.raid.boss,done=win?1:g.raid.t||e?Math.max(0,1-(e?e.hp/e.max:1)):0,r={mods:[]};
+ if(win){const n=1+(g.life>=4?1:0);for(let j=0;j<n;j++){const q=Math.random(),gr=i==0?(q<.1?1:0):i==1?(q<.04?2:q<.4?1:0):q<.25?2:1;r.mods.push(addMod(pick(Object.keys(MODS)),gr))}}
+ r.god=Math.round([50,130,300][i]*(win?1:done*.5));r.lib=Math.round([6,18,40][i]*(win?1:done*.4));r.silver=Math.round([350,1100,2400][i]*(win?1:done*.5));r.dia=win?[40,70,110][i]:0;
+ if(win&&!M.best[key]){r.first=true;r.dia+=[300,600,1000][i];r.tickets=10}r.open=win?RAIDS.find(k=>RP[k][0]==key&&!M.best[key]):null;if(win)M.best[key]=99;r.xp=win?[500,1200,2200][i]:0;M.acc.xp+=r.xp;r.up=0;while(M.acc.xp>=accNeed()&&M.acc.lv<=ACCXP.length){M.acc.xp-=accNeed();M.acc.lv++;r.up++;M.tickets+=5}give(r);save();return r};
+export const reward=g=>{if(g.raid)return raidReward(g);const win=g.over=='win',wv=Math.max(0,Math.min(g.maxWave,g.wave||0)),q=win?1:.8*wv/g.maxWave,i=MODE.indexOf(g.mode),C=CLEAR[g.mode],gp=g.giant?.phase||0,ph=win&&gp>5?5:Math.min(5,Math.max(0,gp-1)),B=GIANT[g.mode]||{},r={};
  const frac=x=>Math.floor(x)+(Math.random()<x%1?1:0);
  for(const k of['tickets','god','lib','silver'])r[k]=Math.round(C[k]*q+ph*(B[k]||0));if(wv)r.tickets=Math.max(3,r.tickets);r.silver=Math.round(r.silver*(1+trv('silver')/100));
+ /* 안 쓰고 남긴 골드는 은화가 되어 로비로 온다. 난이도 기본 은화의 60%까지 */
+ const left=Math.max(0,Math.floor(g.side[0].gold));r.left=left;r.keep=wv>9?Math.min(Math.round(C.silver*.6*q),Math.floor(left*.5*q)):0;r.silver+=r.keep;
  for(const k of['jelly','royal','powder'])r[k]=frac(C[k]*q*(win?1:.7)+ph*(B[k]||0));r.dia=wv?Math.max(20,Math.round(DIA[i]*q)):0;r.giant=ph;
  const old=M.best[g.mode]||0,first=win&&old<g.maxWave+1;if(first){r.dia+=1500;r.tickets+=30;r.jelly+=5;r.lib+=100*(i+1);r.silver+=2000*(i+1);r.god+=300*(i+1);r.first=true}
  r.rel=[];for(let k=0,n=Math.min(10,g.giant?.kills||0);k<n;k++){const id=pick(RT[w(i>2?[['c',50],['d',25],['s',25]]:[['c',67],['d',33]])]);addR(id,3);const e=r.rel.find(x=>x.id==id);e?e.cards+=3:r.rel.push({id,cards:3})}
