@@ -1,5 +1,5 @@
 // 2~4명 함께하기: 방장 기기가 규칙을 계산하고, 친구는 자기 움직임만 보낸다. 받은 값은 모두 검사한다
-const AB='abcdefghjkmnpqrstuvwxyz23456789',rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>AB[x%AB.length]).join(''),PRE='cmnight1-';
+const AB='abcdefghjkmnpqrstuvwxyz23456789',rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>AB[x%AB.length]).join(''),PRE='cmnight2-';
 export const codeIn=()=>{const c=(new URLSearchParams(location.search).get('r')||'').toLowerCase();return/^[a-z0-9]{6}$/.test(c)?c:''};
 export class Net{constructor(){this.role='';this.code='';this.cs=new Map();this.on={};this.opt=globalThis.__PEER||{}}
  async lib(){if(globalThis.Peer)return;await new Promise((o,x)=>{const s=document.createElement('script');s.src='js/peer.js';s.onload=o;s.onerror=x;document.head.append(s)})}
